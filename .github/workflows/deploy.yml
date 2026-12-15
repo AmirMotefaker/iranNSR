@@ -18,12 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Enable Pages (allowing 403 to pass)
-        continue-on-error: true
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Retry configure-pages after enablement attempt
+      - name: Setup Pages
         uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
