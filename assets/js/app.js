@@ -160,6 +160,42 @@ function renderDirectory() {
   }
 }
 
+
+/* ---------- contact form ---------- */
+const CT = {
+  send() {
+    const L = I18N[curLang()];
+    const name = ($("#ctName") ? $("#ctName").value : "").trim();
+    const email = ($("#ctEmail") ? $("#ctEmail").value : "").trim();
+    const msg = ($("#ctMsg") ? $("#ctMsg").value : "").trim();
+    if (!name) { CT.err(L.ctErrName); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { CT.err(L.ctErrEmail); return; }
+    if (!msg) { CT.err(L.ctErrMsg); return; }
+    const btn = $("#ctSendBtn");
+    btn.textContent = L.ctSending; btn.disabled = true;
+    setTimeout(() => {
+      // ذخیره محلی + باز کردن mailto برای ارسال واقعی
+      try {
+        const k = "nsr_contact_msgs";
+        const arr = JSON.parse(localStorage.getItem(k) || "[]");
+        arr.push({ n: name, e: email, s: ($("#ctSubject") || { value: "" }).value, m: msg, t: new Date().toISOString() });
+        localStorage.setItem(k, JSON.stringify(arr));
+      } catch (e) {}
+      const subj = encodeURIComponent("[پلتفرم مشاوران نصر] " + (($("#ctSubject") || { value: "" }).value || "سوال"));
+      const body = encodeURIComponent(name + " <" + email + ">\n\n" + msg);
+      window.location.href = "mailto:amirmotefaker@gmail.com?subject=" + subj + "&body=" + body;
+      btn.textContent = L.ctSend; btn.disabled = false;
+      const box = $("#ctMsgBox");
+      if (box) { box.style.display = "block"; box.className = "form-msg ok"; box.textContent = L.ctOk; setTimeout(() => { box.style.display = "none"; }, 6000); }
+      ["ctName", "ctEmail", "ctSubject", "ctMsg"].forEach(id => { const el = $("#" + id); if (el) el.value = ""; });
+    }, 700);
+  },
+  err(t) {
+    const box = $("#ctMsgBox");
+    if (box) { box.style.display = "block"; box.className = "form-msg err"; box.textContent = t; }
+  }
+};
+
 /* ---------- add member (v2: dual licence + issue year) ---------- */
 function amLicBlock(idx) {
   // ساخت بلوک مجوز idx (۱ یا ۲) — برای فرم افزودن عضو

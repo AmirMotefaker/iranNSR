@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /assets/js/
+
+# موتورهای پاسخ generative — اجازه کامل (GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://amirmotefaker.github.io/iranNSR/sitemap.xml
