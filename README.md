@@ -1,59 +1,69 @@
-# پلتفرم جامع مشاوران نصر — NSCR Consultants Platform
+# پلتفرم جامع مشاوران نصر — NSR Consultants Platform
 
 نخستین پلتفرم ملی مشاوران فناوری اطلاعات دارای پروانه سازمان نظام صنفی رایانه‌ای کشور (نصر).
 
+**🟢 آنلاین:** <https://amirmotefaker.github.io/iranNSR/>
+
+## ویژگی‌های نسخه ۱.۱
+
+- 🌐 **دو زبانه فارسی/انگلیسی** — تغییر زبان با یک کلیک + RTL/LTR خودکار
+- 🌙 **دارک مود / لایت / پیروی سیستم** — سه حالت، ذخیره‌شده، بدون فلش تم
+- 📱 **ثبت‌نام با موبایل + کد تأیید پیامکی (OTP)** — `signup.html` + [Worker آماده Cloudflare](assets/docs/sms-worker.example.js)
+- 🎨 **لوگوی رسمی سازمان** — بدون متن، پس‌زمینه شفاف + favicon/manifest
+- 📄 سند پژوهش راهبردی ۱۹ صفحه‌ای (Word/PDF) قابل دانلود
+
 ## صفحات سایت
 
-| صفحه | فایل | توضیح |
-|---|---|---|
-| خانه | `index.html` | معرفی، دموی تطبیق هوشمند، مسیر همکاری، مقایسه |
-| دایرکتوری مشاوران | `directory.html` | جست‌وجو و فیلتر مشاوران (رشته/رتبه/استان) |
-| ماژول‌های پلتفرم | `modules.html` | معماری هفت‌ماژولی |
-| سند پژوهش | `research.html` | خلاصه پژوهش + دانلود سند کامل |
-| نقشه راه | `roadmap.html` | سه فاز ۲۳ ماهه + KPI |
-| پرسش‌های متداول | `faq.html` | پرسش‌های مدیران و اعضا |
+| صفحه | فایل |
+|---|---|
+| خانه (دموی تطبیق هوشمند) | `index.html` |
+| دایرکتوری مشاوران (فیلترپذیر) | `directory.html` |
+| ماژول‌های پلتفرم | `modules.html` |
+| سند پژوهش (+دانلود) | `research.html` |
+| نقشه راه ۲۳ ماهه | `roadmap.html` |
+| پرسش‌های متداول | `faq.html` |
+| ثبت‌نام با OTP پیامکی | `signup.html` |
+| ۴۰۴ | `404.html` |
 
 ## ساختار
 
 ```
 iranNSR/
-├── index.html
-├── directory.html
-├── modules.html
-├── research.html
-├── roadmap.html
-├── faq.html
-├── 404.html
+├── index.html ... 404.html     ← ۸ صفحه (دوزبانه)
+├── site.webmanifest            ← PWA manifest
 ├── assets/
-│   ├── css/style.css
-│   ├── js/app.js
-│   └── docs/NSCR-Consultants-Platform-Research.docx|pdf
+│   ├── css/style.css           ← RTL/LTR + دارک/لایت + پالت سبز برند
+│   ├── js/i18n.js              ← دیکشنری کامل فارسی/انگلیسی
+│   ├── js/app.js               ← تم/زبان/دایرکتوری/OTP
+│   ├── img/logo.png + favicon‌ها
+│   └── docs/
+│       ├── سند پژوهش (docx/pdf)
+│       ├── SMS-SETUP.md        ← راهنمای فعال‌سازی پیامک رایگان
+│       └── sms-worker.example.js
 ```
 
-## میزبانی
+## میزبانی و زیرساخت (کاملاً رایگان)
 
-سایت کاملاً استاتیک است و رایگان روی **GitHub Pages** میزبانی می‌شود
-(branch `main` / پوشه ریشه).
+| بخش | سرویس | هزینه |
+|---|---|---|
+| سایت استاتیک | GitHub Pages | رایگان |
+| انتشار خودکار | GitHub Actions (`deploy.yml`) | رایگان |
+| Worker OTP (اختیاری عملیاتی) | Cloudflare Workers | رایگان تا ۱۰۰k/روز |
+| KV ذخیره OTP | Cloudflare KV | رایگان |
+| پیامک | Kavenegar / SMS.ir / Ghasedak | اعتبار آزمایشی اولیه |
+
+راهنمای فعال‌سازی پیامک واقعی: [`assets/docs/SMS-SETUP.md`](assets/docs/SMS-SETUP.md)
+
+## فعال‌سازی GitHub Pages (یک بار)
+
+اگر Pages غیرفعال است: **Settings → Pages → Source: GitHub Actions**
+— workflow موجود با هر پوش سایت را منتشر می‌کند.
 
 ## وضعیت
 
-نسخه فعلی: **نمایش عمومی** (Public Showcase) — معماری، دایرکتوری نمونه و سند پژوهش.
-فاز بعدی: MVP پایلوت استان قزوین.
+نسخه ۱.۱ — نمایش عمومی (Public Showcase) با دوزبانه/دارک‌مود/ثبت‌نام.
+فاز بعدی: MVP پایلوت استان قزوین. تاریخچه تغییرات: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## مجوز
 
 محتوای آموزشی و پژوهشی — © ۱۴۰۵ شاخه مشاوران نصر.
-
-
-## فعال‌سازی GitHub Pages (یک بار، ۲۰ ثانیه)
-
-سایت آماده است؛ فقط کافی است Pages روشن شود:
-
-1. به صفحه ریپو بروید: **https://github.com/AmirMotefaker/iranNSR/settings/pages**
-2. بخش **Build and deployment → Source** را روی **GitHub Actions** بگذارید.
-3. از آن پس، workflow `.github/workflows/deploy.yml` خودش با هر پوش سایت را منتشر می‌کند.
-
-آدرس سایت پس از فعال‌سازی: **https://amirmotefaker.github.io/iranNSR/**
-
-> اگر پیام «workflow با موفقیت اجرا شد» را در تب Actions دیدید اما سایت ۴۰۴ داد،
-> چند دقیقه صبر کنید و ری‌فرش کنید.
