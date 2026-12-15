@@ -367,3 +367,37 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
   .am-form{grid-template-columns:1fr}
   .ctrls .btn{padding:7px 12px;font-size:.82rem}
 }
+
+
+/* ===== پنج ستون پایه (چرا پلتفرم v3) ===== */
+#pillars{padding:56px 0}
+.pillar{display:grid;grid-template-columns:290px 1fr;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;margin-bottom:22px;position:relative;overflow:hidden;transition:.25s}
+.pillar:hover{box-shadow:var(--shadow2);transform:translateY(-2px)}
+.pillar-num{position:absolute;top:-14px;inset-inline-start:-8px;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--green),#0A3315);color:#fff;display:grid;place-items:center;font-size:1.7rem;font-weight:900;box-shadow:var(--shadow2);z-index:2}
+[data-theme="dark"] .pillar-num{background:linear-gradient(135deg,var(--green3),var(--green2))}
+.pillar-visual{background:var(--soft);border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:14px;min-height:150px}
+.pillar-visual svg{width:100%;max-width:260px;height:auto}
+.pillar-body h3{font-size:1.12rem;color:var(--ink);margin:0 0 8px;padding-inline-start:56px}
+.pillar-body p{font-size:.92rem;color:var(--muted);padding-inline-start:56px;line-height:2}
+.pillar-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 10px;padding-inline-start:56px}
+.ptag{background:var(--chip);color:var(--green2);border-radius:7px;padding:3px 10px;font-size:.72rem;font-weight:800}
+[data-theme="dark"] .ptag{color:var(--green3)}
+.ptag.w{background:#FFF6E5;color:#8A5E14}
+[data-theme="dark"] .ptag.w{background:#33270E;color:#F2C678}
+.pillar-live{font-size:.8rem;color:var(--green2);background:var(--soft);border-radius:10px;padding:9px 13px;margin:0;padding-inline-start:56px;font-weight:700}
+[data-theme="dark"] .pillar-live{color:var(--green3)}
+.pillars-loop{margin-top:34px;background:var(--soft);border:1px dashed var(--green);border-radius:18px;padding:18px;text-align:center}
+.pillars-loop svg{max-width:560px;width:100%;height:auto}
+@media (max-width:760px){
+  .pillar{grid-template-columns:1fr;padding:18px}
+  .pillar-body h3,.pillar-body p,.pillar-tags,.pillar-live{padding-inline-start:0}
+  .pillar-num{width:46px;height:46px;font-size:1.2rem;top:-10px}
+}
+
+/* نوار پنج ستون در صفحه اول */
+.pillars-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pstrip-item{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;transition:.2s;box-shadow:var(--shadow)}
+.pstrip-item:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--green)}
+.pstrip-item .pn{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--green),#0A3315);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+[data-theme="dark"] .pstrip-item .pn{background:linear-gradient(135deg,var(--green3),var(--green2))}
+.pstrip-item .pt{font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.7}

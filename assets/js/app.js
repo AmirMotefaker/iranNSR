@@ -67,29 +67,31 @@ function toggleLang() {
   return next;
 }
 
-/* ---------- consultants (real data from NSR consultants-branch portal) ---------- */
-const FIELD_FA = { "fHard": null }; // fields stored directly in fa text
+/* ---------- consultants (real data, v2 licence-array structure) ---------- */
+const FIELD_KEYS = ["fSoft", "fInfra", "fHard", "fNet", "fMgmt", "fAI", "fCCTV"];
+const FIELD_I18N = { fSoft: "fSoft2", fInfra: "fInfra2", fHard: "fHard2", fNet: "fNet", fMgmt: "fMgmt2", fAI: "fAI", fCCTV: "fCCTV" };
+function fieldName(k) { const L = I18N[curLang()]; return L[FIELD_I18N[k]] || k; }
 function allMembers() {
-  const lang = curLang();
-  // ذخیره‌های محلی کاربر + داده رسمی
-  const mine = myMembers().map(m => ({
-    n: m.n, g: m.g, f: m.f, fe: m.fe, s: m.s, g2: m.g2 || "", p: m.p, ap: false, mine: true
-  }));
+  const mine = myMembers().map(m => ({ n: m.n, g: m.g, lic: m.lic || [], s: m.s, p: m.p, mine: true }));
   return MEMBERS.concat(mine);
 }
 function memberCard(m) {
   const L = I18N[curLang()];
   const isFa = curLang() === "fa";
-  const field = isFa ? m.f : (m.fe || m.f);
   const prov = L[m.p] || m.p;
-  const ini = m.n.trim().split(/\s+/).slice(0, 2).map(x => x[0]).join(". ");
+  const ini = m.n.trim().split(/\s+/).slice(0, 2).map(x => x[0]).join(isFa ? "‌" : " ");
   const skills = m.s ? m.s.split("|").filter(Boolean) : [];
+  const lics = (m.lic || []).filter(l => l && l.f);
+  const dual = lics.length > 1;
+  const licHtml = lics.map(l => {
+    const yr = l.y ? (isFa ? " (" + L.yrLabel + " " + String(l.y).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) + ")" : " (issued " + l.y + ")") : "";
+    return fieldName(l.f) + yr;
+  }).join(isFa ? "، " : ", ");
   return `<div class="m-card">
     <div class="av">${ini}</div>
     <div style="flex:1">
-      <div class="nm">${m.n} — ${L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ''}</div>
-      <div class="meta">${field}${m.ap && isFa ? " (تقریبی)" : ""} • ${prov}</div>
-      ${m.g2 ? `<div class="meta">${isFa ? "گرایش رتبه ۲: " + m.g2.split("|").join("، ") : "Grade-2 tracks: " + m.g2.split("|").join(", ")}</div>` : ""}
+      <div class="nm">${m.n} — ${L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ""} ${dual ? '<span class="member-badge-dual">' + L.dualLicBadge + '</span>' : ""}</div>
+      <div class="meta">${L.licLabel}: ${licHtml} • ${prov}</div>
       ${skills.length ? `<div class="meta" style="margin-top:4px">${L.skills}${skills.join(isFa ? "، " : ", ")}</div>` : ""}
     </div>
   </div>`;
@@ -103,9 +105,8 @@ function matchDemo(instant) {
   const g = $("#dmGrade") ? parseInt($("#dmGrade").value, 10) : 2;
   const r = $("#result"), b = $("#matchBtn");
   if (!r || !b) return;
-  const FIELD_KEY = { fInfra: "شبکه و اینترنت", fSoft: "نرم‌افزار", fMgmt: "مشاوره مدیریت و آموزش", fHard: "سخت‌افزار و مشاوره زیرساخت" };
   const list = allMembers()
-    .filter(m => m.g <= g && (f === "all" || m.f === FIELD_KEY[f] || (f === "fSoft" && m.f === "نرم افزار")))
+    .filter(m => m.g <= g && (f === "all" || (m.lic || []).some(l => l.f === f)))
     .slice(0, 3);
   const render = () => {
     r.innerHTML = `<div class="rt">${L.matchOk(list.length)}</div>` +
@@ -119,8 +120,8 @@ function matchDemo(instant) {
   setTimeout(render, 650);
 }
 
-/* ---------- directory (real members) ---------- */
-const DIR_FIELDS = ["fInfra", "fSoft", "fMgmt", "fHard"];
+/* ---------- directory (real members, v2) ---------- */
+const DIR_FIELDS = ["fSoft", "fInfra", "fHard", "fNet", "fMgmt", "fAI", "fCCTV"];
 function renderDirectory() {
   const host = $("#directory");
   if (!host) return;
@@ -130,13 +131,15 @@ function renderDirectory() {
   const f = $("#dirField") ? $("#dirField").value : "all";
   const g = $("#dirGrade") ? $("#dirGrade").value : "all";
   const p = $("#dirProv") ? $("#dirProv").value : "all";
-  const FIELD_KEY = { fInfra: "شبکه و اینترنت", fSoft: "نرم‌افزار", fMgmt: "مشاوره مدیریت و آموزش", fHard: "سخت‌افزار و مشاوره زیرساخت" };
   const list = allMembers().filter(m => {
     if (g !== "all" && String(m.g) !== g) return false;
     if (p !== "all" && m.p !== p) return false;
-    if (f !== "all" && m.f !== FIELD_KEY[f] && !(f === "fSoft" && m.f === "نرم افزار")) return false;
+    if (f !== "all") {
+      const lics = (m.lic || []).map(l => l.f);
+      if (!lics.includes(f)) return false;
+    }
     if (q) {
-      const hay = (m.n + " " + m.f + " " + (m.s || "").replace(/\|/g, " ") + " " + (L[m.p] || ""));
+      const hay = (m.n + " " + (m.s || "").replace(/\|/g, " ") + " " + (L[m.p] || "") + " " + (m.lic || []).map(l => fieldName(l.f)).join(" "));
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -145,33 +148,73 @@ function renderDirectory() {
   if (cnt) cnt.textContent = L.found(list.length);
   host.innerHTML = list.length ? list.map(memberCard).join("")
     : `<p style="padding:20px;color:var(--muted);font-size:.9rem">${L.dirNoRes}</p>`;
-  // آمار سرصفحه دایرکتوری
+  // آمار زنده دایرکتوری
   const st = $("#dirStatsLine");
   if (st) {
     const all = allMembers();
     const provs = new Set(all.map(m => m.p));
-    st.textContent = L.dirStatsT(isFa ? "۷۴" : "74", isFa ? "۴" : "4", String(provs.size || 1));
+    const fields = new Set();
+    all.forEach(m => (m.lic || []).forEach(l => fields.add(l.f)));
+    const dual = all.filter(m => (m.lic || []).length > 1).length;
+    st.textContent = L.dirStatsT(isFa ? String(all.length).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(all.length), String(fields.size), String(provs.size)) + (dual ? (isFa ? " • " + String(dual).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) + " مشاور با دو مجوز" : " • " + dual + " dual-licensed") : "");
   }
 }
 
-/* ---------- add member ---------- */
+/* ---------- add member (v2: dual licence + issue year) ---------- */
+function amLicBlock(idx) {
+  // ساخت بلوک مجوز idx (۱ یا ۲) — برای فرم افزودن عضو
+  const L = I18N[curLang()];
+  const isFa = curLang() === "fa";
+  const opts = FIELD_KEYS.map(k => `<option value="${k}">${fieldName(k)}</option>`).join("");
+  return `<div class="lic-row" id="amLic${idx}" style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;margin-top:8px">
+    <div class="field" style="margin:0">
+      <label for="amLicField${idx}">${idx === 1 ? L.lic1 : L.lic2} — ${isFa ? "رشته تخصصی" : "Specialty field"}</label>
+      <select id="amLicField${idx}">${opts}</select>
+    </div>
+    <div class="field" style="margin:0">
+      <label for="amLicYear${idx}">${L.licYear}</label>
+      <input id="amLicYear${idx}" class="input" inputmode="numeric" placeholder="${L.licYearPh}">
+    </div>
+  </div>`;
+}
 const AM = {
+  toggleDual() {
+    const L = I18N[curLang()];
+    const yes = $("#amDualYes");
+    const has = yes && yes.checked;
+    let block2 = $("#amLic2");
+    if (has) {
+      if (!block2) {
+        const wrap = $("#amLicWrap");
+        if (wrap) wrap.insertAdjacentHTML("beforeend", amLicBlock(2));
+      } else { block2.style.display = "grid"; }
+    } else if (block2) { block2.remove(); }
+  },
   add() {
     const L = I18N[curLang()];
+    const isFa = curLang() === "fa";
     const name = ($("#amName") ? $("#amName").value : "").trim();
     if (!name) { AM.err(L.amErrName); return; }
     const dup = allMembers().some(m => m.n === name);
     if (dup) { AM.err(L.amErrDup); return; }
-    const f = $("#amField") ? $("#amField").value : "fInfra";
-    const FIELD_KEY = { fInfra: "شبکه و اینترنت", fSoft: "نرم‌افزار", fMgmt: "مشاوره مدیریت و آموزش", fHard: "سخت‌افزار و مشاوره زیرساخت" };
-    const FIELD_EN = { fInfra: "Networks & Internet", fSoft: "Software", fMgmt: "Management Consulting & Training", fHard: "Hardware & Infrastructure" };
+    // مجوزها
+    const f1 = $("#amLicField1") ? $("#amLicField1").value : null;
+    const y1v = $("#amLicYear1") ? $("#amLicYear1").value.trim() : "";
+    if (!f1) { AM.err(L.amErrLic); return; }
+    const lic = [{ f: f1, y: y1v ? (parseInt(y1v.replace(/[^0-9]/g, ""), 10) || null) : null }];
+    const has2 = $("#amDualYes") && $("#amDualYes").checked;
+    if (has2) {
+      const f2 = $("#amLicField2") ? $("#amLicField2").value : null;
+      const y2v = $("#amLicYear2") ? $("#amLicYear2").value.trim() : "";
+      if (f2) lic.push({ f: f2, y: y2v ? (parseInt(y2v.replace(/[^0-9]/g, ""), 10) || null) : null });
+    }
     const g = parseInt($("#amGrade") ? $("#amGrade").value : "3", 10) || 3;
     const p = $("#amProv") ? $("#amProv").value : "pTeh";
     const skills = ($("#amSkills") ? $("#amSkills").value : "").split(/[،,]/).map(s => s.trim()).filter(Boolean).join("|");
     const btn = $("#amAddBtn");
     btn.textContent = L.amAdding; btn.disabled = true;
     setTimeout(() => {
-      addMyMember({ n: name, g: g, f: FIELD_KEY[f], fe: FIELD_EN[f], s: skills, g2: "", p: p });
+      addMyMember({ n: name, g: g, lic: lic, s: skills, p: p });
       btn.textContent = L.amAdd; btn.disabled = false;
       AM.ok(L.amOk);
       renderDirectory();
