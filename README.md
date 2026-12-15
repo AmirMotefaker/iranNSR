@@ -43,3 +43,17 @@ iranNSR/
 ## مجوز
 
 محتوای آموزشی و پژوهشی — © ۱۴۰۵ شاخه مشاوران نصر.
+
+
+## فعال‌سازی GitHub Pages (یک بار، ۲۰ ثانیه)
+
+سایت آماده است؛ فقط کافی است Pages روشن شود:
+
+1. به صفحه ریپو بروید: **https://github.com/AmirMotefaker/iranNSR/settings/pages**
+2. بخش **Build and deployment → Source** را روی **GitHub Actions** بگذارید.
+3. از آن پس، workflow `.github/workflows/deploy.yml` خودش با هر پوش سایت را منتشر می‌کند.
+
+آدرس سایت پس از فعال‌سازی: **https://amirmotefaker.github.io/iranNSR/**
+
+> اگر پیام «workflow با موفقیت اجرا شد» را در تب Actions دیدید اما سایت ۴۰۴ داد،
+> چند دقیقه صبر کنید و ری‌فرش کنید.
