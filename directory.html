@@ -60,10 +60,13 @@
           <label for="dirField" data-i18n="fField">رشته</label>
           <select id="dirField" onchange="renderDirectory()">
             <option value="all" data-i18n="fAllFields">همه رشته‌ها</option>
-            <option value="fSoft" data-i18n="fSoft">نرم‌افزار</option>
-            <option value="fInfra" data-i18n="fInfra">زیرساخت و شبکه</option>
-            <option value="fHard" data-i18n="fHard">سخت‌افزار و زیرساخت</option>
-            <option value="fMgmt" data-i18n="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
+            <option value="fSoft" data-i18n="fSoft2">نرم‌افزار</option>
+            <option value="fInfra" data-i18n="fInfra2">زیرساخت و شبکه</option>
+            <option value="fHard" data-i18n="fHard2">سخت‌افزار و مشاوره زیرساخت</option>
+            <option value="fNet" data-i18n="fNet">شبکه و اینترنت</option>
+            <option value="fMgmt" data-i18n="fMgmt2">مشاوره مدیریت و تحول دیجیتال</option>
+            <option value="fAI" data-i18n="fAI">هوش مصنوعی و تحلیل داده</option>
+            <option value="fCCTV" data-i18n="fCCTV">پایش و نظارت تصویری</option>
           </select>
         </div>
         <div class="field">
@@ -80,7 +83,36 @@
           <select id="dirProv" onchange="renderDirectory()">
             <option value="all" data-i18n="fAllProvs">همه استان‌ها</option>
             <option value="pTeh" data-i18n="pTeh">تهران</option>
+            <option value="pAlb" data-i18n="pAlb">البرز</option>
+            <option value="pQaz" data-i18n="pQaz">قزوین</option>
+            <option value="pZan" data-i18n="pZan">زنجان</option>
+            <option value="pGzl" data-i18n="pGzl">گلستان</option>
+            <option value="pArb" data-i18n="pArb">اردبیل</option>
+            <option value="pAzW" data-i18n="pAzW">آذربایجان غربی</option>
             <option value="pAzE" data-i18n="pAzE">آذربایجان شرقی</option>
+            <option value="pKrd" data-i18n="pKrd">کردستان</option>
+            <option value="pHmd" data-i18n="pHmd">همدان</option>
+            <option value="pKrm" data-i18n="pKrm">کرمانشاه</option>
+            <option value="pIlm" data-i18n="pIlm">ایلام</option>
+            <option value="pLrs" data-i18n="pLrs">لرستان</option>
+            <option value="pMrk" data-i18n="pMrk">مرکزی</option>
+            <option value="pKhZ" data-i18n="pKhZ">خوزستان</option>
+            <option value="pChB" data-i18n="pChB">چهارمحال و بختیاری</option>
+            <option value="pKhn" data-i18n="pKhn">کهگیلویه و بویراحمد</option>
+            <option value="pBsh" data-i18n="pBsh">بوشهر</option>
+            <option value="pFrs" data-i18n="pFrs">فارس</option>
+            <option value="pHrm" data-i18n="pHrm">هرمزگان</option>
+            <option value="pKrmn" data-i18n="pKrmn">کرمان</option>
+            <option value="pSbl" data-i18n="pSbl">سیستان و بلوچستان</option>
+            <option value="pYzd" data-i18n="pYzd">یزد</option>
+            <option value="pEsf" data-i18n="pEsf">اصفهان</option>
+            <option value="pSmn" data-i18n="pSmn">سمنان</option>
+            <option value="pQom" data-i18n="pQom">قم</option>
+            <option value="pGln" data-i18n="pGln">گیلان</option>
+            <option value="pMzd" data-i18n="pMzd">مازندران</option>
+            <option value="pNKH" data-i18n="pNKH">خراسان شمالی</option>
+            <option value="pRZK" data-i18n="pRZK">خراسان رضوی</option>
+            <option value="pSKH" data-i18n="pSKH">خراسان جنوبی</option>
           </select>
         </div>
       </div>
@@ -105,15 +137,6 @@
           <input id="amName" class="input" data-i18n-ph="amNamePh" placeholder="مثلاً: علی رضایی">
         </div>
         <div class="field">
-          <label for="amField" data-i18n="amField">رشته تخصصی *</label>
-          <select id="amField">
-            <option value="fInfra" data-i18n="fInfra">زیرساخت و شبکه</option>
-            <option value="fSoft" data-i18n="fSoft">نرم‌افزار</option>
-            <option value="fMgmt" data-i18n="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
-            <option value="fHard" data-i18n="fHard">سخت‌افزار و زیرساخت</option>
-          </select>
-        </div>
-        <div class="field">
           <label for="amGrade" data-i18n="amGrade">رتبه *</label>
           <select id="amGrade">
             <option value="2" data-i18n="g2">رتبه ۲</option>
@@ -124,17 +147,74 @@
           <label for="amProv" data-i18n="amProvince">استان *</label>
           <select id="amProv">
             <option value="pTeh" data-i18n="pTeh">تهران</option>
-            <option value="pQaz" data-i18n="pQaz">قزوین</option>
-            <option value="pEsf" data-i18n="pEsf">اصفهان</option>
             <option value="pAlb" data-i18n="pAlb">البرز</option>
-            <option value="pGil" data-i18n="pGil">گیلان</option>
+            <option value="pQaz" data-i18n="pQaz">قزوین</option>
+            <option value="pZan" data-i18n="pZan">زنجان</option>
+            <option value="pGzl" data-i18n="pGzl">گلستان</option>
+            <option value="pArb" data-i18n="pArb">اردبیل</option>
+            <option value="pAzW" data-i18n="pAzW">آذربایجان غربی</option>
+            <option value="pAzE" data-i18n="pAzE">آذربایجان شرقی</option>
+            <option value="pKrd" data-i18n="pKrd">کردستان</option>
+            <option value="pHmd" data-i18n="pHmd">همدان</option>
+            <option value="pKrm" data-i18n="pKrm">کرمانشاه</option>
+            <option value="pIlm" data-i18n="pIlm">ایلام</option>
+            <option value="pLrs" data-i18n="pLrs">لرستان</option>
+            <option value="pMrk" data-i18n="pMrk">مرکزی</option>
+            <option value="pKhZ" data-i18n="pKhZ">خوزستان</option>
+            <option value="pChB" data-i18n="pChB">چهارمحال و بختیاری</option>
+            <option value="pKhn" data-i18n="pKhn">کهگیلویه و بویراحمد</option>
+            <option value="pBsh" data-i18n="pBsh">بوشهر</option>
             <option value="pFrs" data-i18n="pFrs">فارس</option>
+            <option value="pHrm" data-i18n="pHrm">هرمزگان</option>
+            <option value="pKrmn" data-i18n="pKrmn">کرمان</option>
+            <option value="pSbl" data-i18n="pSbl">سیستان و بلوچستان</option>
+            <option value="pYzd" data-i18n="pYzd">یزد</option>
+            <option value="pEsf" data-i18n="pEsf">اصفهان</option>
+            <option value="pSmn" data-i18n="pSmn">سمنان</option>
+            <option value="pQom" data-i18n="pQom">قم</option>
+            <option value="pGln" data-i18n="pGln">گیلان</option>
+            <option value="pMzd" data-i18n="pMzd">مازندران</option>
+            <option value="pNKH" data-i18n="pNKH">خراسان شمالی</option>
+            <option value="pRZK" data-i18n="pRZK">خراسان رضوی</option>
+            <option value="pSKH" data-i18n="pSKH">خراسان جنوبی</option>
           </select>
         </div>
         <div class="field">
           <label for="amSkills" data-i18n="amSkills">تخصص‌ها (با کاما جدا کنید)</label>
           <input id="amSkills" class="input" data-i18n-ph="amSkillsPh" placeholder="مثلاً: امنیت شبکه، مجازی‌سازی">
         </div>
+      </div>
+
+      <div style="margin-top:14px;font-weight:700;font-size:.9rem" data-i18n="licQ">آیا بیش از یک مجوز دارید؟</div>
+      <div style="display:flex;gap:18px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;cursor:pointer">
+          <input type="radio" name="amDual" id="amDualYes" onchange="AM.toggleDual()"> <span data-i18n="licYes">بله، مجوز دوم هم دارم</span>
+        </label>
+        <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;cursor:pointer">
+          <input type="radio" name="amDual" id="amDualNo" checked onchange="AM.toggleDual()"> <span data-i18n="licNo">خیر، فقط یک مجوز</span>
+        </label>
+      </div>
+
+      <div id="amLicWrap" style="margin-top:10px">
+        <div class="lic-row" id="amLic1" style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;margin-top:8px">
+          <div class="field" style="margin:0">
+            <label for="amLicField1" data-i18n="lic1">مجوز اول — رشته تخصصی</label>
+            <select id="amLicField1">
+              <option value="fSoft">نرم‌افزار</option>
+              <option value="fInfra">زیرساخت و شبکه</option>
+              <option value="fHard">سخت‌افزار و مشاوره زیرساخت</option>
+              <option value="fNet">شبکه و اینترنت</option>
+              <option value="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
+              <option value="fAI">هوش مصنوعی و تحلیل داده</option>
+              <option value="fCCTV">پایش و نظارت تصویری</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
+            <label for="amLicYear1" data-i18n="licYear">سال اخذ (مثلاً ۱۴۰۰)</label>
+            <input id="amLicYear1" class="input" inputmode="numeric" data-i18n-ph="licYearPh" placeholder="۱۴۰۰">
+          </div>
+        </div>
+        <div id="amLic2Slot"></div>
       </div>
       <div class="am-actions">
         <button class="btn btn-primary" id="amAddBtn" onclick="AM.add()" data-i18n="amAdd">افزودن به دایرکتوری</button>
