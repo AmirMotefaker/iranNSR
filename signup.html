@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت‌نام | پلتفرم جامع مشاوران نصر</title>
+<link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="description" content="ثبت‌نام در پلتفرم مشاوران نصر با شماره موبایل و کد تأیید پیامکی">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="signup">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="لوگو نصر">
+      <span class="txt">
+        <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+        <span class="en-sub" data-i18n="brandSub">NSR Consultants Platform</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="index.html" data-i18n="navHome">خانه</a>
+      <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="roadmap.html" data-i18n="navRoad">نقشه راه</a>
+      <a href="faq.html" data-i18n="navFaq">پرسش‌ها</a>
+    </nav>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark"><span class="moon">🌙</span><span class="sun">☀️</span></button>
+      <a class="btn btn-primary" href="signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
+  </div>
+</header>
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html" data-i18n="navHome">خانه</a> / <span data-i18n="suCrumb">ثبت‌نام</span></div>
+    <h1 data-i18n="suTitle">ثبت‌نام در پلتفرم</h1>
+    <p class="sub" data-i18n="suSub">با شماره موبایل خود وارد شوید؛ کد تأیید پیامکی برایتان ارسال می‌شود.</p>
+  </div>
+</div>
+
+<section style="padding-top:34px">
+  <div class="wrap">
+    <div class="auth-wrap">
+      <img class="auth-logo" src="assets/img/logo.png" alt="لوگو نصر">
+      <div class="auth-title" data-i18n="suTitle">ثبت‌نام در پلتفرم</div>
+      <div class="auth-sub" data-i18n="suSub">با شماره موبایل خود وارد شوید؛ کد تأیید پیامکی برایتان ارسال می‌شود.</div>
+
+      <div class="su-steps" style="display:flex;gap:6px;margin-bottom:18px;justify-content:center">
+        <span class="st" style="font-size:.72rem;font-weight:700;color:var(--muted);padding:3px 10px;border-radius:999px;background:var(--chip)"><span data-i18n="suStep1">شماره موبایل</span></span>
+        <span class="st" style="font-size:.72rem;font-weight:700;color:var(--muted);padding:3px 10px;border-radius:999px;background:var(--chip)"><span data-i18n="suStep2">کد تأیید</span></span>
+        <span class="st" style="font-size:.72rem;font-weight:700;color:var(--muted);padding:3px 10px;border-radius:999px;background:var(--chip)"><span data-i18n="suStep3">پروفایل</span></span>
+      </div>
+
+      <div class="auth-alert" id="suErr"></div>
+
+      <!-- Step 1: phone -->
+      <div id="suStep1">
+        <div class="field">
+          <label for="suPhone" data-i18n="suPhoneLbl">شماره موبایل</label>
+          <div class="phone-wrap">
+            <span class="cc">+98</span>
+            <input id="suPhone" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" style="direction:ltr">
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px" id="suSendBtn" onclick="SU.send()" data-i18n="suSend">ارسال کد تأیید</button>
+        <div class="sms-note" style="margin-top:16px">
+          <span data-i18n="suDemoNote">نسخه نمایشی: کد بالا شبیه‌سازی پیامک است. در نسخه عملیاتی با سرویس پیامکی واقعی (Kavenegar/SMS.ir/Ghasedak) ارسال می‌شود.</span>
+        </div>
+      </div>
+
+      <!-- Step 2: OTP -->
+      <div id="suStep2" style="display:none">
+        <div class="field" style="text-align:center">
+          <label style="text-align:center" data-i18n="suOtpLbl">کد ۶ رقمی پیامک‌شده را وارد کنید</label>
+        </div>
+        <div class="otp-row">
+          <input class="otp-box" inputmode="numeric" maxlength="1">
+          <input class="otp-box" inputmode="numeric" maxlength="1">
+          <input class="otp-box" inputmode="numeric" maxlength="1">
+          <input class="otp-box" inputmode="numeric" maxlength="1">
+          <input class="otp-box" inputmode="numeric" maxlength="1">
+          <input class="otp-box" inputmode="numeric" maxlength="1">
+        </div>
+        <div class="sms-note"><span data-i18n="suDemoCode">کد پیامک دمو</span>: <code id="demoCode">------</code></div>
+        <div class="timer" id="suTimer"></div>
+        <div style="text-align:center;margin-top:8px"><button class="resend" id="suResend" style="display:none" onclick="SU.send()" data-i18n="suResend">ارسال مجدد کد</button></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:12px" id="suVerifyBtn" onclick="SU.verify()" data-i18n="suVerify">تأیید و ادامه</button>
+      </div>
+
+      <!-- Step 3: profile -->
+      <div id="suStep3" style="display:none">
+        <div class="field">
+          <label for="suName" data-i18n="suNameLbl">نام و نام خانوادگی</label>
+          <input id="suName" class="input" data-i18n-ph="suNamePh" placeholder="مثلاً: Amir Motefaker">
+        </div>
+        <div class="field">
+          <label for="suRole" data-i18n="suRoleLbl">نقش شما</label>
+          <select id="suRole">
+            <option value="consultant" data-i18n="suRole1">مشاور (دارنده پروانه نصر)</option>
+            <option value="expert" data-i18n="suRole2">کارشناس/کارجو</option>
+            <option value="org" data-i18n="suRole3">سازمان (خریدار)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:10px" id="suFinishBtn" onclick="SU.finish()" data-i18n="suFinish">تکمیل ثبت‌نام</button>
+      </div>
+
+      <!-- Step 4: success -->
+      <div id="suStep4" style="display:none">
+        <div class="success-view">
+          <div class="big">✅</div>
+          <h3 data-i18n="suOkT">ثبت‌نام شما دریافت شد!</h3>
+          <p data-i18n="suOkP">پروفایل شما در نسخه عملیاتی پس از استعلام پروانه از سامانه نصر فعال می‌شود. ممنون که در فاز پایلوت همراه ما هستید.</p>
+          <div class="hero-cta" style="justify-content:center;margin-top:18px">
+            <a class="btn btn-primary" href="index.html" data-i18n="suOkBtn">بازگشت به خانه</a>
+            <a class="btn btn-ghost" href="directory.html" data-i18n="suOkBtn2">مشاهده دایرکتوری</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="terms" style="margin-top:20px" data-i18n="suTerms">با ثبت‌نام، قوانین پلتفرم را می‌پذیرید.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:10px">
+        <img src="assets/img/logo.png" alt="لوگو نصر">
+        <span class="txt"><span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span></span>
+      </a>
+      <ul>
+        <li data-i18n="footStatus">نسخه نمایشی عمومی — ۱۴۰۵</li>
+        <li data-i18n="footDes">طراحی‌شده بر پایه پژوهش راهبردی شاخه مشاوران</li>
+        <li data-i18n="footHost">میزبانی رایگان: GitHub Pages</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footPages">صفحه‌ها</h4>
+      <ul>
+        <li><a href="index.html" data-i18n="navHome">خانه</a></li>
+        <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="research.html" data-i18n="navResearch">سند پژوهش</a></li>
+        <li><a href="roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
+      <ul>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر — irannsr.org</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران</a></li>
+        <li data-i18n="resTar">سند تعرفه خدمات فناوری اطلاعات ۱۴۰۴</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy" data-i18n="copy">© ۱۴۰۵ — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
