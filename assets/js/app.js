@@ -1,3 +1,95 @@
+
+/* ---------- KB article v5: progress bar + rating + en/fa date ---------- */
+function initArticleUX() {
+  // نوار پیشرفت خواندن
+  const fill = document.getElementById("rpFill");
+  if (fill) {
+    const upd = () => {
+      const h = document.documentElement;
+      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+      fill.style.width = (p * 100).toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+  // تاریخ مقاله: فارسی/انگلیسی روی سوییچ زبان
+  const syncDates = () => {
+    const fa = document.documentElement.getAttribute("lang") === "fa";
+    document.querySelectorAll(".kh-date[data-date]").forEach(el => {
+      const iso = el.dataset.date;
+      try {
+        el.innerHTML = fa ? el.dataset.fa || el.innerHTML : new Date(iso + "T08:00:00+03:30").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · <b>08:00</b>";
+      } catch (e) {}
+    });
+  };
+  document.querySelectorAll(".kh-date[data-date]").forEach(el => { el.dataset.fa = el.innerHTML; });
+  syncDates();
+  window.addEventListener("langchange", syncDates);
+
+  // امتیازدهی
+  const box = document.getElementById("rateBox");
+  if (box) {
+    const artId = box.dataset.art;
+    const stars = Array.from(box.querySelectorAll(".rstar"));
+    const KEY = "nsr_rating_" + artId;
+    const saved = store.get(KEY, 0);
+    const paint = v => { stars.forEach(s => { s.classList.toggle("on", +s.dataset.v <= v); s.classList.toggle("voted", +s.dataset.v <= v); }); };
+    if (saved) paint(saved);
+    stars.forEach(s => {
+      s.addEventListener("mouseenter", () => paint(+s.dataset.v));
+      s.addEventListener("click", () => {
+        const v = +s.dataset.v;
+        store.set(KEY, v);
+        paint(v);
+        // میانگین نمایشی را به‌روز کن
+        const avgEl = document.getElementById("rateAvg");
+        const cntEl = document.getElementById("rateCount");
+        if (avgEl && cntEl) {
+          const cur = parseFloat(String(avgEl.textContent).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)) ) || 4.5;
+          const cnt = parseInt(String(cntEl.textContent).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))) || 20;
+          const newCnt = cnt + 1;
+          const newAvg = (cur * cnt + v) / newCnt;
+          const faDig = t => String(Math.round(t * 10) / 10).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+          avgEl.textContent = faDig(newAvg);
+          cntEl.textContent = faDig(newCnt);
+        }
+        const hint = document.getElementById("rateHint");
+        if (hint) { hint.textContent = (I18N[curLang()].kbRateThanks || "امتیاز شما ثبت شد؛ سپاس!"); }
+        setTimeout(() => { if (hint) hint.textContent = I18N[curLang()].kbRateHint || hint.textContent; }, 4000);
+      });
+    });
+    box.addEventListener("mouseleave", () => paint(store.get(KEY, 0)));
+  }
+}
+
+
+/* ---------- header v5: dropdown + burger + theme-icon + fa/en digits ---------- */
+function initHeaderUX() {
+  // dropdown های دسکتاپ
+  document.querySelectorAll('[data-dd-btn]').forEach(btn => {
+    const dd = btn.closest('[data-dd]');
+    btn.addEventListener('click', e => { e.stopPropagation(); document.querySelectorAll('[data-dd].open').forEach(o => { if (o !== dd) o.classList.remove('open'); }); dd.classList.toggle('open'); });
+    dd.querySelectorAll('.dd-menu a').forEach(a => a.addEventListener('click', () => dd.classList.remove('open')));
+  });
+  document.addEventListener('click', () => document.querySelectorAll('[data-dd].open').forEach(o => o.classList.remove('open')));
+  // همبرگری موبایل
+  const burger = document.getElementById('burgerBtn');
+  const mnav = document.getElementById('mnav');
+  if (burger && mnav) {
+    burger.addEventListener('click', e => { e.stopPropagation(); const open = mnav.classList.toggle('open'); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); });
+    mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mnav.classList.remove('open'); burger.classList.remove('open'); }));
+    document.addEventListener('click', e => { if (!mnav.contains(e.target) && !burger.contains(e.target)) { mnav.classList.remove('open'); burger.classList.remove('open'); } });
+  }
+  // اعداد شماره موبایل: فارسی در صفحه فارسی، انگلیسی در انگلیسی
+  const syncSocNums = () => {
+    const fa = document.documentElement.getAttribute('lang') === 'fa';
+    document.querySelectorAll('.soc-num[data-fa][data-en]').forEach(el => { el.textContent = fa ? el.dataset.fa : el.dataset.en; });
+  };
+  syncSocNums();
+  const _oldToggle = window.toggleLang;
+  window.addEventListener('langchange', syncSocNums);
+  return syncSocNums;
+}
+
 /* پلتفرم جامع مشاوران نصر — منطق سمت کاربر v2 (زبان/تم/دایرکتوری/OTP) */
 "use strict";
 
@@ -17,6 +109,11 @@ function applyTheme() {
   if (mode === "dark" || mode === "light") theme = mode;
   else theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", theme);
+  const tb = document.getElementById("themeBtn");
+  if (tb) {
+    tb.classList.toggle("auto", mode === "system");
+    tb.title = mode === "system" ? "Theme: auto" : mode === "light" ? "Theme: light" : "Theme: dark";
+  }
   return theme;
 }
 function cycleTheme() {
@@ -64,6 +161,7 @@ function toggleLang() {
   const next = curLang() === "fa" ? "en" : "fa";
   store.set(LANG_KEY, next);
   applyLang();
+  window.dispatchEvent(new Event("langchange"));
   return next;
 }
 
@@ -429,6 +527,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (themeBtn) themeBtn.addEventListener("click", () => { cycleTheme(); });
   const langBtn = $("#langBtn");
   if (langBtn) langBtn.addEventListener("click", () => { toggleLang(); });
+  initHeaderUX();
+  initArticleUX();
   if (document.body.dataset.page === "signup") { SU.bindOtp(); SU.showStep(1); }
   if ($("#directory")) renderDirectory();
   if ($("#newsGrid")) { window._newsCat = "all"; renderNews(); }

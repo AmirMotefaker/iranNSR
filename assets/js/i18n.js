@@ -251,6 +251,25 @@ const I18N = {
     whyForP2a: "پروفایل رسمی و مسیر درآمد: مشاوره، ناظر فنی، منتورینگ و تدریس.",
     whyForP3a: "موتور ارزش‌آفرینی عضو و ابزار اجرای بند ۳۰-۷ اساسنامه.",
     /* v1.3 keys */
+    tfTitle: "تعرفه خدمات فناوری اطلاعات", tfSub: "روند رسمی نرخ پایه خدمات فاوا از ۱۴۰۰ تا ۱۴۰۵ + نرخ مشاوران بر پایه رتبه — از اسناد رسمی سازمان نصر.",
+    tfChip1: "۶ سال داده", tfChip2: "منبع: اسناد رسمی نصر", tfChip3: "رشد کل",
+    tfH1: "هزار تومان — نرخ پایه ۱۴۰۵ (هر نفر-ساعت)", tfH2: "رشد نرخ پایه در ۱۴۰۵ نسبت به ۱۴۰۴", tfH3: "برابر شدن نرخ پایه طی ۶ سال",
+    tfNote: "نرخ پایه (S) از حداقل دستمزد قانون کار + سربارها محاسبه می‌شود؛ نرخ نهایی هر خدمت = S × ضرایب رده، مرتبه، مدرک، سابقه و رتبه شرکت.",
+    tfT1: "جدول ۱ — نرخ پایه هر سال", tfYear: "سال", tfS: "نرخ پایه (ریال/نفر-ساعت)", tfS2: "(تومان)", tfG: "رشد سالانه", tfSt: "وضعیت", tfOk: "سند رسمی", tfEst: "برآورد",
+    tfT2: "جدول ۲ — نرخ مشاوران ۱۴۰۵ (نفر-ساعت، ریال)",
+    tfT2note: "سطر رسمی جدول ۱۶-۲ سند ۱۴۰۵: مشاور، کارشناسی، سابقه ۶-۱۰ سال، حوزه نرم‌افزار — به‌تفکیک رتبه شرکت. اعداد پررنگ عین سند رسمی‌اند.",
+    tfGrade: "رتبه مشاور", tfF1: "شرکت رتبه ۱", tfF2: "شرکت رتبه ۲", tfF3: "شرکت رتبه ۳", tfF0: "بدون رتبه",
+    tfT3: "ضرایب رسمی تعرفه", tfC1: "مرتبه شغلی ↔ رتبه مشاور", tfC2: "ضریب رده «مشاور»", tfC3: "نظارت پروژه", tfC4: "ضریب حوزه", tfC5: "مشاور حقیقی",
+    tfCalc: "ماشین‌حساب رسمی تعرفه ↗", tfT4: "منابع",
+    tfDisc: "سند ۱۴۰۳ به‌دلیل فونت ناخوانای PDF رسمی، با برآورد روند (≈۲٫۳ میلیون ریال) نمایش داده شده؛ بقیه سال‌ها از اسناد رسمی تأیید شده‌اند.",
+
+    kbRateT: "امتیازدهی", kbRateVotes: "رأی", kbRateHint: "امتیاز شما ثبت می‌شود و در انتخاب مقالات بعدی به ما کمک می‌کند.", kbRateThanks: "امتیاز شما ثبت شد؛ سپاس!",
+    kbPrev: "مقاله قبلی", kbNext: "مقاله بعدی", kbBy: "تحریریه مشاوران نصر",
+    kbS1: "سکشن", kbS2: "جدول", kbS3: "پرسش",
+
+    navCatExplore: "کاوش", navCatAbout: "درباره پلتفرم", navCatMore: "دیگر", navTariff: "تعرفه خدمات",
+    resTar2: "تعرفه خدمات فاوا (۵ سال اخیر)",
+
     ctSubjectPh: "موضوع سوال", ctAuthorP: "بنیان‌گذار پلتفرم مشاوران نصر؛ طراح و توسعه‌دهنده مستقل فاوا.", ctAuthorSite: "amirmotefaker.ir",
 
     kbPgTitle: "پایگاه دانش مشاوران فاوا و هوش مصنوعی",
@@ -599,6 +618,25 @@ const I18N = {
     whyForP2a: "An official profile and income paths: consulting, supervision, mentoring, and teaching.",
     whyForP3a: "A member value engine and the execution tool of Article 30-7.",
     /* v1.3 keys */
+    tfTitle: "IT Service Tariffs", tfSub: "Official NSR base-rate trend 1400–1405 + consultant rates by grade — from official documents.",
+    tfChip1: "6 years of data", tfChip2: "Source: official NSR documents", tfChip3: "Total growth",
+    tfH1: "thousand tomans — 1405 base rate (per person-hour)", tfH2: "base-rate growth in 1405 vs 1404", tfH3: "× base rate over 6 years",
+    tfNote: "The base rate (S) derives from minimum wage + overheads; final rate = S × role, grade, degree, experience, and firm-rank coefficients.",
+    tfT1: "Table 1 — base rate per year", tfYear: "Year", tfS: "Base rate (Rial/person-hour)", tfS2: "(tomans)", tfG: "YoY growth", tfSt: "Status", tfOk: "official doc", tfEst: "estimate",
+    tfT2: "Table 2 — 1405 consultant rates (person-hour, Rial)",
+    tfT2note: "Official row of Table 16-2, 1405 document: consultant, BSc, 6–10 yrs, software — by firm rank. Bold numbers are verbatim from the official document.",
+    tfGrade: "Consultant grade", tfF1: "Firm rank 1", tfF2: "Firm rank 2", tfF3: "Firm rank 3", tfF0: "Unranked",
+    tfT3: "Official coefficients", tfC1: "Job grade ↔ consultant rank", tfC2: "Consultant role coefficient", tfC3: "Project supervision", tfC4: "Field coefficient", tfC5: "Individual consultant",
+    tfCalc: "Official tariff calculator ↗", tfT4: "Sources",
+    tfDisc: "The 1403 document's PDF font is unreadable, so a trend estimate (≈2.3M Rial) is shown; other years verified from official documents.",
+
+    kbRateT: "Rate this article", kbRateVotes: "votes", kbRateHint: "Your rating is stored and helps us pick future articles.", kbRateThanks: "Your rating was saved — thanks!",
+    kbPrev: "Previous article", kbNext: "Next article", kbBy: "NSR Editorial",
+    kbS1: "sections", kbS2: "tables", kbS3: "questions",
+
+    navCatExplore: "Explore", navCatAbout: "About", navCatMore: "More", navTariff: "Service Tariffs",
+    resTar2: "IT service tariffs (last 5 years)",
+
     ctSubjectPh: "Question subject", ctAuthorP: "Platform founder; independent ICT designer and developer.", ctAuthorSite: "amirmotefaker.ir",
 
     kbPgTitle: "Knowledge Base for ICT Consultants & AI",
