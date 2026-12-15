@@ -1,101 +1,119 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پلتفرم جامع مشاوران نصر | نخستین بازار ملی مشاوره فناوری اطلاعات</title>
+<title>پلتفرم جامع مشاوران نصر — نخستین بازار ملی مشاوره فناوری اطلاعات | پلتفرم جامع مشاوران نصر</title>
+<link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="description" content="نخستین پلتفرم ملی مشاوران دارای پروانه سازمان نظام صنفی رایانه‌ای کشور — دایرکتوری، تطبیق هوشمند، قرارداد و پرداخت امن">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-page="home">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
 
 <header>
   <div class="wrap nav">
-    <div class="brand">
-      <span class="logo">پ‌م</span>
-      <span>پلتفرم جامع مشاوران نصر</span>
-    </div>
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="لوگو نصر">
+      <span class="txt">
+        <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+        <span class="en-sub" data-i18n="brandSub">NSR Consultants Platform</span>
+      </span>
+    </a>
     <nav class="links">
-      <a href="index.html" class="on">خانه</a>
-      <a href="directory.html">دایرکتوری مشاوران</a>
-      <a href="modules.html">ماژول‌های پلتفرم</a>
-      <a href="research.html">سند پژوهش</a>
-      <a href="roadmap.html">نقشه راه</a>
-      <a href="faq.html">پرسش‌ها</a>
+      <a href="index.html" data-i18n="navHome">خانه</a>
+      <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="roadmap.html" data-i18n="navRoad">نقشه راه</a>
+      <a href="faq.html" data-i18n="navFaq">پرسش‌ها</a>
     </nav>
-    <a class="btn btn-primary" href="directory.html">یافتن مشاور</a>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark"><span class="moon">🌙</span><span class="sun">☀️</span></button>
+      <a class="btn btn-primary" href="signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
   </div>
 </header>
-
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><span class="dot"></span> نسخه نمایشی عمومی — به‌روح <span class="faYear"></span></span>
-      <h1>بازار ملی <em>مشاوران فناوری اطلاعات</em> دارای پروانه رسمی نصر</h1>
-      <p class="sub">جایی که سازمان‌ها مشاور تأییدشده می‌یابند، پروژه می‌سپارند و با خیال راحت قرارداد و تسویه می‌کنند — و مشاوران، تجربه ارزشمند خود را به درآمد پایدار تبدیل می‌کنند.</p>
+      <span class="pill"><span class="dot"></span> <span data-i18n="heroBadge">نسخه نمایشی عمومی — ۱۴۰۵</span></span>
+      <h1><span data-i18n="heroTitleA">بازار ملی </span><em data-i18n="heroTitleB">مشاوران فناوری اطلاعات</em><span data-i18n="heroTitleC"> دارای پروانه رسمی نصر</span></h1>
+      <p class="sub" data-i18n="heroSub">جایی که سازمان‌ها مشاور تأییدشده می‌یابند، پروژه می‌سپارند و با خیال راحت قرارداد و تسویه می‌کنند — و مشاوران، تجربه ارزشمند خود را به درآمد پایدار تبدیل می‌کنند.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="directory.html">جست‌وجوی مشاور تأییدشده</a>
-        <a class="btn btn-ghost" href="modules.html">معرفی پلتفرم برای مشاوران</a>
+        <a class="btn btn-primary" href="directory.html" data-i18n="heroBtn1">جست‌وجوی مشاور تأییدشده</a>
+        <a class="btn btn-ghost" href="modules.html" data-i18n="heroBtn2">معرفی پلتفرم برای مشاوران</a>
       </div>
-      <p class="trust"><b>۲۳ ماه</b> نقشه راه — <b>۷ ماژول</b> یکپارچه — قیمت‌گذاری مطابق <b>سند تعرفه نصر</b></p>
+      <p class="trust" data-i18n="trust">۲۳ ماه نقشه راه — ۷ ماژول یکپارچه — قیمت‌گذاری مطابق سند تعرفه نصر</p>
     </div>
 
     <div class="demo-card">
       <div class="demo-head">
-        <span class="t">تطبیق هوشمند مشاور (دمو)</span>
-        <span class="tag">استعلام زنده پروانه</span>
+        <span class="t" data-i18n="demoTitle">تطبیق هوشمند مشاور (دمو)</span>
+        <span class="tag" data-i18n="demoTag">استعلام زنده پروانه</span>
       </div>
       <div class="field">
-        <label for="dmField">رشته تخصصی</label>
-        <select id="dmField">
-          <option>زیرساخت و شبکه</option><option>نرم‌افزار</option>
-          <option>مشاوره مدیریت و تحول دیجیتال</option><option>امنیت اطلاعات</option>
-          <option>سخت‌افزار و زیرساخت</option><option>هوش مصنوعی و تحلیل داده</option>
+        <label for="dmField" data-i18n="fField">رشته تخصصی</label>
+        <select id="dmField" data-sel="fInfra">
+          <option value="fInfra" data-i18n="fInfra">زیرساخت و شبکه</option>
+          <option value="fSoft" data-i18n="fSoft">نرم‌افزار</option>
+          <option value="fMgmt" data-i18n="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
+          <option value="fSec" data-i18n="fSec">امنیت اطلاعات</option>
+          <option value="fHard" data-i18n="fHard">سخت‌افزار و زیرساخت</option>
+          <option value="fAI" data-i18n="fAI">هوش مصنوعی و تحلیل داده</option>
         </select>
       </div>
       <div class="grid2">
         <div class="field">
-          <label for="dmGrade">حداقل رتبه</label>
+          <label for="dmGrade" data-i18n="fGrade">حداقل رتبه</label>
           <select id="dmGrade">
-            <option value="1">رتبه ۱ (بالاترین)</option>
-            <option value="2" selected>رتبه ۲</option>
-            <option value="3">رتبه ۳</option>
+            <option value="1" data-i18n="g1">رتبه ۱ (بالاترین)</option>
+            <option value="2" selected data-i18n="g2">رتبه ۲</option>
+            <option value="3" data-i18n="g3">رتبه ۳</option>
           </select>
         </div>
         <div class="field">
-          <label for="dmProv">استان</label>
+          <label for="dmProv" data-i18n="fProv">استان</label>
           <select id="dmProv">
-            <option>همه استان‌ها</option><option>قزوین</option><option>تهران</option>
-            <option>اصفهان</option><option>البرز</option><option>گیلان</option><option>فارس</option>
+            <option value="all" data-i18n="fAllProvs">همه استان‌ها</option>
+            <option value="pQaz" data-i18n="pQaz">قزوین</option>
+            <option value="pTeh" data-i18n="pTeh">تهران</option>
+            <option value="pEsf" data-i18n="pEsf">اصفهان</option>
+            <option value="pAlb" data-i18n="pAlb">البرز</option>
+            <option value="pGil" data-i18n="pGil">گیلان</option>
+            <option value="pFrs" data-i18n="pFrs">فارس</option>
           </select>
         </div>
       </div>
-      <button class="match-btn" id="matchBtn" onclick="matchDemo()">تطبیق هوشمند مشاور</button>
+      <button class="match-btn" id="matchBtn" onclick="matchDemo()" data-i18n="matchBtn">تطبیق هوشمند مشاور</button>
       <div class="result" id="result"></div>
     </div>
   </div>
 
   <div class="wrap stats">
-    <div class="stat"><div class="n">۳</div><div class="l">رتبه مشاوران (۱ تا ۳)</div></div>
-    <div class="stat"><div class="n">۶</div><div class="l">رشته تخصصی آزمون نصر</div></div>
-    <div class="stat"><div class="n">۷</div><div class="l">ماژول یکپارچه پلتفرم</div></div>
-    <div class="stat"><div class="n">۴۸h</div><div class="l">زمان هدف تطبیق (فاز صفر)</div></div>
-    <div class="stat"><div class="n">۵٪+</div><div class="l">کارمزد شفاف معاملات</div></div>
+    <div class="stat"><div class="n" data-i18n="stat1n">۳</div><div class="l" data-i18n="stat1l">رتبه مشاوران (۱ تا ۳)</div></div>
+    <div class="stat"><div class="n" data-i18n="stat2n">۶</div><div class="l" data-i18n="stat2l">رشته تخصصی آزمون نصر</div></div>
+    <div class="stat"><div class="n" data-i18n="stat3n">۷</div><div class="l" data-i18n="stat3l">ماژول یکپارچه پلتفرم</div></div>
+    <div class="stat"><div class="n" data-i18n="stat4n">۴۸h</div><div class="l" data-i18n="stat4l">زمان هدف تطبیق (فاز صفر)</div></div>
+    <div class="stat"><div class="n" data-i18n="stat5n">۵٪+</div><div class="l" data-i18n="stat5l">کارمزد شفاف معاملات</div></div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">چرا این پلتفرم؟</div>
-      <h2>پاسخ به یک خلأ واقعی در بازار فناوری اطلاعات ایران</h2>
-      <p>سازمان نظام صنفی رایانه‌ای کشور اعتبار مشاوران را با آزمون، رتبه و سند تعرفه ساخته است؛ اما لایه‌ای که تقاضای واقعی سازمان‌ها را به این اعتبار وصل کند — بازار، قرارداد و پرداخت — هنوز وجود ندارد. این پلتفرم همان لایه گمشده است.</p>
+      <div class="kicker" data-i18n="whyKicker">چرا این پلتفرم؟</div>
+      <h2 data-i18n="whyTitle">پاسخ به یک خلأ واقعی در بازار فناوری اطلاعات ایران</h2>
+      <p data-i18n="whySub">سازمان نظام صنفی رایانه‌ای کشور اعتبار مشاوران را با آزمون، رتبه و سند تعرفه ساخته است؛ اما لایه‌ای که تقاضای واقعی سازمان‌ها را به این اعتبار وصل کند — بازار، قرارداد و پرداخت — هنوز وجود ندارد. این پلتفرم همان لایه گمشده است.</p>
     </div>
     <div class="mods">
-      <div class="mod"><div class="ico">🪪</div><h3>اعتبار جست‌وجوپذیر</h3><p>پروانه و رتبه مشاور از سند خام به پروفایل قابل استعلام و تاریخچه اجرایی تبدیل می‌شود؛ خریدار در همان جست‌وجوی اول به مشاور مجاز می‌رسد.</p></div>
-      <div class="mod"><div class="ico">⚖️</div><h3>قیمت مطابق سند تعرفه</h3><p>ماشین‌حساب تعرفه داخلی، فرمول نفر-ساعت سند رسمی را اعمال می‌کند؛ نه فروش زیر قیمت، نه چانه‌زنی کور.</p></div>
-      <div class="mod"><div class="ico">🤝</div><h3>قرارداد و پرداخت امن</h3><p>قالب قرارداد استاندارد، اسکرو داخلی و داوری فنی کمیسیون مشاوران برای هر معامله؛ اعتماد دوطرفه ساخته می‌شود.</p></div>
-      <div class="mod"><div class="ico">🌐</div><h3>شبکه ملی مشاوران</h3><p>منتورینگ ساخت‌یافته مشاوران رتبه ۱ و ۲ برای پایه‌ها، انجمن‌های رسته‌ای و تیم‌های چندمشاوری برای پروژه‌های بزرگ.</p></div>
+      <div class="mod"><div class="ico">🪪</div><h3 data-i18n="m1h">اعتبار جست‌وجوپذیر</h3><p data-i18n="m1p">پروانه و رتبه مشاور از سند خام به پروفایل قابل استعلام و تاریخچه اجرایی تبدیل می‌شود؛ خریدار در همان جست‌وجوی اول به مشاور مجاز می‌رسد.</p></div>
+      <div class="mod"><div class="ico">⚖️</div><h3 data-i18n="m2h">قیمت مطابق سند تعرفه</h3><p data-i18n="m2p">ماشین‌حساب تعرفه داخلی، فرمول نفر-ساعت سند رسمی را اعمال می‌کند؛ نه فروش زیر قیمت، نه چانه‌زنی کور.</p></div>
+      <div class="mod"><div class="ico">🤝</div><h3 data-i18n="m3h">قرارداد و پرداخت امن</h3><p data-i18n="m3p">قالب قرارداد استاندارد، اسکرو داخلی و داوری فنی کمیسیون مشاوران برای هر معامله؛ اعتماد دوطرفه ساخته می‌شود.</p></div>
+      <div class="mod"><div class="ico">🌐</div><h3 data-i18n="m4h">شبکه ملی مشاوران</h3><p data-i18n="m4p">منتورینگ ساخت‌یافته مشاوران رتبه ۱ و ۲ برای پایه‌ها، انجمن‌های رسته‌ای و تیم‌های چندمشاوری برای پروژه‌های بزرگ.</p></div>
     </div>
   </div>
 </section>
@@ -103,15 +121,15 @@
 <section class="alt" id="flow">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">مسیر همکاری</div>
-      <h2>از درخواست تا تسویه، در پنج گام</h2>
+      <div class="kicker" data-i18n="flowKicker">مسیر همکاری</div>
+      <h2 data-i18n="flowTitle">از درخواست تا تسویه، در پنج گام</h2>
     </div>
     <div class="flow">
-      <div class="step"><h4>ثبت درخواست</h4><p>سازمان نیاز را در قالب استاندارد ثبت می‌کند؛ کمتر از ۵ دقیقه.</p></div>
-      <div class="step"><h4>تطبیق و انتخاب</h4><p>فهرست کوتاه ۳ تا ۵ نفره با دلایل شفاف تطبیق؛ مصاحبه ۱۵ دقیقه‌ای رایگان با هر نامزد.</p></div>
-      <div class="step"><h4>قرارداد استاندارد</h4><p>مطابق سند تعرفه نصر؛ صورتجلسه شروع و نقاط تحویل مشخص.</p></div>
-      <div class="step"><h4>اجرا با پایش</h4><p>گزارش‌های مرحله‌ای ثبت در پنل؛ در صورت اختلاف، داوری فنی کمیسیون مشاوران.</p></div>
-      <div class="step"><h4>تسویه و امتیاز</h4><p>پرداخت به مشاور پس از تأیید تحویل؛ امتیاز کیفیت به پروفایل می‌چسبد.</p></div>
+      <div class="step"><h4 data-i18n="s1h">ثبت درخواست</h4><p data-i18n="s1p">سازمان نیاز را در قالب استاندارد ثبت می‌کند؛ کمتر از ۵ دقیقه.</p></div>
+      <div class="step"><h4 data-i18n="s2h">تطبیق و انتخاب</h4><p data-i18n="s2p">فهرست کوتاه ۳ تا ۵ نفره با دلایل شفاف تطبیق؛ مصاحبه ۱۵ دقیقه‌ای رایگان با هر نامزد.</p></div>
+      <div class="step"><h4 data-i18n="s3h">قرارداد استاندارد</h4><p data-i18n="s3p">مطابق سند تعرفه نصر؛ صورتجلسه شروع و نقاط تحویل مشخص.</p></div>
+      <div class="step"><h4 data-i18n="s4h">اجرا با پایش</h4><p data-i18n="s4p">گزارش‌های مرحله‌ای ثبت در پنل؛ در صورت اختلاف، داوری فنی کمیسیون مشاوران.</p></div>
+      <div class="step"><h4 data-i18n="s5h">تسویه و امتیاز</h4><p data-i18n="s5p">پرداخت به مشاور پس از تأیید تحویل؛ امتیاز کیفیت به پروفایل می‌چسبد.</p></div>
     </div>
   </div>
 </section>
@@ -119,21 +137,21 @@
 <section id="compare">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">تمایز رقابتی</div>
-      <h2>چرا پلتفرم مشاوران نصر متفاوت است؟</h2>
-      <p>بر پایه تحقیق تطبیقی مدل‌های جهانی (GLG، Catalant، Toptal) و داخلی (پونیشا، کارلنسر، پرتال‌های فعلی نصر).</p>
+      <div class="kicker" data-i18n="cmpKicker">تمایز رقابتی</div>
+      <h2 data-i18n="cmpTitle">چرا پلتفرم مشاوران نصر متفاوت است؟</h2>
+      <p data-i18n="cmpSub">بر پایه تحقیق تطبیقی مدل‌های جهانی (GLG، Catalant، Toptal) و داخلی (پونیشا، کارلنسر، پرتال‌های فعلی نصر).</p>
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>قابلیت</th><th>پلتفرم مشاوران نصر</th><th>پونیشا / کارلنسر</th><th>پرتال‌های فعلی نصر</th></tr></thead>
+        <thead><tr><th data-i18n="tF">قابلیت</th><th data-i18n="tUs">پلتفرم مشاوران نصر</th><th data-i18n="tP">پونیشا / کارلنسر</th><th data-i18n="tN">پرتال‌های فعلی نصر</th></tr></thead>
         <tbody>
-          <tr><td>اعتبارسنجی صنفی (پروانه رسمی)</td><td class="yes">✓ هسته ورود</td><td class="no">✗ ندارد</td><td class="yes">✓ دارد</td></tr>
-          <tr><td>ثبت درخواست سازمانی B2B</td><td class="yes">✓ سه قالب</td><td class="no">✗ عمومی</td><td class="no">✗ ندارد</td></tr>
-          <tr><td>تطبیق هوشمند رتبه/رشته/استان</td><td class="yes">✓</td><td class="no">✗ جست‌وجوی آزاد</td><td class="no">✗ فیلتر ساده</td></tr>
-          <tr><td>قیمت‌گذاری مطابق سند تعرفه نصر</td><td class="yes">✓ ماشین‌حساب</td><td class="no">✗ چانه‌زنی آزاد</td><td class="no">✗ سند ثابت</td></tr>
-          <tr><td>قرارداد و اسکرو پرداخت</td><td class="yes">✓</td><td class="no">✗ ناقص</td><td class="no">✗</td></tr>
-          <tr><td>منتورینگ ارشد (رتبه ۱ و ۲) به پایه</td><td class="yes">✓ ساخت‌یافته</td><td class="no">✗</td><td class="no">✗</td></tr>
-          <tr><td>امتیاز کیفیت عمومی و تاریخچه</td><td class="yes">✓</td><td class="no">✗ رتبه کاربر</td><td class="no">✗</td></tr>
+          <tr><td data-i18n="r1c">اعتبارسنجی صنفی (پروانه رسمی)</td><td class="yes" data-i18n="r1v">✓ هسته ورود</td><td class="no" data-i18n="r2n">✗ ندارد</td><td class="yes" data-i18n="r1n">✓ دارد</td></tr>
+          <tr><td data-i18n="r2c">ثبت درخواست سازمانی B2B</td><td class="yes" data-i18n="r1b">✓ سه قالب</td><td class="no" data-i18n="r2b">✗ عمومی</td><td class="no" data-i18n="r2n">✗ ندارد</td></tr>
+          <tr><td data-i18n="r3c">تطبیق هوشمند رتبه/رشته/استان</td><td class="yes" data-i18n="yes">✓</td><td class="no" data-i18n="r3b">✗ جست‌وجوی آزاد</td><td class="no" data-i18n="r3n">✗ فیلتر ساده</td></tr>
+          <tr><td data-i18n="r4c">قیمت‌گذاری مطابق سند تعرفه نصر</td><td class="yes" data-i18n="yes">✓ ماشین‌حساب</td><td class="no" data-i18n="r4b">✗ چانه‌زنی آزاد</td><td class="no" data-i18n="r4n">✗ سند ثابت</td></tr>
+          <tr><td data-i18n="r5c">قرارداد و اسکرو پرداخت</td><td class="yes" data-i18n="yes">✓</td><td class="no" data-i18n="r5b">✗ ناقص</td><td class="no" data-i18n="no">✗</td></tr>
+          <tr><td data-i18n="r6c">منتورینگ ارشد (رتبه ۱ و ۲) به پایه</td><td class="yes" data-i18n="yes">✓ ساخت‌یافته</td><td class="no" data-i18n="r6b">✗</td><td class="no" data-i18n="no">✗</td></tr>
+          <tr><td data-i18n="r7c">امتیاز کیفیت عمومی و تاریخچه</td><td class="yes" data-i18n="yes">✓</td><td class="no" data-i18n="r7b">✗ رتبه کاربر</td><td class="no" data-i18n="no">✗</td></tr>
         </tbody>
       </table>
     </div>
@@ -142,36 +160,36 @@
 
 <section class="alt" id="personas">
   <div class="wrap">
-    <div class="sec-head"><div class="kicker">برای چه کسی؟</div><h2>سه گروه، سه ارزش متفاوت</h2></div>
+    <div class="sec-head"><div class="kicker" data-i18n="perKicker">برای چه کسی؟</div><h2 data-i18n="perTitle">سه گروه، سه ارزش متفاوت</h2></div>
     <div class="personas">
       <div class="persona a">
-        <div class="role">خریدار سازمانی</div>
-        <h3>دستگاه، بانک، شرکت صنعتی</h3>
+        <div class="role" data-i18n="p1r">خریدار سازمانی</div>
+        <h3 data-i18n="p1h">دستگاه، بانک، شرکت صنعتی</h3>
         <ul>
-          <li>دسترسی به مشاوران دارای پروانه معتبر در ۴۸ ساعت</li>
-          <li>قیمت مطابق سند تعرفه — قابل استناد در مناقصه</li>
-          <li>قرارداد استاندارد و داوری فنی کمیسیون مشاوران</li>
-          <li>گزارش نظارت فنی مستند برای پرونده پروژه</li>
+          <li data-i18n="p1a">دسترسی به مشاوران دارای پروانه معتبر در ۴۸ ساعت</li>
+          <li data-i18n="p1b">قیمت مطابق سند تعرفه — قابل استناد در مناقصه</li>
+          <li data-i18n="p1c">قرارداد استاندارد و داوری فنی کمیسیون مشاوران</li>
+          <li data-i18n="p1d">گزارش نظارت فنی مستند برای پرونده پروژه</li>
         </ul>
       </div>
       <div class="persona b">
-        <div class="role">مشاور عضو نصر</div>
-        <h3>از رتبه ۳ تا رتبه ۱</h3>
+        <div class="role" data-i18n="p2r">مشاور عضو نصر</div>
+        <h3 data-i18n="p2h">از رتبه ۳ تا رتبه ۱</h3>
         <ul>
-          <li>پروفایل تأییدشده با استعلام زنده و تاریخچه اجرایی</li>
-          <li>دریافت پروژه بدون هزینه پیشنهاددهی</li>
-          <li>مسیر درآمد: مشاوره، ناظر فنی، تدریس، منتورینگ</li>
-          <li>ارتقای مهارت و شبکه با انجمن‌های رسته‌ای</li>
+          <li data-i18n="p2a">پروفایل تأییدشده با استعلام زنده و تاریخچه اجرایی</li>
+          <li data-i18n="p2b">دریافت پروژه بدون هزینه پیشنهاددهی</li>
+          <li data-i18n="p2c">مسیر درآمد: مشاوره، ناظر فنی، تدریس، منتورینگ</li>
+          <li data-i18n="p2d">ارتقای مهارت و شبکه با انجمن‌های رسته‌ای</li>
         </ul>
       </div>
       <div class="persona c">
-        <div class="role">شاخه مشاوران نصر</div>
-        <h3>هیئت‌مدیره و کمیسیون</h3>
+        <div class="role" data-i18n="p3r">شاخه مشاوران نصر</div>
+        <h3 data-i18n="p3h">هیئت‌مدیره و کمیسیون</h3>
         <ul>
-          <li>موتور ارزش‌آفرینی عضو و رفع شکاف تمدید عضویت</li>
-          <li>داده تجمیعی برای سیاست‌گذاری و گزارش بازار</li>
-          <li>ابزار اجرای مأموریت ارجاع کار (بند ۳۰-۷ اساسنامه)</li>
-          <li>درآمد پایدار برای توسعه شاخه و رفاه اعضا</li>
+          <li data-i18n="p3a">موتور ارزش‌آفرینی عضو و رفع شکاف تمدید عضویت</li>
+          <li data-i18n="p3b">داده تجمیعی برای سیاست‌گذاری و گزارش بازار</li>
+          <li data-i18n="p3c">ابزار اجرای مأموریت ارجاع کار (بند ۳۰-۷ اساسنامه)</li>
+          <li data-i18n="p3d">درآمد پایدار برای توسعه شاخه و رفاه اعضا</li>
         </ul>
       </div>
     </div>
@@ -181,11 +199,11 @@
 <section id="cta">
   <div class="wrap">
     <div class="cta-band">
-      <h2>از پایلوت قزوین تا پلتفرم ملی</h2>
-      <p>پژوهش راهبردی کامل — تحلیل بازار، مدل درآمدی، معماری هفت‌ماژولی، ۱۲ راهکار کسب پروژه و نقشه راه ۲۳ ماهه — در صفحه سند پژوهش در دسترس است.</p>
+      <h2 data-i18n="cta1Title">از پایلوت قزوین تا پلتفرم ملی</h2>
+      <p data-i18n="cta1Sub">پژوهش راهبردی کامل — تحلیل بازار، مدل درآمدی، معماری هفت‌ماژولی، ۱۲ راهکار کسب پروژه و نقشه راه ۲۳ ماهه — در صفحه سند پژوهش در دسترس است.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="research.html">مشاهده سند پژوهش</a>
-        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="roadmap.html">نقشه راه ۲۳ ماهه</a>
+        <a class="btn btn-gold" href="research.html" data-i18n="heroBtn3">مشاهده سند پژوهش</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="roadmap.html" data-i18n="heroBtn4">نقشه راه ۲۳ ماهه</a>
       </div>
     </div>
   </div>
@@ -194,35 +212,41 @@
 <footer>
   <div class="wrap cols">
     <div>
-      <h4>پلتفرم جامع مشاوران نصر</h4>
+      <a class="brand" href="index.html" style="margin-bottom:10px">
+        <img src="assets/img/logo.png" alt="لوگو نصر">
+        <span class="txt"><span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span></span>
+      </a>
       <ul>
-        <li>نسخه نمایشی عمومی — <span class="faYear"></span></li>
-        <li>طراحی‌شده بر پایه پژوهش راهبردی شاخه مشاوران</li>
-        <li>میزبانی رایگان: GitHub Pages</li>
+        <li data-i18n="footStatus">نسخه نمایشی عمومی — ۱۴۰۵</li>
+        <li data-i18n="footDes">طراحی‌شده بر پایه پژوهش راهبردی شاخه مشاوران</li>
+        <li data-i18n="footHost">میزبانی رایگان: GitHub Pages</li>
       </ul>
     </div>
     <div>
-      <h4>صفحه‌ها</h4>
+      <h4 data-i18n="footPages">صفحه‌ها</h4>
       <ul>
-        <li><a href="directory.html">دایرکتوری مشاوران</a></li>
-        <li><a href="modules.html">ماژول‌های پلتفرم</a></li>
-        <li><a href="research.html">سند پژوهش</a></li>
-        <li><a href="roadmap.html">نقشه راه</a></li>
-        <li><a href="faq.html">پرسش‌های متداول</a></li>
+        <li><a href="index.html" data-i18n="navHome">خانه</a></li>
+        <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="research.html" data-i18n="navResearch">سند پژوهش</a></li>
+        <li><a href="roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
       </ul>
     </div>
     <div>
-      <h4>منابع صنفی</h4>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
       <ul>
-        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener">پرتال سازمان نصر — irannsr.org</a></li>
-        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener">پرتال مشاوران تهران</a></li>
-        <li>سند تعرفه خدمات فناوری اطلاعات ۱۴۰۴</li>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر — irannsr.org</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران</a></li>
+        <li data-i18n="resTar">سند تعرفه خدمات فناوری اطلاعات ۱۴۰۴</li>
       </ul>
     </div>
   </div>
-  <div class="wrap copy">© <span class="faYear"></span> — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
+  <div class="wrap copy" data-i18n="copy">© ۱۴۰۵ — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
 </footer>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

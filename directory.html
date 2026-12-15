@@ -1,37 +1,47 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دایرکتوری مشاوران | پلتفرم جامع مشاوران نصر</title>
+<link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="description" content="جست‌وجو و فیلتر مشاوران دارای پروانه سازمان نصر بر پایه رشته، رتبه و استان">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-page="directory">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
 
 <header>
   <div class="wrap nav">
-    <div class="brand">
-      <span class="logo">پ‌م</span>
-      <span>پلتفرم جامع مشاوران نصر</span>
-    </div>
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="لوگو نصر">
+      <span class="txt">
+        <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+        <span class="en-sub" data-i18n="brandSub">NSR Consultants Platform</span>
+      </span>
+    </a>
     <nav class="links">
-      <a href="index.html">خانه</a>
-      <a href="directory.html" class="on">دایرکتوری مشاوران</a>
-      <a href="modules.html">ماژول‌های پلتفرم</a>
-      <a href="research.html">سند پژوهش</a>
-      <a href="roadmap.html">نقشه راه</a>
-      <a href="faq.html">پرسش‌ها</a>
+      <a href="index.html" data-i18n="navHome">خانه</a>
+      <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="roadmap.html" data-i18n="navRoad">نقشه راه</a>
+      <a href="faq.html" data-i18n="navFaq">پرسش‌ها</a>
     </nav>
-    <a class="btn btn-primary" href="index.html#flow">ثبت درخواست مشاوره</a>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark"><span class="moon">🌙</span><span class="sun">☀️</span></button>
+      <a class="btn btn-primary" href="signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
   </div>
 </header>
-
 <div class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">خانه</a> / دایرکتوری مشاوران</div>
-    <h1>دایرکتوری مشاوران دارای پروانه نصر</h1>
-    <p class="sub">نمایش عمومی نسخه است. در نسخه عملیاتی، این دایرکتوری با استعلام زنده پروانه اعضا از سامانه رسمی سازمان نصر کامل و به‌روزرسانی می‌شود؛ داده‌های فعلی نمونه‌اند.</p>
+    <div class="crumbs"><a href="index.html" data-i18n="navHome">خانه</a> / <span data-i18n="dirCrumb">دایرکتوری مشاوران</span></div>
+    <h1 data-i18n="dirTitle">دایرکتوری مشاوران دارای پروانه نصر</h1>
+    <p class="sub" data-i18n="dirSub">نمایش عمومی نسخه است. در نسخه عملیاتی، این دایرکتوری با استعلام زنده پروانه اعضا از سامانه رسمی سازمان نصر کامل و به‌روزرسانی می‌شود؛ داده‌های فعلی نمونه‌اند.</p>
   </div>
 </div>
 
@@ -39,33 +49,45 @@
   <div class="wrap">
     <div class="demo-card" style="margin-bottom:22px">
       <div class="demo-head">
-        <span class="t">فیلتر جست‌وجوی مشاوران</span>
-        <span class="tag" id="dirCount">۱۲ مشاور (داده نمونه)</span>
+        <span class="t" data-i18n="demoTitle">فیلتر جست‌وجوی مشاوران</span>
+        <span class="tag" id="dirCount" data-i18n="dirCount">۱۲ مشاور (داده نمونه)</span>
       </div>
       <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));display:grid;gap:10px">
         <div class="field">
-          <label for="dirQ">جست‌وجوی آزاد (نام/تخصص)</label>
-          <input id="dirQ" class="input" oninput="renderDirectory()" placeholder="مثلاً: امنیت شبکه">
+          <label for="dirQ" data-i18n="fFree">جست‌وجوی آزاد (نام/تخصص)</label>
+          <input id="dirQ" class="input" oninput="renderDirectory()" data-i18n-ph="fFree" placeholder="جست‌وجوی آزاد">
         </div>
         <div class="field">
-          <label for="dirField">رشته</label>
+          <label for="dirField" data-i18n="fField">رشته</label>
           <select id="dirField" onchange="renderDirectory()">
-            <option>همه رشته‌ها</option><option>نرم‌افزار</option><option>زیرساخت و شبکه</option>
-            <option>سخت‌افزار و زیرساخت</option><option>مشاوره مدیریت و تحول دیجیتال</option>
-            <option>امنیت اطلاعات</option><option>هوش مصنوعی و تحلیل داده</option>
+            <option value="all" data-i18n="fAllFields">همه رشته‌ها</option>
+            <option value="fSoft" data-i18n="fSoft">نرم‌افزار</option>
+            <option value="fInfra" data-i18n="fInfra">زیرساخت و شبکه</option>
+            <option value="fHard" data-i18n="fHard">سخت‌افزار و زیرساخت</option>
+            <option value="fMgmt" data-i18n="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
+            <option value="fSec" data-i18n="fSec">امنیت اطلاعات</option>
+            <option value="fAI" data-i18n="fAI">هوش مصنوعی و تحلیل داده</option>
           </select>
         </div>
         <div class="field">
-          <label for="dirGrade">رتبه</label>
+          <label for="dirGrade" data-i18n="fGrade">رتبه</label>
           <select id="dirGrade" onchange="renderDirectory()">
-            <option>همه رتبه‌ها</option><option>رتبه ۱</option><option>رتبه ۲</option><option>رتبه ۳</option>
+            <option value="all" data-i18n="fAllGrades">همه رتبه‌ها</option>
+            <option value="1" data-i18n="g1">رتبه ۱</option>
+            <option value="2" data-i18n="g2">رتبه ۲</option>
+            <option value="3" data-i18n="g3">رتبه ۳</option>
           </select>
         </div>
         <div class="field">
-          <label for="dirProv">استان</label>
+          <label for="dirProv" data-i18n="fProv">استان</label>
           <select id="dirProv" onchange="renderDirectory()">
-            <option>همه استان‌ها</option><option>تهران</option><option>قزوین</option>
-            <option>اصفهان</option><option>البرز</option><option>گیلان</option><option>فارس</option>
+            <option value="all" data-i18n="fAllProvs">همه استان‌ها</option>
+            <option value="pTeh" data-i18n="pTeh">تهران</option>
+            <option value="pQaz" data-i18n="pQaz">قزوین</option>
+            <option value="pEsf" data-i18n="pEsf">اصفهان</option>
+            <option value="pAlb" data-i18n="pAlb">البرز</option>
+            <option value="pGil" data-i18n="pGil">گیلان</option>
+            <option value="pFrs" data-i18n="pFrs">فارس</option>
           </select>
         </div>
       </div>
@@ -74,11 +96,11 @@
     <div id="directory"></div>
 
     <div class="cta-band" style="margin-top:40px">
-      <h2>مشاور هستید؟ پروفایل خود را ثبت کنید</h2>
-      <p>در نسخه عملیاتی، ثبت‌نام مشاوران با تأیید شماره عضویت و استعلام پروانه از سامانه رسمی نصر انجام می‌شود؛ پس از تأیید، پروفایل در همین دایرکتوری نمایش داده خواهد شد.</p>
+      <h2 data-i18n="dirCtaT">مشاور هستید؟ پروفایل خود را ثبت کنید</h2>
+      <p data-i18n="dirCtaS">در نسخه عملیاتی، ثبت‌نام مشاوران با تأیید شماره عضویت و استعلام پروانه از سامانه رسمی نصر انجام می‌شود؛ پس از تأیید، پروفایل در همین دایرکتوری نمایش داده خواهد شد.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="faq.html">شرایط عضویت پلتفرم</a>
-        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="modules.html">معرفی ماژول‌ها</a>
+        <a class="btn btn-gold" href="signup.html" data-i18n="navCta5">ثبت‌نام</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="modules.html" data-i18n="dirBtn2">معرفی ماژول‌ها</a>
       </div>
     </div>
   </div>
@@ -87,30 +109,41 @@
 <footer>
   <div class="wrap cols">
     <div>
-      <h4>پلتفرم جامع مشاوران نصر</h4>
-      <ul><li>نسخه نمایشی عمومی — <span class="faYear"></span></li><li>داده‌های دایرکتوری نمونه‌اند</li></ul>
-    </div>
-    <div>
-      <h4>صفحه‌ها</h4>
+      <a class="brand" href="index.html" style="margin-bottom:10px">
+        <img src="assets/img/logo.png" alt="لوگو نصر">
+        <span class="txt"><span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span></span>
+      </a>
       <ul>
-        <li><a href="index.html">خانه</a></li>
-        <li><a href="modules.html">ماژول‌های پلتفرم</a></li>
-        <li><a href="research.html">سند پژوهش</a></li>
-        <li><a href="roadmap.html">نقشه راه</a></li>
-        <li><a href="faq.html">پرسش‌های متداول</a></li>
+        <li data-i18n="footStatus">نسخه نمایشی عمومی — ۱۴۰۵</li>
+        <li data-i18n="footDes">طراحی‌شده بر پایه پژوهش راهبردی شاخه مشاوران</li>
+        <li data-i18n="footHost">میزبانی رایگان: GitHub Pages</li>
       </ul>
     </div>
     <div>
-      <h4>منابع صنفی</h4>
+      <h4 data-i18n="footPages">صفحه‌ها</h4>
       <ul>
-        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener">پرتال سازمان نصر</a></li>
-        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener">پرتال مشاوران تهران</a></li>
+        <li><a href="index.html" data-i18n="navHome">خانه</a></li>
+        <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="research.html" data-i18n="navResearch">سند پژوهش</a></li>
+        <li><a href="roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
+      <ul>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر — irannsr.org</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران</a></li>
+        <li data-i18n="resTar">سند تعرفه خدمات فناوری اطلاعات ۱۴۰۴</li>
       </ul>
     </div>
   </div>
-  <div class="wrap copy">© <span class="faYear"></span> — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
+  <div class="wrap copy" data-i18n="copy">© ۱۴۰۵ — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
 </footer>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -1,88 +1,71 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>پرسش‌های متداول | پلتفرم جامع مشاوران نصر</title>
-<meta name="description" content="پاسخ به پرسش‌های متداول درباره پلتفرم مشاوران نصر: شرایط عضویت، قیمت‌گذاری، پرداخت امن و تفاوت با پلتفرم‌های عمومی">
+<link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="description" content="پاسخ به پرسش‌های متداول درباره پلتفرم مشاوران نصر">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-page="faq">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
 
 <header>
   <div class="wrap nav">
-    <div class="brand"><span class="logo">پ‌م</span><span>پلتفرم جامع مشاوران نصر</span></div>
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="لوگو نصر">
+      <span class="txt">
+        <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+        <span class="en-sub" data-i18n="brandSub">NSR Consultants Platform</span>
+      </span>
+    </a>
     <nav class="links">
-      <a href="index.html">خانه</a>
-      <a href="directory.html">دایرکتوری مشاوران</a>
-      <a href="modules.html">ماژول‌های پلتفرم</a>
-      <a href="research.html">سند پژوهش</a>
-      <a href="roadmap.html">نقشه راه</a>
-      <a href="faq.html" class="on">پرسش‌ها</a>
+      <a href="index.html" data-i18n="navHome">خانه</a>
+      <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="roadmap.html" data-i18n="navRoad">نقشه راه</a>
+      <a href="faq.html" data-i18n="navFaq">پرسش‌ها</a>
     </nav>
-    <a class="btn btn-primary" href="directory.html">یافتن مشاور</a>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark"><span class="moon">🌙</span><span class="sun">☀️</span></button>
+      <a class="btn btn-primary" href="signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
   </div>
 </header>
-
 <div class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">خانه</a> / پرسش‌های متداول</div>
-    <h1>پرسش‌های متداول</h1>
-    <p class="sub">پاسخ به پرسش‌هایی که مدیران سازمان‌ها، مشاوران و اعضای شاخه درباره پلتفرم می‌پرسند.</p>
+    <div class="crumbs"><a href="index.html" data-i18n="navHome">خانه</a> / <span data-i18n="faqCrumb">پرسش‌های متداول</span></div>
+    <h1 data-i18n="faqTitle">پرسش‌های متداول</h1>
+    <p class="sub" data-i18n="faqSub">پاسخ به پرسش‌هایی که مدیران سازمان‌ها، مشاوران و اعضای شاخه درباره پلتفرم می‌پرسند.</p>
   </div>
 </div>
 
 <section style="padding-top:34px">
   <div class="wrap">
     <div class="faq">
-      <details open>
-        <summary>پلتفرم جامع مشاوران نصر چیست؟</summary>
-        <p>نخستین بازار ملی مشاوره فناوری اطلاعات بر پایه اعتبار رسمی است: دایرکتوری مشاوران دارای پروانه سازمان نظام صنفی رایانه‌ای کشور، تطبیق هوشمند درخواست‌های سازمانی با مشاوران مجاز، قرارداد استاندارد مطابق سند تعرفه و پرداخت امن. نسخه فعلی سایت، نمایش عمومی معماری و نقشه راه پلتفرم است.</p>
-      </details>
-      <details>
-        <summary>چه کسانی می‌توانند مشاور پلتفرم شوند؟</summary>
-        <p>افرادی که پروانه مشاوره فناوری اطلاعات معتبر سازمان نصر (رتبه ۱ تا ۳) دارند. در نسخه عملیاتی، اعتبار پروانه هنگام ثبت‌نام به‌صورت زنده از سامانه رسمی استعلام می‌شود؛ با انقضای پروانه، پروفایل تا تمدید غیرفعال می‌ماند.</p>
-      </details>
-      <details>
-        <summary>مسیر دریافت پروانه مشاوره چگونه است؟</summary>
-        <p>قبولی در آزمون احراز صلاحیت سراسری نصر (برگزارشده در رشته‌های نرم‌افزار، زیرساخت و شبکه، سخت‌افزار، مشاوره مدیریت و تحول دیجیتال، امنیت اطلاعات و تحلیل داده) که به پروانه رتبه ۳ می‌انجامد؛ ارتقای رتبه بر پایه سوابق اجرایی و ارزیابی انجام می‌شود. آزمون‌ها دوره‌ای اطلاع‌رسانی می‌شوند و منابع رسمی آزمون در پرتال نصر منتشر می‌شود.</p>
-      </details>
-      <details>
-        <summary>قیمت خدمات چگونه تعیین می‌شود؟</summary>
-        <p>بر پایه سند تعرفه خدمات فناوری اطلاعات سازمان نصر (آخرین نسخه ابلاغی) و ماشین‌حساب داخلی که فرمول نفر-ساعت و ضرایب را اعمال می‌کند. برای خدمات مشاوره پروژه‌ای، نرخ درصدی سند بر بودجه برآوردی پروژه محاسبه می‌شود؛ دستگاه‌های دولتی موظف به تبعیت از نرخ‌های سند در مناقصات‌اند.</p>
-      </details>
-      <details>
-        <summary>پرداخت چگونه تضمین می‌شود؟</summary>
-        <p>مبلغ خریدار به حساب اسکرو پلتفرم می‌رود و پس از تأیید تحویل و رضایت، به مشاور تسویه می‌شود. در اختلاف، نخست داوری فنی کمیسیون مشاوران و در تخلف صنفی، شورای انتظامی سازمان به کار می‌آید — همان زنجیره رسمی حل اختلاف صنفی.</p>
-      </details>
-      <details>
-        <summary>مشاوران رتبه ۱ و ۲ چه نقشی دارند؟</summary>
-        <p>ستون فقرات دانش پلتفرم‌اند: استاد راهنمای منتورینگ، سرگروه انجمن رسته‌ای، ناظر فنی پروژه‌های بزرگ و مدرس دوره‌های عملی. تجربه ارزشمند آن‌ها از طریق مسیرهای ساخت‌یافته (منتورینگ پولی با کارمزد کم، جلسات ساعتی تخصصی و تیم‌سازی) به درآمد و اعتبار تبدیل می‌شود.</p>
-      </details>
-      <details>
-        <summary>پلتفرم با پونیشا و کارلنسر چه تفاوتی دارد؟</summary>
-        <p>پلتفرم‌های عمومی بدون اعتبارسنجی صنفی‌اند و قیمت‌گذاری آزاد دارند؛ ما اعتبار رسمی پروانه نصر، قرارداد استاندارد مطابق سند تعرفه، داوری صنفی و پنل کیفیت را به‌عنوان تمایز بنیادین داریم. رقابت ما بر کیفیت و اعتبار است، نه قیمت.</p>
-      </details>
-      <details>
-        <summary>آیا هزینه‌ای از مشاور برای «پیشنهاد دادن» گرفته می‌شود؟</summary>
-        <p>هرگز — این سیاست صریح پلتفرم است (درس گرفته از اعتراض فریلنسرهای Upwork به فروش «کنکت»). کارمزد تنها پس از معامله موفق و به‌صورت درصد شفاف دریافت می‌شود.</p>
-      </details>
-      <details>
-        <summary>وضعیت فعلی پلتفرم چیست؟</summary>
-        <p>فاز «پژوهش و طراحی» تکمیل شده و سند راهبردی کامل آماده ارائه به هیئت‌مدیره است. این سایت نمایش عمومی معماری است؛ فاز بعدی MVP پایلوت در استان قزوین است که به تصویب هیئت‌مدیره و کمیسیون مشاوران نیاز دارد.</p>
-      </details>
-      <details>
-        <summary>منابع این پلتفرم چه‌اند؟</summary>
-        <p>تحلیل اساسنامه سازمان نصر، پرتال شاخه مشاوران تهران، سند تعرفه خدمات فناوری اطلاعات، گزارش‌های رسمی نظام‌های استانی و مطالعه تطبیقی پلتفرم‌های جهانی (GLG، AlphaSights، Guidepoint، Catalant، Toptal، Upwork) و داخلی (پونیشا، کارلنسر، مشیرین). فهرست کامل در سند پژوهش آمده است.</p>
-      </details>
+      <details open><summary data-i18n="q1">سؤال 1</summary><p data-i18n="a1">پاسخ</p></details>
+      <details><summary data-i18n="q2">سؤال 2</summary><p data-i18n="a2">پاسخ</p></details>
+      <details><summary data-i18n="q3">سؤال 3</summary><p data-i18n="a3">پاسخ</p></details>
+      <details><summary data-i18n="q4">سؤال 4</summary><p data-i18n="a4">پاسخ</p></details>
+      <details><summary data-i18n="q5">سؤال 5</summary><p data-i18n="a5">پاسخ</p></details>
+      <details><summary data-i18n="q6">سؤال 6</summary><p data-i18n="a6">پاسخ</p></details>
+      <details><summary data-i18n="q7">سؤال 7</summary><p data-i18n="a7">پاسخ</p></details>
+      <details><summary data-i18n="q8">سؤال 8</summary><p data-i18n="a8">پاسخ</p></details>
+      <details><summary data-i18n="q9">سؤال 9</summary><p data-i18n="a9">پاسخ</p></details>
+      <details><summary data-i18n="q10">سؤال 10</summary><p data-i18n="a10">پاسخ</p></details>
     </div>
 
     <div class="cta-band" style="margin-top:40px">
-      <h2>پرسشی دارید که پاسخش اینجا نیست؟</h2>
-      <p>در نسخه عملیاتی، کانال ارتباط با تیم پلتفرم از همین صفحه در دسترس خواهد بود. تا آن زمان، پرسش‌ها از مسیر کمیسیون مشاوران سازمان نظام صنفی رایانه‌ای استان قزوین پیگیری می‌شود.</p>
+      <h2 data-i18n="faqCtaT">پرسشی دارید که پاسخش اینجا نیست؟</h2>
+      <p data-i18n="faqCtaS">در نسخه عملیاتی، کانال ارتباط با تیم پلتفرم از همین صفحه در دسترس خواهد بود. تا آن زمان، پرسش‌ها از مسیر کمیسیون مشاوران سازمان نظام صنفی رایانه‌ای استان قزوین پیگیری می‌شود.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="research.html">سند پژوهش کامل</a>
-        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="directory.html">دایرکتوری مشاوران</a>
+        <a class="btn btn-gold" href="research.html" data-i18n="faqBtn1">سند پژوهش کامل</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="directory.html" data-i18n="faqBtn2">دایرکتوری مشاوران</a>
       </div>
     </div>
   </div>
@@ -90,19 +73,42 @@
 
 <footer>
   <div class="wrap cols">
-    <div><h4>پلتفرم جامع مشاوران نصر</h4><ul><li>نسخه نمایشی عمومی — <span class="faYear"></span></li></ul></div>
-    <div><h4>صفحه‌ها</h4><ul>
-      <li><a href="index.html">خانه</a></li><li><a href="directory.html">دایرکتوری مشاوران</a></li>
-      <li><a href="modules.html">ماژول‌های پلتفرم</a></li><li><a href="research.html">سند پژوهش</a></li><li><a href="roadmap.html">نقشه راه</a></li>
-    </ul></div>
-    <div><h4>منابع صنفی</h4><ul>
-      <li><a href="https://www.irannsr.org" target="_blank" rel="noopener">پرتال سازمان نصر</a></li>
-      <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener">پرتال مشاوران تهران</a></li>
-    </ul></div>
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:10px">
+        <img src="assets/img/logo.png" alt="لوگو نصر">
+        <span class="txt"><span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span></span>
+      </a>
+      <ul>
+        <li data-i18n="footStatus">نسخه نمایشی عمومی — ۱۴۰۵</li>
+        <li data-i18n="footDes">طراحی‌شده بر پایه پژوهش راهبردی شاخه مشاوران</li>
+        <li data-i18n="footHost">میزبانی رایگان: GitHub Pages</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footPages">صفحه‌ها</h4>
+      <ul>
+        <li><a href="index.html" data-i18n="navHome">خانه</a></li>
+        <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="research.html" data-i18n="navResearch">سند پژوهش</a></li>
+        <li><a href="roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
+      <ul>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر — irannsr.org</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران</a></li>
+        <li data-i18n="resTar">سند تعرفه خدمات فناوری اطلاعات ۱۴۰۴</li>
+      </ul>
+    </div>
   </div>
-  <div class="wrap copy">© <span class="faYear"></span> — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
+  <div class="wrap copy" data-i18n="copy">© ۱۴۰۵ — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
 </footer>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

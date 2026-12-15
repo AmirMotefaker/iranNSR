@@ -1,34 +1,47 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نقشه راه | پلتفرم جامع مشاوران نصر</title>
-<meta name="description" content="نقشه راه ۲۳ ماهه پلتفرم مشاوران نصر در سه فاز: پایلوت قزوین، تعمیم استانی و پلتفرم ملی">
+<link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="description" content="نقشه راه ۲۳ ماهه پلتفرم مشاوران نصر در سه فاز">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-page="roadmap">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
 
 <header>
   <div class="wrap nav">
-    <div class="brand"><span class="logo">پ‌م</span><span>پلتفرم جامع مشاوران نصر</span></div>
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="لوگو نصر">
+      <span class="txt">
+        <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+        <span class="en-sub" data-i18n="brandSub">NSR Consultants Platform</span>
+      </span>
+    </a>
     <nav class="links">
-      <a href="index.html">خانه</a>
-      <a href="directory.html">دایرکتوری مشاوران</a>
-      <a href="modules.html">ماژول‌های پلتفرم</a>
-      <a href="research.html">سند پژوهش</a>
-      <a href="roadmap.html" class="on">نقشه راه</a>
-      <a href="faq.html">پرسش‌ها</a>
+      <a href="index.html" data-i18n="navHome">خانه</a>
+      <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="roadmap.html" data-i18n="navRoad">نقشه راه</a>
+      <a href="faq.html" data-i18n="navFaq">پرسش‌ها</a>
     </nav>
-    <a class="btn btn-primary" href="research.html">سند پژوهش</a>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark"><span class="moon">🌙</span><span class="sun">☀️</span></button>
+      <a class="btn btn-primary" href="signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
   </div>
 </header>
-
 <div class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">خانه</a> / نقشه راه</div>
-    <h1>نقشه راه ۲۳ ماهه در سه فاز</h1>
-    <p class="sub">اصل بنیادین اجرا: شروع کوچک و اثبات عددی ارزش در قزوین، سپس تعمیم استانی و در نهایت پلتفرم ملی. هیچ وعده‌ای بدون داده داده نمی‌شود.</p>
+    <div class="crumbs"><a href="index.html" data-i18n="navHome">خانه</a> / <span data-i18n="roadCrumb">نقشه راه</span></div>
+    <h1 data-i18n="roadTitle">نقشه راه ۲۳ ماهه در سه فاز</h1>
+    <p class="sub" data-i18n="roadSub">اصل بنیادین اجرا: شروع کوچک و اثبات عددی ارزش در قزوین، سپس تعمیم استانی و در نهایت پلتفرم ملی. هیچ وعده‌ای بدون داده داده نمی‌شود.</p>
   </div>
 </div>
 
@@ -36,54 +49,54 @@
   <div class="wrap">
     <div class="phases">
       <div class="phase p0">
-        <div class="ph">فاز صفر — ماه ۱ تا ۳</div>
-        <h3>پایلوت قزوین</h3>
+        <div class="ph" data-i18n="ph0a">فاز صفر — ماه ۱ تا ۳</div>
+        <h3 data-i18n="ph0h">پایلوت قزوین</h3>
         <ul>
-          <li>تفاهم‌نامه رسمی با هیئت‌مدیره نصر قزوین و کمیسیون مشاوران</li>
-          <li>ساخت MVP شامل ماژول‌های ۱، ۲، ۳ و ۴</li>
-          <li><b>۵۰</b> مشاور عضو شاخه با پروفایل کامل</li>
-          <li><b>۱۰–۲۰</b> معامله پایلوت با خریداران محلی</li>
-          <li>سنجش: زمان تطبیق، رضایت دو طرف، تمدید عضویت</li>
+          <li data-i18n="ph0a1">تفاهم‌نامه رسمی با هیئت‌مدیره نصر قزوین و کمیسیون مشاوران</li>
+          <li data-i18n="ph0a2">ساخت MVP شامل ماژول‌های ۱، ۲، ۳ و ۴</li>
+          <li data-i18n="ph0a3">۵۰ مشاور عضو شاخه با پروفایل کامل</li>
+          <li data-i18n="ph0a4">۱۰–۲۰ معامله پایلوت با خریداران محلی</li>
+          <li data-i18n="ph0a5">سنجش: زمان تطبیق، رضایت دو طرف، تمدید عضویت</li>
         </ul>
       </div>
-      <div class="phase p1">
-        <div class="ph">فاز یک — ماه ۴ تا ۱۲</div>
-        <h3>تعمیم استانی</h3>
+      <div class="phase">
+        <div class="ph" data-i18n="ph1a">فاز یک — ماه ۴ تا ۱۲</div>
+        <h3 data-i18n="ph1h">تعمیم استانی</h3>
         <ul>
-          <li>۵ تا ۸ استان پیشگام (تهران + استان‌های فعال)</li>
-          <li>فعال‌سازی کامل ماژول ۵ و ۶ (منتورینگ و LMS)</li>
-          <li>راه‌اندازی پنل کیفیت و آیین‌نامه اجرایی</li>
-          <li><b>۵۰۰+</b> مشاور فعال، <b>۵۰</b> درخواست ماهانه</li>
-          <li>اولین قرارداد چتر ناظر فنی با خریدار بزرگ</li>
+          <li data-i18n="ph1a1">۵ تا ۸ استان پیشگام (تهران + استان‌های فعال)</li>
+          <li data-i18n="ph1a2">فعال‌سازی کامل ماژول ۵ و ۶ (منتورینگ و LMS)</li>
+          <li data-i18n="ph1a3">راه‌اندازی پنل کیفیت و آیین‌نامه اجرایی</li>
+          <li data-i18n="ph1a4">۵۰۰+ مشاور فعال، ۵۰ درخواست ماهانه</li>
+          <li data-i18n="ph1a5">اولین قرارداد چتر ناظر فنی با خریدار بزرگ</li>
         </ul>
       </div>
       <div class="phase p2">
-        <div class="ph">فاز دو — ماه ۱۳ تا ۲۳</div>
-        <h3>پلتفرم ملی</h3>
+        <div class="ph" data-i18n="ph2a">فاز دو — ماه ۱۳ تا ۲۳</div>
+        <h3 data-i18n="ph2h">پلتفرم ملی</h3>
         <ul>
-          <li>پوشش همه استان‌ها با هماهنگی شورای مرکزی</li>
-          <li>نسخه ۲۰ تطبیق (یادگیری ماشین)</li>
-          <li>اشتراک سازمانی و خدمات داده</li>
-          <li>پیوند رسمی با سامانه‌های نصر (استعلام زنده)</li>
-          <li>شناسایی رسمی «سامانه ارجاع کار مشاوران نصر» (بند ۳۰-۷)</li>
+          <li data-i18n="ph2a1">پوشش همه استان‌ها با هماهنگی شورای مرکزی</li>
+          <li data-i18n="ph2a2">نسخه ۲۰ تطبیق (یادگیری ماشین)</li>
+          <li data-i18n="ph2a3">اشتراک سازمانی و خدمات داده</li>
+          <li data-i18n="ph2a4">پیوند رسمی با سامانه‌های نصر (استعلام زنده)</li>
+          <li data-i18n="ph2a5">شناسایی رسمی «سامانه ارجاع کار مشاوران نصر» (بند ۳۰-۷)</li>
         </ul>
       </div>
     </div>
 
     <section class="alt" style="padding:34px 0;margin-top:40px;border-radius:18px">
       <div class="wrap">
-        <div class="sec-head"><div class="kicker">شاخص‌های کلیدی</div><h2 style="font-size:1.4rem">KPIهای پلتفرم و اهداف فاز</h2></div>
+        <div class="sec-head"><div class="kicker" data-i18n="kpiKicker">شاخص‌های کلیدی</div><h2 style="font-size:1.4rem" data-i18n="kpiTitle">KPIهای پلتفرم و اهداف فاز</h2></div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>شاخص</th><th>هدف فاز صفر (۳ ماه)</th><th>هدف فاز یک (۱۲ ماه)</th></tr></thead>
+            <thead><tr><th data-i18n="tKpi">شاخص</th><th data-i18n="tKpi2">هدف فاز صفر (۳ ماه)</th><th data-i18n="tKpi3">هدف فاز یک (۱۲ ماه)</th></tr></thead>
             <tbody>
-              <tr><td>مشاوران پروفایل تأییدشده</td><td>۵۰</td><td>۵۰۰+</td></tr>
-              <tr><td>درخواست‌های ثبت‌شده خریدار</td><td>۲۰</td><td>۵۰ ماهانه</td></tr>
-              <tr><td>معاملات نهایی‌شده</td><td>۱۰</td><td>۱۵۰</td></tr>
-              <tr><td>زمان میانگین تطبیق</td><td>۴۸ ساعت</td><td>۲۴ ساعت</td></tr>
-              <tr><td>جلسات منتورینگ</td><td>—</td><td>۳۰</td></tr>
-              <tr><td>رضایت خریدار (از ۵)</td><td>۴</td><td>۴٫۲</td></tr>
-              <tr><td>نرخ تمدید عضویت شاخه</td><td>پایه‌گیری</td><td>بهبود مشاهدی</td></tr>
+              <tr><td data-i18n="k1">مشاوران پروفایل تأییدشده</td><td data-i18n="k1a">۵۰</td><td data-i18n="k1b">۵۰۰+</td></tr>
+              <tr><td data-i18n="k2">درخواست‌های ثبت‌شده خریدار</td><td data-i18n="k2a">۲۰</td><td data-i18n="k2b">۵۰ ماهانه</td></tr>
+              <tr><td data-i18n="k3">معاملات نهایی‌شده</td><td data-i18n="k3a">۱۰</td><td data-i18n="k3b">۱۵۰</td></tr>
+              <tr><td data-i18n="k4">زمان میانگین تطبیق</td><td data-i18n="k4a">۴۸ ساعت</td><td data-i18n="k4b">۲۴ ساعت</td></tr>
+              <tr><td data-i18n="k5">جلسات منتورینگ</td><td data-i18n="k5a">—</td><td data-i18n="k5b">۳۰</td></tr>
+              <tr><td data-i18n="k6">رضایت خریدار (از ۵)</td><td data-i18n="k6a">۴</td><td data-i18n="k6b">۴٫۲</td></tr>
+              <tr><td data-i18n="k7">نرخ تمدید عضویت شاخه</td><td data-i18n="k7a">پایه‌گیری</td><td data-i18n="k7b">بهبود مشاهدی</td></tr>
             </tbody>
           </table>
         </div>
@@ -91,11 +104,11 @@
     </section>
 
     <div class="cta-band" style="margin-top:40px">
-      <h2>گام‌های عملیاتی بیست‌روزه نخست</h2>
-      <p>روز ۱-۵: تشکیل کارگروه در کمیسیون مشاوران قزوین • روز ۶-۱۰: بریف MVP و فهرست ۵۰ مشاور پایلوت • روز ۱۱-۱۵: تیم فنی و قالب قرارداد استاندارد • روز ۱۶-۲۰: نسخه آلفا و ۵ معامله واقعی نمادین.</p>
+      <h2 data-i18n="roadCtaT">گام‌های عملیاتی بیست‌روزه نخست</h2>
+      <p data-i18n="roadCtaS">روز ۱-۵: تشکیل کارگروه در کمیسیون مشاوران قزوین • روز ۶-۱۰: بریف MVP و فهرست ۵۰ مشاور پایلوت • روز ۱۱-۱۵: تیم فنی و قالب قرارداد استاندارد • روز ۱۶-۲۰: نسخه آلفا و ۵ معامله واقعی نمادین.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="research.html">جزئیات در سند پژوهش</a>
-        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="modules.html">معرفی ماژول‌ها</a>
+        <a class="btn btn-gold" href="research.html" data-i18n="roadBtn1">جزئیات در سند پژوهش</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="modules.html" data-i18n="roadBtn2">معرفی ماژول‌ها</a>
       </div>
     </div>
   </div>
@@ -103,18 +116,42 @@
 
 <footer>
   <div class="wrap cols">
-    <div><h4>پلتفرم جامع مشاوران نصر</h4><ul><li>نسخه نمایشی عمومی — <span class="faYear"></span></li></ul></div>
-    <div><h4>صفحه‌ها</h4><ul>
-      <li><a href="index.html">خانه</a></li><li><a href="directory.html">دایرکتوری مشاوران</a></li>
-      <li><a href="modules.html">ماژول‌های پلتفرم</a></li><li><a href="research.html">سند پژوهش</a></li><li><a href="faq.html">پرسش‌های متداول</a></li>
-    </ul></div>
-    <div><h4>منابع صنفی</h4><ul>
-      <li><a href="https://www.irannsr.org" target="_blank" rel="noopener">پرتال سازمان نصر</a></li>
-    </ul></div>
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:10px">
+        <img src="assets/img/logo.png" alt="لوگو نصر">
+        <span class="txt"><span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span></span>
+      </a>
+      <ul>
+        <li data-i18n="footStatus">نسخه نمایشی عمومی — ۱۴۰۵</li>
+        <li data-i18n="footDes">طراحی‌شده بر پایه پژوهش راهبردی شاخه مشاوران</li>
+        <li data-i18n="footHost">میزبانی رایگان: GitHub Pages</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footPages">صفحه‌ها</h4>
+      <ul>
+        <li><a href="index.html" data-i18n="navHome">خانه</a></li>
+        <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="research.html" data-i18n="navResearch">سند پژوهش</a></li>
+        <li><a href="roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
+      <ul>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر — irannsr.org</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران</a></li>
+        <li data-i18n="resTar">سند تعرفه خدمات فناوری اطلاعات ۱۴۰۴</li>
+      </ul>
+    </div>
   </div>
-  <div class="wrap copy">© <span class="faYear"></span> — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
+  <div class="wrap copy" data-i18n="copy">© ۱۴۰۵ — نسخه نمایشی؛ داده‌های نمایش‌داده‌شده نمونه‌اند.</div>
 </footer>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
