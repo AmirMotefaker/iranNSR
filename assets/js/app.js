@@ -51,11 +51,13 @@ function applyLang() {
     const v = L[k] !== undefined ? L[k] : I18N.fa[k];
     if (typeof v === "string") el.setAttribute("placeholder", v);
   });
-  const pageTitle = { home: "pgTitleHome", directory: "pgTitleDir", modules: "pgTitleMods", research: "pgTitleRes", roadmap: "pgTitleRoad", faq: "pgTitleFaq", signup: "pgTitleSu", nf: "pgTitleNf" };
+  const pageTitle = { home: "pgTitleHome", directory: "pgTitleDir", modules: "pgTitleMods", research: "pgTitleRes", roadmap: "pgTitleRoad", faq: "pgTitleFaq", signup: "pgTitleSu", nf: "pgTitleNf", why: "pgTitleWhy", news: "pgTitleNews" };
   const pk = pageTitle[document.body.dataset.page || "home"];
   if (pk && L[pk]) document.title = L[pk];
   // re-render dynamic areas
   if (document.getElementById("directory")) renderDirectory();
+  if (document.getElementById("newsGrid")) renderNews();
+  if (document.getElementById("latestNews")) renderLatestNews();
   if (document.getElementById("result") && document.getElementById("result").classList.contains("show")) matchDemo(true);
 }
 function toggleLang() {
@@ -65,42 +67,30 @@ function toggleLang() {
   return next;
 }
 
-/* ---------- consultants (sample data) ---------- */
-function consultants() {
-  const L = I18N[curLang()];
-  const mk = (id, nameK, ini, grade, fieldK, subs, provK, years, projects, rating, mentor) => ({
-    id, name: L[nameK], ini, grade, field: L[fieldK],
-    subs: subs.map(s => L[s]), province: L[provK], years, projects, rating, mentor
-  });
-  return [
-    mk(1, "c1n", "م.ع", 1, "fInfra", ["s1a","s1b","s1c"], "pQaz", 15, 42, 4.9, true),
-    mk(2, "c2n", "س.ک", 1, "fSoft", ["s2a","s2b"], "pTeh", 18, 55, 4.8, true),
-    mk(3, "c3n", "ر.م", 2, "fInfra", ["s3a","s3b"], "pQaz", 11, 27, 4.7, true),
-    mk(4, "c4n", "ن.ح", 2, "fMgmt", ["s4a","s4b"], "pTeh", 9, 19, 4.6, false),
-    mk(5, "c5n", "ع.ب", 2, "fSoft", ["s5a","s5b"], "pEsf", 12, 31, 4.7, true),
-    mk(6, "c6n", "ف.پ", 3, "fHard", ["s6a","s6b"], "pQaz", 5, 8, 4.4, false),
-    mk(7, "c7n", "م.د", 3, "fInfra", ["s7a","s7b"], "pGil", 6, 11, 4.5, false),
-    mk(8, "c8n", "ه.س", 2, "fMgmt", ["s8a","s8b"], "pAlb", 10, 24, 4.6, false),
-    mk(9, "c9n", "ک.ط", 1, "fSec", ["s9a","s9b"], "pTeh", 16, 38, 4.9, true),
-    mk(10, "c10n", "ی.ن", 3, "fSoft", ["s10a","s10b"], "pQaz", 4, 6, 4.3, false),
-    mk(11, "c11n", "ب.ق", 2, "fSec", ["s11a","s11b"], "pFrs", 8, 15, 4.5, false),
-    mk(12, "c12n", "ل.و", 1, "fAI", ["s12a","s12b"], "pTeh", 14, 29, 4.8, true),
-  ];
+/* ---------- consultants (real data from NSR consultants-branch portal) ---------- */
+const FIELD_FA = { "fHard": null }; // fields stored directly in fa text
+function allMembers() {
+  const lang = curLang();
+  // ذخیره‌های محلی کاربر + داده رسمی
+  const mine = myMembers().map(m => ({
+    n: m.n, g: m.g, f: m.f, fe: m.fe, s: m.s, g2: m.g2 || "", p: m.p, ap: false, mine: true
+  }));
+  return MEMBERS.concat(mine);
 }
-const faDigits = n => curLang() === "fa" ? String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(n);
-function consultantCard(c) {
+function memberCard(m) {
   const L = I18N[curLang()];
+  const isFa = curLang() === "fa";
+  const field = isFa ? m.f : (m.fe || m.f);
+  const prov = L[m.p] || m.p;
+  const ini = m.n.trim().split(/\s+/).slice(0, 2).map(x => x[0]).join(". ");
+  const skills = m.s ? m.s.split("|").filter(Boolean) : [];
   return `<div class="m-card">
-    <div class="av">${c.ini}</div>
-    <div>
-      <div class="nm">${c.name} — ${L.gTxt(c.grade)}</div>
-      <div class="meta">${c.field} • ${L.years(faDigits(c.years))} • ${L.projs(faDigits(c.projects))} • ${L.rating(c.rating)} • ${c.province}</div>
-      <div class="badges">
-        ${c.grade === 1 ? `<span class="badge g1">${L.mentor1}</span>` : ""}
-        ${c.grade <= 2 && c.mentor ? `<span class="badge g2">${L.mentor2}</span>` : ""}
-        <span class="badge cert">${L.certOk}</span>
-      </div>
-      <div class="meta" style="margin-top:4px">${L.skills}${c.subs.join(curLang() === "fa" ? "، " : ", ")}</div>
+    <div class="av">${ini}</div>
+    <div style="flex:1">
+      <div class="nm">${m.n} — ${L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ''}</div>
+      <div class="meta">${field}${m.ap && isFa ? " (تقریبی)" : ""} • ${prov}</div>
+      ${m.g2 ? `<div class="meta">${isFa ? "گرایش رتبه ۲: " + m.g2.split("|").join("، ") : "Grade-2 tracks: " + m.g2.split("|").join(", ")}</div>` : ""}
+      ${skills.length ? `<div class="meta" style="margin-top:4px">${L.skills}${skills.join(isFa ? "، " : ", ")}</div>` : ""}
     </div>
   </div>`;
 }
@@ -108,18 +98,18 @@ function consultantCard(c) {
 /* ---------- match demo (home) ---------- */
 function matchDemo(instant) {
   const L = I18N[curLang()];
+  const isFa = curLang() === "fa";
   const f = $("#dmField") ? $("#dmField").value : "fInfra";
   const g = $("#dmGrade") ? parseInt($("#dmGrade").value, 10) : 2;
-  const p = $("#dmProv") ? $("#dmProv").value : "all";
   const r = $("#result"), b = $("#matchBtn");
   if (!r || !b) return;
-  // انتخاب‌ها مقدارهای کلیدی دارند: fInfra/fSoft/... ، pQaz/... ، all ، 1/2/3
-  const list = consultants().filter(c => c.grade <= g && (p === "all" || c.province === L[p]))
-    .filter(c => f === "all" || c.field === L[f])
-    .sort((a, b2) => b2.rating - a.rating).slice(0, 3);
+  const FIELD_KEY = { fInfra: "شبکه و اینترنت", fSoft: "نرم‌افزار", fMgmt: "مشاوره مدیریت و آموزش", fHard: "سخت‌افزار و مشاوره زیرساخت" };
+  const list = allMembers()
+    .filter(m => m.g <= g && (f === "all" || m.f === FIELD_KEY[f] || (f === "fSoft" && m.f === "نرم افزار")))
+    .slice(0, 3);
   const render = () => {
     r.innerHTML = `<div class="rt">${L.matchOk(list.length)}</div>` +
-      (list.length ? list.map(consultantCard).join("") : `<p style="font-size:.85rem;color:var(--muted)">${L.noMatch}</p>`) +
+      (list.length ? list.map(memberCard).join("") : `<p style="font-size:.85rem;color:var(--muted)">${L.noMatch}</p>`) +
       `<p style="font-size:.72rem;color:var(--muted)">${L.demoNote}</p>`;
     r.classList.add("show");
     b.textContent = L.matchBtn;
@@ -129,29 +119,125 @@ function matchDemo(instant) {
   setTimeout(render, 650);
 }
 
-/* ---------- directory ---------- */
+/* ---------- directory (real members) ---------- */
+const DIR_FIELDS = ["fInfra", "fSoft", "fMgmt", "fHard"];
 function renderDirectory() {
   const host = $("#directory");
   if (!host) return;
   const L = I18N[curLang()];
+  const isFa = curLang() === "fa";
   const q = ($("#dirQ") ? $("#dirQ").value : "").trim();
   const f = $("#dirField") ? $("#dirField").value : "all";
   const g = $("#dirGrade") ? $("#dirGrade").value : "all";
   const p = $("#dirProv") ? $("#dirProv").value : "all";
-  const list = consultants().filter(c => {
-    if (g !== "all" && String(c.grade) !== g) return false;
-    if (p !== "all" && c.province !== L[p]) return false;
-    if (f !== "all" && c.field !== L[f]) return false;
+  const FIELD_KEY = { fInfra: "شبکه و اینترنت", fSoft: "نرم‌افزار", fMgmt: "مشاوره مدیریت و آموزش", fHard: "سخت‌افزار و مشاوره زیرساخت" };
+  const list = allMembers().filter(m => {
+    if (g !== "all" && String(m.g) !== g) return false;
+    if (p !== "all" && m.p !== p) return false;
+    if (f !== "all" && m.f !== FIELD_KEY[f] && !(f === "fSoft" && m.f === "نرم افزار")) return false;
     if (q) {
-      const hay = (c.name + " " + c.field + " " + c.subs.join(" ") + " " + c.province);
+      const hay = (m.n + " " + m.f + " " + (m.s || "").replace(/\|/g, " ") + " " + (L[m.p] || ""));
       if (!hay.includes(q)) return false;
     }
     return true;
   });
   const cnt = $("#dirCount");
   if (cnt) cnt.textContent = L.found(list.length);
-  host.innerHTML = list.length ? list.map(consultantCard).join("")
+  host.innerHTML = list.length ? list.map(memberCard).join("")
     : `<p style="padding:20px;color:var(--muted);font-size:.9rem">${L.dirNoRes}</p>`;
+  // آمار سرصفحه دایرکتوری
+  const st = $("#dirStatsLine");
+  if (st) {
+    const all = allMembers();
+    const provs = new Set(all.map(m => m.p));
+    st.textContent = L.dirStatsT(isFa ? "۷۴" : "74", isFa ? "۴" : "4", String(provs.size || 1));
+  }
+}
+
+/* ---------- add member ---------- */
+const AM = {
+  add() {
+    const L = I18N[curLang()];
+    const name = ($("#amName") ? $("#amName").value : "").trim();
+    if (!name) { AM.err(L.amErrName); return; }
+    const dup = allMembers().some(m => m.n === name);
+    if (dup) { AM.err(L.amErrDup); return; }
+    const f = $("#amField") ? $("#amField").value : "fInfra";
+    const FIELD_KEY = { fInfra: "شبکه و اینترنت", fSoft: "نرم‌افزار", fMgmt: "مشاوره مدیریت و آموزش", fHard: "سخت‌افزار و مشاوره زیرساخت" };
+    const FIELD_EN = { fInfra: "Networks & Internet", fSoft: "Software", fMgmt: "Management Consulting & Training", fHard: "Hardware & Infrastructure" };
+    const g = parseInt($("#amGrade") ? $("#amGrade").value : "3", 10) || 3;
+    const p = $("#amProv") ? $("#amProv").value : "pTeh";
+    const skills = ($("#amSkills") ? $("#amSkills").value : "").split(/[،,]/).map(s => s.trim()).filter(Boolean).join("|");
+    const btn = $("#amAddBtn");
+    btn.textContent = L.amAdding; btn.disabled = true;
+    setTimeout(() => {
+      addMyMember({ n: name, g: g, f: FIELD_KEY[f], fe: FIELD_EN[f], s: skills, g2: "", p: p });
+      btn.textContent = L.amAdd; btn.disabled = false;
+      AM.ok(L.amOk);
+      renderDirectory();
+      if ($("#amName")) $("#amName").value = "";
+      if ($("#amSkills")) $("#amSkills").value = "";
+    }, 600);
+  },
+  reset() {
+    const L = I18N[curLang()];
+    resetMyMembers();
+    AM.ok(L.amResetDone);
+    renderDirectory();
+  },
+  err(msg) { AM._show(msg, false); },
+  ok(msg) { AM._show(msg, true); },
+  _show(msg, okk) {
+    const el = $("#amMsg");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    el.style.background = okk ? "#E9F6EF" : "#FDEDEA";
+    el.style.color = okk ? "var(--ok)" : "var(--bad)";
+    clearTimeout(AM._tm);
+    AM._tm = setTimeout(() => { el.style.display = "none"; }, 5000);
+  }
+};
+
+/* ---------- news ---------- */
+function newsCatKey(c) { return { news: "newsCatNews", events: "newsCatEvents", tinet: "newsCatTinet", training: "newsCatTraining", org: "newsCatOrg" }[c] || "newsCatNews"; }
+function renderNews() {
+  const host = $("#newsGrid");
+  if (!host) return;
+  const L = I18N[curLang()];
+  const isFa = curLang() === "fa";
+  const cat = window._newsCat || "all";
+  const list = NEWS.filter(n => cat === "all" || n.cat === cat);
+  host.innerHTML = list.map(n => `<div class="news-card fade-up">
+    <div class="nc-top">
+      <span class="news-cat">${L[newsCatKey(n.cat)]}</span>
+      <span class="news-date">${n.date}</span>
+    </div>
+    <h3>${isFa ? n.titleFa : n.titleEn}</h3>
+    <p>${isFa ? n.exFa : n.exEn}</p>
+    <div class="src">${L.newsSrc} — <a href="${n.url}" target="_blank" rel="noopener">${L.newsView}</a></div>
+  </div>`).join("");
+  const cnt = $("#newsCount");
+  if (cnt) cnt.textContent = list.length + (isFa ? " خبر" : " stories");
+}
+function filterNews(cat) {
+  window._newsCat = cat;
+  $$(".cat-chip").forEach(c => c.classList.toggle("on", c.dataset.cat === cat));
+  renderNews();
+}
+function renderLatestNews() {
+  const host = $("#latestNews");
+  if (!host) return;
+  const L = I18N[curLang()];
+  const isFa = curLang() === "fa";
+  const list = NEWS.slice(0, 3);
+  host.innerHTML = list.map(n => `<a class="news-card" style="text-decoration:none;display:flex" href="news.html" >
+    <div style="flex:1">
+      <div class="nc-top"><span class="news-cat">${L[newsCatKey(n.cat)]}</span><span class="news-date">${n.date}</span></div>
+      <h3>${isFa ? n.titleFa : n.titleEn}</h3>
+      <p>${(isFa ? n.exFa : n.exEn).substring(0, 110)}…</p>
+    </div>
+  </a>`).join("");
 }
 
 /* ---------- signup (SMS OTP flow) ---------- */
@@ -266,4 +352,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (langBtn) langBtn.addEventListener("click", () => { toggleLang(); });
   if (document.body.dataset.page === "signup") { SU.bindOtp(); SU.showStep(1); }
   if ($("#directory")) renderDirectory();
+  if ($("#newsGrid")) { window._newsCat = "all"; renderNews(); }
+  if ($("#latestNews")) renderLatestNews();
 });
