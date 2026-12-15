@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="description" content="جست‌وجو و فیلتر مشاوران دارای پروانه سازمان نصر بر پایه رشته، رتبه و استان">
+<meta name="description" content="فهرست ۷۴ مشاور دارای پروانه سازمان نصر با فیلتر رشته، رتبه و استان — از پرتال رسمی شاخه مشاوران">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="directory">
@@ -17,14 +17,13 @@
   <div class="wrap nav">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.png" alt="لوگو نصر">
-      <span class="txt">
-        <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
-        <span class="en-sub" data-i18n="brandSub">NSR Consultants Platform</span>
-      </span>
+      <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
     </a>
     <nav class="links">
       <a href="index.html" data-i18n="navHome">خانه</a>
       <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="why.html" data-i18n="navWhy">چرا پلتفرم؟</a>
+      <a href="news.html" data-i18n="navNews">اخبار نصر</a>
       <a href="modules.html" data-i18n="navMods">ماژول‌ها</a>
       <a href="research.html" data-i18n="navResearch">سند پژوهش</a>
       <a href="roadmap.html" data-i18n="navRoad">نقشه راه</a>
@@ -52,7 +51,7 @@
         <span class="t" data-i18n="demoTitle">فیلتر جست‌وجوی مشاوران</span>
         <span class="tag" id="dirCount" data-i18n="dirCount">۱۲ مشاور (داده نمونه)</span>
       </div>
-      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));display:grid;gap:10px">
+      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));display:grid;gap:10px">
         <div class="field">
           <label for="dirQ" data-i18n="fFree">جست‌وجوی آزاد (نام/تخصص)</label>
           <input id="dirQ" class="input" oninput="renderDirectory()" data-i18n-ph="fFree" placeholder="جست‌وجوی آزاد">
@@ -65,8 +64,6 @@
             <option value="fInfra" data-i18n="fInfra">زیرساخت و شبکه</option>
             <option value="fHard" data-i18n="fHard">سخت‌افزار و زیرساخت</option>
             <option value="fMgmt" data-i18n="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
-            <option value="fSec" data-i18n="fSec">امنیت اطلاعات</option>
-            <option value="fAI" data-i18n="fAI">هوش مصنوعی و تحلیل داده</option>
           </select>
         </div>
         <div class="field">
@@ -83,6 +80,50 @@
           <select id="dirProv" onchange="renderDirectory()">
             <option value="all" data-i18n="fAllProvs">همه استان‌ها</option>
             <option value="pTeh" data-i18n="pTeh">تهران</option>
+            <option value="pAzE" data-i18n="pAzE">آذربایجان شرقی</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:.78rem;color:var(--muted)" id="dirStatsLine"></div>
+      <div style="margin-top:6px;font-size:.72rem;color:var(--muted)" data-i18n="dirRealNote">نام‌های این دایرکتوری از پرتال رسمی شاخه مشاوران نصر استخراج شده‌اند؛ رتبه/رشة هر نفر در نسخه عملیاتی با استعلام زنده تأیید می‌شود.</div>
+    </div>
+
+    <div id="directory"></div>
+
+    <div class="add-member-band" id="addMember">
+      <div class="am-head">
+        <span class="ico">👤+</span>
+        <div>
+          <div data-i18n="amT">افزودن عضو جدید به دایرکتوری</div>
+          <div style="font-size:.78rem;font-weight:400;color:var(--muted)" data-i18n="amSub">خودتان را به دایرکتوری اضافه کنید؛ ثبت شما در این نسخه نمایشی به‌صورت محلی در همین مرورگر ذخیره می‌شود و بلافاصله در نتایج جست‌وجو دیده می‌شود.</div>
+        </div>
+      </div>
+      <div id="amMsg" style="display:none;border-radius:10px;padding:10px 14px;font-size:.85rem;margin-top:10px"></div>
+      <div class="am-form">
+        <div class="field">
+          <label for="amName" data-i18n="amName">نام و نام خانوادگی *</label>
+          <input id="amName" class="input" data-i18n-ph="amNamePh" placeholder="مثلاً: علی رضایی">
+        </div>
+        <div class="field">
+          <label for="amField" data-i18n="amField">رشته تخصصی *</label>
+          <select id="amField">
+            <option value="fInfra" data-i18n="fInfra">زیرساخت و شبکه</option>
+            <option value="fSoft" data-i18n="fSoft">نرم‌افزار</option>
+            <option value="fMgmt" data-i18n="fMgmt">مشاوره مدیریت و تحول دیجیتال</option>
+            <option value="fHard" data-i18n="fHard">سخت‌افزار و زیرساخت</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amGrade" data-i18n="amGrade">رتبه *</label>
+          <select id="amGrade">
+            <option value="2" data-i18n="g2">رتبه ۲</option>
+            <option value="3" data-i18n="g3">رتبه ۳</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amProv" data-i18n="amProvince">استان *</label>
+          <select id="amProv">
+            <option value="pTeh" data-i18n="pTeh">تهران</option>
             <option value="pQaz" data-i18n="pQaz">قزوین</option>
             <option value="pEsf" data-i18n="pEsf">اصفهان</option>
             <option value="pAlb" data-i18n="pAlb">البرز</option>
@@ -90,10 +131,16 @@
             <option value="pFrs" data-i18n="pFrs">فارس</option>
           </select>
         </div>
+        <div class="field">
+          <label for="amSkills" data-i18n="amSkills">تخصص‌ها (با کاما جدا کنید)</label>
+          <input id="amSkills" class="input" data-i18n-ph="amSkillsPh" placeholder="مثلاً: امنیت شبکه، مجازی‌سازی">
+        </div>
+      </div>
+      <div class="am-actions">
+        <button class="btn btn-primary" id="amAddBtn" onclick="AM.add()" data-i18n="amAdd">افزودن به دایرکتوری</button>
+        <button class="btn btn-ghost" onclick="AM.reset()" data-i18n="amReset">حذف ثبت‌های من</button>
       </div>
     </div>
-
-    <div id="directory"></div>
 
     <div class="cta-band" style="margin-top:40px">
       <h2 data-i18n="dirCtaT">مشاور هستید؟ پروفایل خود را ثبت کنید</h2>
@@ -111,7 +158,7 @@
     <div>
       <a class="brand" href="index.html" style="margin-bottom:10px">
         <img src="assets/img/logo.png" alt="لوگو نصر">
-        <span class="txt"><span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span></span>
+        <span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
       </a>
       <ul>
         <li data-i18n="footStatus">نسخه نمایشی عمومی — ۱۴۰۵</li>
@@ -124,6 +171,8 @@
       <ul>
         <li><a href="index.html" data-i18n="navHome">خانه</a></li>
         <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="why.html" data-i18n="navWhy">چرا پلتفرم؟</a></li>
+        <li><a href="news.html" data-i18n="navNews">اخبار نصر</a></li>
         <li><a href="modules.html" data-i18n="navMods">ماژول‌ها</a></li>
         <li><a href="research.html" data-i18n="navResearch">سند پژوهش</a></li>
         <li><a href="roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
@@ -144,6 +193,8 @@
 </footer>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/members-data.js"></script>
+<script src="assets/js/news-data.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
