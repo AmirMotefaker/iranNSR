@@ -251,6 +251,17 @@ const I18N = {
     whyForP2a: "پروفایل رسمی و مسیر درآمد: مشاوره، ناظر فنی، منتورینگ و تدریس.",
     whyForP3a: "موتور ارزش‌آفرینی عضو و ابزار اجرای بند ۳۰-۷ اساسنامه.",
     /* v1.3 keys */
+    tfT5: "تعرفه ۱۴۰۵ به‌تفکیک حوزه تخصصی",
+    tfT5note: "هر حوزه، ضریب خود را دارد (نرم‌افزار ۱٫۲ / شبکه ۱٫۲۵ / امنیت ۱٫۳۵ / حکمرانی ۱٫۲)؛ نرخ نهایی = نرخ پایه × ضریب رده مشاور × ضریب مرتبه × ضریب رتبه شرکت × ضریب حوزه.",
+    tfT6: "مقایسه ۵ ساله: نرخ پایه در برابر نرخ مشاور",
+    tfT6note: "خط سبز = نرخ پایه هر سال؛ خط طلایی = نرخ واقعی مشاور رتبه ۲ در شرکت رتبه ۱ (حوزه نرم‌افزار) — فاصله این دو، ارزش ضرایب تخصصی است.",
+    tfSvc: "خدمت", tfU: "واحد", tfR1: "رتبه ۱ (ارشد)", tfR2: "رتبه ۲", tfR3: "رتبه ۳",
+
+    navProfile: "پروفایل حرفه‌ای",
+
+    newsAllProv: "همه استان‌ها", newsProvTeheran: "تهران", newsProvQazvin: "قزوین",
+    newsSrcNote: "اخبار رسمی پرتال مشاوران نصر تهران و سازمان نصر قزوین — با تگ استان",
+
     tfTitle: "تعرفه خدمات فناوری اطلاعات", tfSub: "روند رسمی نرخ پایه خدمات فاوا از ۱۴۰۰ تا ۱۴۰۵ + نرخ مشاوران بر پایه رتبه — از اسناد رسمی سازمان نصر.",
     tfChip1: "۶ سال داده", tfChip2: "منبع: اسناد رسمی نصر", tfChip3: "رشد کل",
     tfH1: "هزار تومان — نرخ پایه ۱۴۰۵ (هر نفر-ساعت)", tfH2: "رشد نرخ پایه در ۱۴۰۵ نسبت به ۱۴۰۴", tfH3: "برابر شدن نرخ پایه طی ۶ سال",
@@ -618,6 +629,17 @@ const I18N = {
     whyForP2a: "An official profile and income paths: consulting, supervision, mentoring, and teaching.",
     whyForP3a: "A member value engine and the execution tool of Article 30-7.",
     /* v1.3 keys */
+    tfT5: "1405 tariff by specialist field",
+    tfT5note: "Each field has its own coefficient (software 1.2 / network 1.25 / security 1.35 / governance 1.2); final rate = base × consultant-role × grade × firm-rank × field coefficients.",
+    tfT6: "5-year comparison: base rate vs consultant rate",
+    tfT6note: "Green line = annual base rate; gold dashed = actual rank-2 consultant rate in a rank-1 firm (software) — the gap is the value of specialist coefficients.",
+    tfSvc: "Service", tfU: "Unit", tfR1: "Rank 1 (senior)", tfR2: "Rank 2", tfR3: "Rank 3",
+
+    navProfile: "Professional Profile",
+
+    newsAllProv: "All provinces", newsProvTeheran: "Tehran", newsProvQazvin: "Qazvin",
+    newsSrcNote: "Official news from Tehran Consultants portal and Qazvin NSR — tagged by province",
+
     tfTitle: "IT Service Tariffs", tfSub: "Official NSR base-rate trend 1400–1405 + consultant rates by grade — from official documents.",
     tfChip1: "6 years of data", tfChip2: "Source: official NSR documents", tfChip3: "Total growth",
     tfH1: "thousand tomans — 1405 base rate (per person-hour)", tfH2: "base-rate growth in 1405 vs 1404", tfH3: "× base rate over 6 years",

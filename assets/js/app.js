@@ -185,14 +185,15 @@ function memberCard(m) {
     const yr = l.y ? (isFa ? " (" + L.yrLabel + " " + String(l.y).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) + ")" : " (issued " + l.y + ")") : "";
     return fieldName(l.f) + yr;
   }).join(isFa ? "، " : ", ");
-  return `<div class="m-card">
+  return `<a class="m-card" href="profile.html">
     <div class="av">${ini}</div>
     <div style="flex:1">
       <div class="nm">${m.n} — ${L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ""} ${dual ? '<span class="member-badge-dual">' + L.dualLicBadge + '</span>' : ""}</div>
       <div class="meta">${L.licLabel}: ${licHtml} • ${prov}</div>
       ${skills.length ? `<div class="meta" style="margin-top:4px">${L.skills}${skills.join(isFa ? "، " : ", ")}</div>` : ""}
     </div>
-  </div>`;
+    <span class="m-go" aria-hidden="true">←</span>
+  </a>`;
 }
 
 /* ---------- match demo (home) ---------- */
@@ -384,22 +385,31 @@ function renderNews() {
   const L = I18N[curLang()];
   const isFa = curLang() === "fa";
   const cat = window._newsCat || "all";
-  const list = NEWS.filter(n => cat === "all" || n.cat === cat);
-  host.innerHTML = list.map(n => `<div class="news-card fade-up">
+  const prov = window._newsProv || "all";
+  const list = NEWS.filter(n => (cat === "all" || n.cat === cat) && (prov === "all" || n.province === prov));
+  host.innerHTML = list.map(n => `
+  <div class="news-card fade-up">
     <div class="nc-top">
+      <span class="news-prov prov-${n.province === "تهران" ? "teh" : "qz"}">📍 ${n.province}</span>
       <span class="news-cat">${L[newsCatKey(n.cat)]}</span>
       <span class="news-date">${n.date}</span>
     </div>
-    <h3>${isFa ? n.titleFa : n.titleEn}</h3>
-    <p>${isFa ? n.exFa : n.exEn}</p>
+    <h3>${isFa ? n.titleFa : (n.titleEn || n.titleFa)}</h3>
+    <p>${isFa ? n.exFa : (n.exEn || n.exFa)}</p>
     <div class="src">${L.newsSrc} — <a href="${n.url}" target="_blank" rel="noopener">${L.newsView}</a></div>
   </div>`).join("");
   const cnt = $("#newsCount");
-  if (cnt) cnt.textContent = list.length + (isFa ? " خبر" : " stories");
+  if (cnt) cnt.textContent = (isFa ? faDig(String(list.length)) + " خبر" : list.length + " stories");
 }
+function faDig(s) { return String(s).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]); }
 function filterNews(cat) {
   window._newsCat = cat;
   $$(".cat-chip").forEach(c => c.classList.toggle("on", c.dataset.cat === cat));
+  renderNews();
+}
+function filterProv(prov) {
+  window._newsProv = prov;
+  $$(".prov-chip").forEach(c => c.classList.toggle("on", c.dataset.prov === prov));
   renderNews();
 }
 function renderLatestNews() {
