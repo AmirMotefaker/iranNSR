@@ -388,7 +388,7 @@ function renderNews() {
   const prov = window._newsProv || "all";
   const list = NEWS.filter(n => (cat === "all" || n.cat === cat) && (prov === "all" || n.province === prov));
   host.innerHTML = list.map(n => `
-  <div class="news-card fade-up">
+  <a class="news-card fade-up" href="news/${n.slug}.html">
     <div class="nc-top">
       <span class="news-prov prov-${n.province === "تهران" ? "teh" : "qz"}">📍 ${n.province}</span>
       <span class="news-cat">${L[newsCatKey(n.cat)]}</span>
@@ -396,8 +396,8 @@ function renderNews() {
     </div>
     <h3>${isFa ? n.titleFa : (n.titleEn || n.titleFa)}</h3>
     <p>${isFa ? n.exFa : (n.exEn || n.exFa)}</p>
-    <div class="src">${L.newsSrc} — <a href="${n.url}" target="_blank" rel="noopener">${L.newsView}</a></div>
-  </div>`).join("");
+    <div class="src">${L.newsSrc} · <span class="news-go">${L.newsReadMore || "مشاهده کامل خبر ←"}</span></div>
+  </a>`).join("");
   const cnt = $("#newsCount");
   if (cnt) cnt.textContent = (isFa ? faDig(String(list.length)) + " خبر" : list.length + " stories");
 }
@@ -418,7 +418,7 @@ function renderLatestNews() {
   const L = I18N[curLang()];
   const isFa = curLang() === "fa";
   const list = NEWS.slice(0, 3);
-  host.innerHTML = list.map(n => `<a class="news-card" style="text-decoration:none;display:flex" href="news.html" >
+  host.innerHTML = list.map(n => `<a class="news-card" style="text-decoration:none;display:flex" href="news/${n.slug}.html">
     <div style="flex:1">
       <div class="nc-top"><span class="news-cat">${L[newsCatKey(n.cat)]}</span><span class="news-date">${n.date}</span></div>
       <h3>${isFa ? n.titleFa : n.titleEn}</h3>
