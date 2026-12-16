@@ -493,8 +493,8 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .kb-soon-band p{font-size:.83rem;color:var(--muted);margin:0}
 /* مقاله */
 .kb-article{padding:26px 0 60px}
-.kb-layout{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:start}
-.kb-main{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:var(--shadow)}
+.kb-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+.kb-main{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:var(--shadow);min-width:0}
 .kb-main h2{font-size:1.1rem;color:var(--ink);margin:26px 0 10px;padding-inline-start:10px;border-inline-start:4px solid var(--green)}
 .kb-main p{font-size:.92rem;color:var(--ink);line-height:2.2;margin:0 0 12px}
 .kb-intro{font-size:.96rem !important;font-weight:700;color:var(--green2) !important;background:var(--soft);border-radius:12px;padding:14px 18px}
@@ -538,7 +538,7 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .kb-cta-band h3{color:#fff;font-size:1rem;margin:0 0 8px}
 .kb-cta-band p{color:rgba(255,255,255,.85);font-size:.85rem;margin:0 0 14px}
 .kb-soon{background:var(--soft);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--muted);font-size:.9rem}
-@media (max-width:880px){.kb-layout{grid-template-columns:1fr}.kb-main{padding:20px 18px}}
+@media (max-width:880px){.kb-layout{grid-template-columns:minmax(0,1fr)}.kb-main{padding:20px 18px;min-width:0}.kb-side{min-width:0}}
 @media (max-width:640px){.kb-grid{grid-template-columns:1fr}.ki-hero{flex-direction:column;text-align:center}}
 
 /* ===== تماس با ما (v4) ===== */
@@ -628,7 +628,7 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .knav-prev:hover,.knav-next:hover{border-color:var(--green);transform:translateY(-2px)}
 .knav-prev small,.knav-next small{display:block;color:var(--green);font-size:.72rem;font-weight:800;margin-bottom:5px}
 .knav-prev span,.knav-next span{display:block;color:var(--ink);font-size:.8rem;line-height:1.9}
-@media (max-width:880px){.kb-layout{grid-template-columns:1fr}.kb-hero{padding:22px 18px}}
+@media (max-width:880px){.kb-layout{grid-template-columns:minmax(0,1fr)}.kb-hero{padding:22px 18px}}
 @media (max-width:640px){.stat-band{grid-template-columns:1fr 1fr}.kh-meta{gap:6px}}
 
 
@@ -832,3 +832,6 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .kbf.on{background:var(--green);color:#fff;border-color:var(--green)}
 @media (max-width:768px){.kb-stats-band{grid-template-columns:repeat(2,1fr)}.kb-feat-card{grid-template-columns:1fr}}
 @media (max-width:480px){.kb-stats-band{grid-template-columns:repeat(2,1fr)}}
+
+/* v8: ریسپانسیو مقاله KB */
+.kb-side{min-width:0}.kb-lead{min-width:0}.kb-toc a{word-break:break-word}
