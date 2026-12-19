@@ -153,6 +153,7 @@ function applyLang() {
   if (pk && L[pk]) document.title = L[pk];
   // re-render dynamic areas
   if (document.getElementById("directory")) renderDirectory();
+  if (document.getElementById("qzMembers")) renderQazvinMembers();
   if (document.getElementById("newsGrid")) renderNews();
   if (document.getElementById("latestNews")) renderLatestNews();
   if (document.getElementById("result") && document.getElementById("result").classList.contains("show")) matchDemo(true);
@@ -188,7 +189,7 @@ function memberCard(m) {
   return `<a class="m-card" href="profile.html">
     <div class="av">${ini}</div>
     <div style="flex:1">
-      <div class="nm">${m.n} — ${L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ""} ${dual ? '<span class="member-badge-dual">' + L.dualLicBadge + '</span>' : ""}</div>
+      <div class="nm">${m.n} — ${m.t || L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ""} ${dual ? '<span class="member-badge-dual">' + L.dualLicBadge + '</span>' : ""}</div>
       <div class="meta">${L.licLabel}: ${licHtml} • ${prov}</div>
       ${skills.length ? `<div class="meta" style="margin-top:4px">${L.skills}${skills.join(isFa ? "، " : ", ")}</div>` : ""}
     </div>
@@ -217,6 +218,25 @@ function matchDemo(instant) {
   if (instant) { render(); return; }
   b.textContent = L.matching;
   setTimeout(render, 650);
+}
+
+/* ---------- اعضای حقیقی قزوین (از پرتال رسمی نصر قزوین) ---------- */
+function renderQazvinMembers() {
+  const host = $("#qzMembers");
+  if (!host || typeof QAZVIN_MEMBERS === "undefined") return;
+  const isFa = curLang() === "fa";
+  const F = { fSoft: isFa ? "نرم‌افزار" : "Software", fInfra: isFa ? "زیرساخت و شبکه" : "Infrastructure", fHard: isFa ? "سخت‌افزار و مشاوره زیرساخت" : "Hardware", fNet: isFa ? "شبکه و اینترنت" : "Network", fMgmt: isFa ? "مشاوره مدیریت و تحول دیجیتال" : "Management", fAI: isFa ? "هوش مصنوعی و تحلیل داده" : "AI & Data", fCCTV: isFa ? "پایش و نظارت تصویری" : "CCTV" };
+  const fa = n => isFa ? String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(n);
+  const st = r => r.status === "active" ? '<span class="qz-st ok">' + (isFa ? "فعال" : "Active") + '</span>'
+    : r.status === "expired" ? '<span class="qz-st bad">' + (isFa ? "منقضی" : "Expired") + '</span>'
+    : '<span class="qz-st na">' + (isFa ? "نامشخص" : "Unknown") + '</span>';
+  const rows = QAZVIN_MEMBERS.map(r => {
+    const fields = r.lic && r.lic.length ? r.lic.map(k => F[k] || k).join(isFa ? "، " : ", ") : (isFa ? "—" : "—");
+    return `<tr><td>${fa(r.code)}</td><td>${r.name || (isFa ? "—" : "—")}</td><td>${r.type || (isFa ? "—" : "—")}</td><td>${fields}</td><td>${r.expiry || (isFa ? "—" : "—")}</td><td>${st(r)}</td></tr>`;
+  }).join("");
+  host.innerHTML = `<div style="overflow-x:auto"><table class="qz-table">
+    <thead><tr><th>${isFa ? "کد عضویت" : "Code"}</th><th>${isFa ? "نام" : "Name"}</th><th>${isFa ? "نوع" : "Type"}</th><th>${isFa ? "رشته تخصصی" : "Fields"}</th><th>${isFa ? "انقضای عضویت" : "Expiry"}</th><th>${isFa ? "وضعیت" : "Status"}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
 }
 
 /* ---------- directory (real members, v2) ---------- */

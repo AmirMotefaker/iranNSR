@@ -878,3 +878,14 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 /* v9b: منوی شاخه هدر — تک‌ردیفی، فقط با .open باز می‌شود (ارث از .dd-menu) */
 .dd-menu-branch{min-width:270px;padding:8px}
 .dd-menu-branch a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;font-size:.85rem;font-weight:700;white-space:nowrap}
+
+/* v9d: اعضای حقیقی قزوین */
+.qz-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:640px}
+.qz-table th,.qz-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.qz-table th{font-weight:800;color:var(--muted);font-size:.75rem;background:var(--soft)}
+.qz-table tr:hover td{background:var(--soft)}
+.qz-st{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:800}
+.qz-st.ok{background:#e7f5ec;color:#177245}
+.qz-st.bad{background:#fdeaea;color:#b02418}
+.qz-st.na{background:#f0f0f2;color:#666}
+@media (max-width:640px){.qz-table{font-size:.72rem}.qz-table th,.qz-table td{padding:6px 7px}}
