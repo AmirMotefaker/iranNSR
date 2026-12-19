@@ -186,7 +186,8 @@ function memberCard(m) {
     const yr = l.y ? (isFa ? " (" + L.yrLabel + " " + String(l.y).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) + ")" : " (issued " + l.y + ")") : "";
     return fieldName(l.f) + yr;
   }).join(isFa ? "، " : ", ");
-  return `<a class="m-card" href="profile.html">
+  const mRef = m.code ? "profile/m-" + m.code + ".html" : "profile/m-" + m.n.replace(/\u200c/g, "-").replace(/[^\u0600-\u06FF0-9\s-]/g, "").trim().replace(/\s+/g, "-") + ".html";
+  return `<a class="m-card" href="${mRef}">
     <div class="av">${ini}</div>
     <div style="flex:1">
       <div class="nm">${m.n} — ${m.t || L.gTxt(m.g)} ${m.mine ? '<span class="member-badge-user">' + L.amYour + '</span>' : ""} ${dual ? '<span class="member-badge-dual">' + L.dualLicBadge + '</span>' : ""}</div>

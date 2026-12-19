@@ -259,7 +259,7 @@ const I18N = {
     tfT6note: "خط سبز = نرخ پایه هر سال؛ خط طلایی = نرخ واقعی مشاور رتبه ۲ در شرکت رتبه ۱ (حوزه نرم‌افزار)؛ فاصله این دو، ارزش ضرایب تخصصی است.",
     tfSvc: "خدمت", tfU: "واحد", tfR1: "رتبه ۱ (ارشد)", tfR2: "رتبه ۲", tfR3: "رتبه ۳",
 
-    navProfile: "پروفایل حرفه‌ای",
+    navProfile: "پروفایل من",
 
     newsAllProv: "همه استان‌ها", newsProvTeheran: "تهران", newsProvQazvin: "قزوین",
     newsSrcNote: "اخبار رسمی پرتال مشاوران نصر تهران و سازمان نصر قزوین؛ با تگ استان",
@@ -639,7 +639,7 @@ const I18N = {
     tfT6note: "Green line = annual base rate; gold dashed = actual rank-2 consultant rate in a rank-1 firm (software) — the gap is the value of specialist coefficients.",
     tfSvc: "Service", tfU: "Unit", tfR1: "Rank 1 (senior)", tfR2: "Rank 2", tfR3: "Rank 3",
 
-    navProfile: "Professional Profile",
+    navProfile: "My Profile",
 
     newsAllProv: "All provinces", newsProvTeheran: "Tehran", newsProvQazvin: "Qazvin",
     newsSrcNote: "Official news from Tehran Consultants portal and Qazvin NSR — tagged by province",

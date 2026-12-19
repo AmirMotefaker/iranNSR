@@ -889,3 +889,12 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .qz-st.bad{background:#fdeaea;color:#b02418}
 .qz-st.na{background:#f0f0f2;color:#666}
 @media (max-width:640px){.qz-table{font-size:.72rem}.qz-table th,.qz-table td{padding:6px 7px}}
+
+/* v9e: فرم ویرایش اطلاعات مشاور */
+.pf-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-form label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700}
+.pf-form label.full{grid-column:1/-1}
+.pf-form input,.pf-form select,.pf-form textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit;font-size:.85rem}
+.pf-form input[readonly]{background:var(--soft);color:var(--muted)}
+.pf-form input:focus,.pf-form textarea:focus,.pf-form select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+@media (max-width:640px){.pf-form{grid-template-columns:1fr}}
