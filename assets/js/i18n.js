@@ -233,7 +233,7 @@ const I18N = {
     /* news */
     newsCrumb: "اخبار نصر", newsTitle: "اخبار نصر",
     newsSub: "اخبار و رویدادهای صنفی مرتبط با مشاوران فناوری اطلاعات؛ از پرتال رسمی شاخه مشاوران نصر؛ با دسته‌بندی و لینک به منبع اصلی.",
-    newsAll: "همه", newsCatNews: "اخبار", newsCatEvents: "رویدادها", newsCatTinet: "تی‌نت", newsCatTraining: "آموزش", newsCatOrg: "سازمان",
+    newsAll: "همه", newsCatNews: "اخبار", newsCatNotice: "اطلاعیه‌ها", newsCatMedia: "اخبار رسانه‌ها", newsCatMembers: "اخبار اعضا", newsCatEvents: "رویدادها", newsCatTinet: "تی‌نت", newsCatTraining: "آموزش", newsCatOrg: "سازمان",
     newsSrc: "منبع: پرتال شاخه مشاوران تهران", newsView: "مشاهدة کامل خبر", newsFilerNote: "دسته‌ها بر پایة برچسب‌های خبر اصلی",
     /* add member */
     amT: "افزودن عضو جدید به دایرکتوری", amSub: "خودتان را به دایرکتوری اضافه کنید؛ ثبت شما در این نسخه نمایشی به‌صورت محلی در همین مرورگر ذخیره می‌شود و بلافاصله در نتایج جست‌وجو دیده می‌شود.",

@@ -114,13 +114,16 @@
       <button class="cat-chip on" data-cat="all" onclick="filterNews('all')" data-i18n="newsAll">همه</button>
       <button class="cat-chip" data-cat="news" onclick="filterNews('news')" data-i18n="newsCatNews">اخبار</button>
       <button class="cat-chip" data-cat="events" onclick="filterNews('events')" data-i18n="newsCatEvents">رویدادها</button>
-      <span class="prov-chip on" data-prov="all" onclick="filterProv('all')" data-i18n="newsAllProv">همه استان‌ها</span>
+      <button class="cat-chip" data-cat="اخبار سازمان" onclick="filterNews('اخبار سازمان')">اخبار سازمان</button>
+      <button class="cat-chip" data-cat="اطلاعیه های سازمان" onclick="filterNews('اطلاعیه های سازمان')">اطلاعیه‌ها</button>
+      <span class="prov-chip on" data-prov="all" onclick="filterProv('all')" data-i18n="newsAllProv">همه منابع</span>
+      <span class="prov-chip" data-prov="کشور" onclick="filterProv('کشور')">🇮🇷 کشور</span>
       <span class="prov-chip" data-prov="تهران" onclick="filterProv('تهران')">📍 تهران</span>
       <span class="prov-chip" data-prov="قزوین" onclick="filterProv('قزوین')">📍 قزوین</span>
-      <span class="tag" id="newsCount" style="margin-inline-start:auto">۶۶ خبر</span>
+      <span class="tag" id="newsCount" style="margin-inline-start:auto"></span>
     </div>
     <div class="news-grid" id="newsGrid"></div>
-    <div style="margin-top:18px;font-size:.76rem;color:var(،muted)" data-i18n="newsFilerNote">دسته‌ها بر پایة برچسب‌های خبر اصلی</div>
+    <div style="margin-top:18px;font-size:.76rem;color:var(--muted)" data-i18n="newsFilerNote">دسته‌ها بر پایة برچسب‌های خبر اصلی</div>
 
     <div class="cta-band" style="margin-top:44px">
       <h2 data-i18n="dirCtaT">مشاور هستید؟ پروفایل خود را ثبت کنید</h2>

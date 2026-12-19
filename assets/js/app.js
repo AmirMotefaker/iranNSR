@@ -378,7 +378,7 @@ const AM = {
 };
 
 /* ---------- news ---------- */
-function newsCatKey(c) { return { news: "newsCatNews", events: "newsCatEvents", tinet: "newsCatTinet", training: "newsCatTraining", org: "newsCatOrg" }[c] || "newsCatNews"; }
+function newsCatKey(c) { return { news: "newsCatNews", events: "newsCatEvents", tinet: "newsCatTinet", training: "newsCatTraining", org: "newsCatOrg", "اخبار سازمان": "newsCatOrg", "اطلاعیه های سازمان": "newsCatNotice", "اخبار رسانه ها": "newsCatMedia", "اخبار اعضا": "newsCatMembers" }[c] || (c && c.length > 12 ? c : "newsCatNews"); }
 function renderNews() {
   const host = $("#newsGrid");
   if (!host) return;
@@ -390,7 +390,7 @@ function renderNews() {
   host.innerHTML = list.map(n => `
   <a class="news-card fade-up" href="news/${n.slug}.html">
     <div class="nc-top">
-      <span class="news-prov prov-${n.province === "تهران" ? "teh" : "qz"}">📍 ${n.province}</span>
+      <span class="news-prov prov-${n.province === "تهران" ? "teh" : (n.province === "کشور" ? "nat" : "qz")}">📍 ${n.province}</span>
       <span class="news-cat">${L[newsCatKey(n.cat)]}</span>
       <span class="news-date">${n.date}</span>
     </div>

@@ -875,7 +875,6 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .pstrip-item.on{border-color:var(--gold);background:var(--soft);font-weight:800}
 @media (max-width:640px){.pstats-band{grid-template-columns:1fr 1fr}.pstat b{font-size:1.35rem}}
 
-/* v9b: منوی شاخه هدر */
-.dd-menu-branch{display:grid;grid-template-columns:repeat(2,minmax(190px,1fr));gap:2px;min-width:430px;padding:8px}
-.dd-menu-branch a{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:9px;font-size:.85rem;font-weight:700;white-space:nowrap}
-@media (max-width:768px){.dd-menu-branch{grid-template-columns:1fr;min-width:100%}}
+/* v9b: منوی شاخه هدر — تک‌ردیفی، فقط با .open باز می‌شود (ارث از .dd-menu) */
+.dd-menu-branch{min-width:270px;padding:8px}
+.dd-menu-branch a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;font-size:.85rem;font-weight:700;white-space:nowrap}
