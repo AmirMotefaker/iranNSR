@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داده‌کلان و انبار داده در بانکداری ایرانی؛ چالش‌ها و مسیر عملی استقرار | پلتفرم جامع مشاوران نصر</title>
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="description" content="مسیر عملی استقرار داده‌کلان و انبار داده در بانک‌های ایرانی: سه الزام تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی؛ معماری چهارلایه از دریافت داده تا مارت موضوعی؛ درس‌های شکست و چالش‌های تحریم و حریم خصوصی؛ و نقش مشاور مستقل در برابر تعارض منافع فروشندگان.">
+<meta name="keywords" content="انبار داده، داده‌کلان بانکداری، تک‌مشتری، CRM ۳۶۰، کشف پول‌شویی، AML، دریاچه داده، گزارشگری مقرراتی، حاکمیت داده بانکی، معماری داده بانک">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amirmotefaker.github.io/iranNSR/kb/banking-bigdata-warehouse-iran/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="پلتفرم جامع مشاوران نصر">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="داده‌کلان و انبار داده در بانکداری ایرانی؛ چالش‌ها و مسیر عملی استقرار">
+<meta property="og:description" content="مسیر عملی استقرار داده‌کلان و انبار داده در بانک‌های ایرانی: سه الزام تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی؛ معماری چهارلایه از دریافت داده تا مارت موضوعی؛ درس‌های شکست و چالش‌های تحریم و حریم خصوصی؛ و نقش مشاور مستقل در برابر تعارض منافع فروشندگان.">
+<meta property="og:url" content="https://amirmotefaker.github.io/iranNSR/kb/banking-bigdata-warehouse-iran/">
+<meta property="og:image" content="https://amirmotefaker.github.io/iranNSR/assets/img/og-banner.png">
+<meta property="article:published_time" content="2026-12-24T08:00:00+03:30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="داده‌کلان و انبار داده در بانکداری ایرانی؛ چالش‌ها و مسیر عملی استقرار">
+<meta name="twitter:description" content="مسیر عملی استقرار داده‌کلان و انبار داده در بانک‌های ایرانی: سه الزام تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی؛ معماری چهارلایه از دریافت داده تا مارت موضوعی؛ درس‌های شکست و چالش‌های تحریم و حریم خصوصی؛ و نقش مشاور مستقل در برابر تعارض منافع فروشندگان.">
+<meta name="twitter:image" content="https://amirmotefaker.github.io/iranNSR/assets/img/og-banner.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"داده‌کلان و انبار داده در بانکداری ایرانی؛ چالش‌ها و مسیر عملی استقرار","description":"مسیر عملی استقرار داده‌کلان و انبار داده در بانک‌های ایرانی: سه الزام تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی؛ معماری چهارلایه از دریافت داده تا مارت موضوعی؛ درس‌های شکست و چالش‌های تحریم و حریم خصوصی؛ و نقش مشاور مستقل در برابر تعارض منافع فروشندگان.","inLanguage":"fa","datePublished":"2026-12-24T08:00:00+03:30","dateModified":"2026-12-24T08:00:00+03:30","mainEntityOfPage":"https://amirmotefaker.github.io/iranNSR/kb/banking-bigdata-warehouse-iran/","author":{"@type":"Organization","name":"پلتفرم جامع مشاوران نصر","url":"https://amirmotefaker.github.io/iranNSR"},"publisher":{"@type":"Organization","name":"پلتفرم جامع مشاوران نصر","logo":{"@type":"ImageObject","url":"https://amirmotefaker.github.io/iranNSR/assets/img/logo.png"}},"keywords":"انبار داده، داده‌کلان بانکداری، تک‌مشتری، CRM ۳۶۰، کشف پول‌شویی، AML، دریاچه داده، گزارشگری مقرراتی، حاکمیت داده بانکی، معماری داده بانک","isPartOf":{"@type":"CollectionPage","name":"پایگاه دانش مشاوران نصر","url":"https://amirmotefaker.github.io/iranNSR/knowledge.html"},"citation":[{"@type":"CreativeWork","name":"BSA — Data governance in financial services","url":"https://www.bsa.org.il/English/News-and-Events"},{"@type":"CreativeWork","name":"DAMA International — DMBOK","url":"https://www.dama.org/cpages/body-of-knowledge"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.1,"bestRating":5,"worstRating":1,"ratingCount":30}}</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-page="kb">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html">
+      <img src="../../assets/img/logo.png" alt="لوگو نصر">
+      <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+    </a>
+    <button class="burger" id="burgerBtn" aria-label="منو" aria-expanded="false" aria-controls="mnav">
+      <span class="burger-box"><span class="b1"></span><span class="b2"></span><span class="b3"></span></span>
+    </button>
+    <nav class="links">
+      <div class="dd dd-branch" data-dd>
+        <button class="dd-btn" data-dd-btn><span data-i18n="navCatBranch">شاخه</span> <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu dd-menu-branch">
+          <a href="../../branch-soft.html" data-i18n="fSoft2">💻 نرم‌افزار</a>
+          <a href="../../branch-infra.html" data-i18n="fInfra2">🏗️ زیرساخت و شبکه</a>
+          <a href="../../branch-hard.html" data-i18n="fHard2">🖥️ سخت‌افزار و مشاوره زیرساخت</a>
+          <a href="../../branch-net.html" data-i18n="fNet">🌐 شبکه و اینترنت</a>
+          <a href="../../branch-mgmt.html" data-i18n="fMgmt2">📊 مشاوره مدیریت و تحول دیجیتال</a>
+          <a href="../../branch-ai.html" data-i18n="fAI">🤖 هوش مصنوعی و تحلیل داده</a>
+          <a href="../../branch-cctv.html" data-i18n="fCCTV">📹 پایش و نظارت تصویری</a>
+        </div>
+      </div>
+      <div class="dd" data-dd>
+        <button class="dd-btn" data-dd-btn><span data-i18n="navCatExplore">کاوش</span> <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="../../directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+          <a href="../../profile.html" data-i18n="navProfile">پروفایل حرفه‌ای</a>
+          <a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a>
+          <a href="../../tariff.html" data-i18n="navTariff">تعرفه خدمات</a>
+          <a href="../../news.html" data-i18n="navNews">اخبار نصر</a>
+        </div>
+      </div>
+      <div class="dd" data-dd>
+        <button class="dd-btn" data-dd-btn><span data-i18n="navCatAbout">درباره پلتفرم</span> <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="../../why.html" data-i18n="navWhy">چرا پلتفرم؟</a>
+          <a href="../../modules.html" data-i18n="navMods">ماژول‌ها</a>
+          <a href="../../research.html" data-i18n="navResearch">سند پژوهش</a>
+          <a href="../../roadmap.html" data-i18n="navRoad">نقشه راه</a>
+        </div>
+      </div>
+      <a href="../../faq.html" data-i18n="navFaq">پرسش‌ها</a>
+      <a href="../../contact.html" data-i18n="navContact">تماس با ما</a>
+    </nav>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark">
+        <svg class="ti ti-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ti ti-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span class="ti ti-auto">A</span>
+      </button>
+      <a class="btn btn-primary hide-sm" href="../../signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="منوی موبایل">
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatBranch">شاخه مشاوران</h5>
+      <a href="../../branch-soft.html" data-i18n="fSoft2">💻 نرم‌افزار</a>
+      <a href="../../branch-infra.html" data-i18n="fInfra2">🏗️ زیرساخت و شبکه</a>
+      <a href="../../branch-hard.html" data-i18n="fHard2">🖥️ سخت‌افزار و مشاوره زیرساخت</a>
+      <a href="../../branch-net.html" data-i18n="fNet">🌐 شبکه و اینترنت</a>
+      <a href="../../branch-mgmt.html" data-i18n="fMgmt2">📊 مشاوره مدیریت و تحول دیجیتال</a>
+      <a href="../../branch-ai.html" data-i18n="fAI">🤖 هوش مصنوعی و تحلیل داده</a>
+      <a href="../../branch-cctv.html" data-i18n="fCCTV">📹 پایش و نظارت تصویری</a>
+    </div>
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatExplore">کاوش</h5>
+      <a href="../../directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a>
+      <a href="../../tariff.html" data-i18n="navTariff">تعرفه خدمات</a>
+      <a href="../../news.html" data-i18n="navNews">اخبار نصر</a>
+    </div>
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatAbout">درباره پلتفرم</h5>
+      <a href="../../why.html" data-i18n="navWhy">چرا پلتفرم؟</a>
+      <a href="../../modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="../../research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="../../roadmap.html" data-i18n="navRoad">نقشه راه</a>
+    </div>
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatMore">دیگر</h5>
+      <a href="../../faq.html" data-i18n="navFaq">پرسش‌ها</a>
+      <a href="../../contact.html" data-i18n="navContact">تماس با ما</a>
+      <a class="btn btn-primary" href="../../signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
+  </nav>
+</header><script>
+(function(){
+  var el = document.querySelector('.kh-date[data-date]');
+  if (!el) return;
+  var iso = el.dataset.date;
+  el.dataset.faHtml = el.innerHTML;
+  function render() {
+    var fa2 = document.documentElement.getAttribute('lang') === 'fa';
+    try {
+      var t = new Date(iso + 'T08:00:00+03:30');
+      if (fa2) { el.innerHTML = el.dataset.faHtml; }
+      else { el.innerHTML = t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' · <b>08:00</b>'; }
+    } catch (e) {}
+  }
+  render();
+  window.addEventListener('langchange', render);
+})();
+</script>
+<div class="rp-bar" id="rpBar"><div class="rp-fill" id="rpFill"></div></div>
+<article class="kb-article">
+  <div class="wrap">
+    <div class="crumbs art-crumbs"><a href="../../index.html" data-i18n="navHome">خانه</a> / <a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a> / <span>صنعت فاوا و هوش مصنوعی</span></div>
+    <div class="kb-hero">
+      <div class="kb-hero-main">
+        <span class="kh-cat">صنعت فاوا و هوش مصنوعی</span>
+        <h1>داده‌کلان و انبار داده در بانکداری ایرانی؛ چالش‌ها و مسیر عملی استقرار</h1>
+        <p class="kh-desc">مسیر عملی استقرار داده‌کلان و انبار داده در بانک‌های ایرانی: سه الزام تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی؛ معماری چهارلایه از دریافت داده تا مارت موضوعی؛ درس‌های شکست و چالش‌های تحریم و حریم خصوصی؛ و نقش مشاور مستقل در برابر تعارض منافع فروشندگان.</p>
+        <div class="kh-meta">
+          <span class="kh-chip">📅 <span class="kh-date" data-date="2026-12-24">۳ دی ۱۴۰۵ · <b>۰۸:۰۰</b></span></span>
+          <span class="kh-chip">🕒 ۱۲ <span data-i18n="kbMin">دقیقه</span></span>
+          <span class="kh-chip">📚 <span>مقاله جامع</span></span>
+          <span class="kh-chip">✍️ <span data-i18n="kbBy">تحریریه مشاوران نصر</span></span>
+          <span class="kh-chip kh-rate">⭐ ۴.۱ / ۵</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kb-layout">
+      <div class="kb-main">
+        <div class="kb-lead">مشتری بانکی سه روایت از یک بانک می‌شنود: در واحد وام یک مشتری، در واحد باشگاه مشتریان مشتری دیگری و در واحد پایایی نفر سوم. پشت این روایت‌ها، مشکل فناوری نیست؛ معماری داده‌ای است که تک‌مشتری را نمی‌شناسد. این مقاله مسیر عملی استقرار داده‌کلان و انبار داده در بانک ایرانی را مرور می‌کند: سه الزام بنیادی بانکداری یعنی تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی؛ معماری چهارلایه از دریافت داده تا مارت موضوعی؛ درس‌های تکرارشونده شکست پروژه‌ها؛ و جایگاه مشاور مستقل در انتخاب سناریو، در بازاری که تعارض منافع فروشندگان همه‌جا حاضر است.</div><h2 id="s1"><span class="sn">۱</span> سه الزام؛ تک‌مشتری، کشف پول‌شویی، گزارشگری</h2><p>نخستین الزام، دید ۳۶۰ درجه مشتری است: یک نمای واحد از هر مشتری در همه کانال‌ها و محصولات؛ پیش‌نیاز اعتبارسنجی دقیق، بازاریابی هدفمند و خدمات شخصی. دوم، مبارزه با پول‌شویی است: کشف الگوهای مشکوک تنها وقتی ممکن است که تراکنش‌ها، هویت‌ها و روابط طرفین در یک مجموعه داده یکپارچه کنار هم قرار گیرند. سوم، گزارشگری مقرراتی به بانک مرکزی است که ماهانه حجم بزرگی از داده را از سامانه‌های پراکنده می‌طلبد. هر سه الزام به یک مقصد ختم می‌شوند: انبار داده واحد و معتبر.</p><p>نکته مدیریتی، ترتیب است: تک‌مشتری، پایه هر دو الزام دیگر است. سازمانی که هویت مشتری را یکدست نکرده، هم کشف پول‌شویی را روی داده ناهمگون اجرا می‌کند و هم گزارشگری مقرراتی را با اصلاح دستی ماهانه؛ هر دو یعنی ریسک و هزینه پنهان.</p><div class="kb-stat">📊 ۳ الزام بنیادی — تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی — سه رویکرد از یک معماری داده یکپارچه‌اند؛ هیچ‌کدام به‌تنهایی قابل خرید نیست.</div><h2 id="s2"><span class="sn">۲</span> معماری چهارلایه؛ از دریافت داده تا مارت موضوعی</h2><p>مسیر استاندارد داده بانکی چهار لایه دارد. لایه دریافت و هدایت داده، از ده‌ها سامانه — شعب، موبایل‌بانک، کارت و شتاب — داده جمع می‌کند. لایه دوم، دریاچه داده است که داده خام را با وفاداری تاریخی نگه می‌دارد و مبنای کشف و بازسازی است. لایه سوم، انبار داده است: داده مدل‌شده و یکپارچه برای تحلیل و گزارشگری. لایه چهارم، مارت‌های موضوعی — اعتبارسنجی، پول‌شویی، بازاریابی — است که هر گروه کاربری، داده آماده مصرف خود را از آن برمی‌دارد.</p><p>خطای رایج، شروع از لایه سوم است: ساختن انبار داده بدون لایه دریافت و دریاچه، سازمان را به ده‌ها رابط یکپارچه‌سازی نقطه‌به‌نقطه و داده پراکنده محکوم می‌کند. قاعده معماری روشن است: هر لایه، مسئولیت و مالک مشخص خود را دارد و داده فقط از مسیر تعریف‌شده میان لایه‌ها جریان می‌یابد.</p><div class="infog" role="img" aria-label="اینفوگرافیک مقاله">
+<svg viewBox="0 0 720 460" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="igbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#006020"/><stop offset="1" stop-color="#0A3315"/></linearGradient>
+    <linearGradient id="igGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A13C"/><stop offset="1" stop-color="#D98A25"/></linearGradient>
+  </defs>
+  <rect width="720" height="460" rx="22" fill="url(#igbg)"/>
+  <text x="40" y="52" fill="#fff" font-size="20" font-weight="800" font-family="inherit">داده‌کلان و انبار داده در بانکداری ایران</text>
+  <text x="40" y="78" fill="#B8D4C2" font-size="13">اینفوگرافیک پایگاه دانش مشاوران نصر</text>
+  <!-- عدد جذاب: حلقه دونات -->
+  <circle cx="170" cy="220" r="76" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/>
+  <circle cx="170" cy="220" r="76" fill="none" stroke="url(#igGold)" stroke-width="14" stroke-linecap="round"
+    stroke-dasharray="477.5220833456485" stroke-dashoffset="114.60530000295564" transform="rotate(-90 170 220)"/>
+  <text x="170" y="215" text-anchor="middle" fill="#E8A13C" font-size="40" font-weight="900">۳٪</text>
+  <text x="170" y="245" text-anchor="middle" fill="#B8D4C2" font-size="12">داده کلیدی</text>
+  <!-- خط‌های گام -->
+  
+  <g>
+    <rect x="300" y="120" width="14" height="14" rx="4" fill="#006020"/>
+    <rect x="330" y="112" width="330" height="62" rx="12" fill="rgba(255,255,255,.07)"/>
+    <text x="348" y="140" fill="#fff" font-size="14" font-weight="700">1. سه الزام؛ تک‌مشتری، کشف پول‌شویی، گزارشگ</text>
+    <text x="348" y="162" fill="#9FB8A6" font-size="11">گام ۱ از ۴ — خلاصه عملی</text>
+  </g>
+  <g>
+    <rect x="300" y="198" width="14" height="14" rx="4" fill="#E8A13C"/>
+    <rect x="330" y="190" width="330" height="62" rx="12" fill="rgba(255,255,255,.07)"/>
+    <text x="348" y="218" fill="#fff" font-size="14" font-weight="700">2. معماری چهارلایه؛ از دریافت داده تا مارت </text>
+    <text x="348" y="240" fill="#9FB8A6" font-size="11">مرحله ۲ از ۴ — خلاصه عملی</text>
+  </g>
+  <g>
+    <rect x="300" y="276" width="14" height="14" rx="4" fill="#0A66C2"/>
+    <rect x="330" y="268" width="330" height="62" rx="12" fill="rgba(255,255,255,.07)"/>
+    <text x="348" y="296" fill="#fff" font-size="14" font-weight="700">3. درس‌های رایج شکست؛ کیفیت، مالکیت، سطح خد</text>
+    <text x="348" y="318" fill="#9FB8A6" font-size="11">اصل ۳ از ۴ — خلاصه عملی</text>
+  </g>
+  <g>
+    <rect x="300" y="354" width="14" height="14" rx="4" fill="#25D366"/>
+    <rect x="330" y="346" width="330" height="62" rx="12" fill="rgba(255,255,255,.07)"/>
+    <text x="348" y="374" fill="#fff" font-size="14" font-weight="700">4. چالش‌های خاص ایران؛ تحریم، پراکندگی، حری</text>
+    <text x="348" y="396" fill="#9FB8A6" font-size="11">نکته ۴ از ۴ — خلاصه عملی</text>
+  </g>
+  <text x="40" y="440" fill="#9FB8A6" font-size="11">مشاوران نصر — پایگاه دانش | ۳ دی ۱۴۰۵</text>
+</svg>
+</div><div class="stat-band">
+    <div class="stat-tile gold">
+      <span class="st-val">۳ الزام بنیادی — ت</span>
+      <span class="st-lbl"></span>
+    </div>
+    <div class="stat-tile">
+      <span class="st-val">۳ درس تکرارشونده ش</span>
+      <span class="st-lbl"></span>
+    </div>
+    <div class="stat-tile">
+      <span class="st-val">۵</span>
+      <span class="st-lbl">سکشن تخصصی در این مقاله</span>
+    </div>
+    <div class="stat-tile">
+      <span class="st-val">۱۲</span>
+      <span class="st-lbl">دقیقه مطالعه مفید</span>
+    </div>
+  </div><h2 id="s3"><span class="sn">۳</span> درس‌های رایج شکست؛ کیفیت، مالکیت، سطح خدمات</h2><p>سه درس از پروژه‌های انبار داده بانکی تکرار می‌شود. نخست کیفیت داده: انبار داده روی داده بی‌کیفیت، فقط خطا را متمرکز می‌کند و گزارشگری مقرراتی را هم بی‌اعتبار می‌سازد. دوم مالکیت: هر لایه بدون مالک، به جزیره فرسوده تبدیل می‌شود. سوم سطح خدمات (SLA): داده‌ای که در موعد گزارش ماهانه آماده نیست، برای گزارشگری مقرراتی بی‌ارزش است. این سه درس، همان چیزی است که حاکمیت داده در DMBOK به آن پاسخ می‌دهد: مالک، معیار و سنجش مستمر.</p><p>در انتخاب فناوری هم، جدول زیر چارچوب مقایسه خانواده‌ها را نشان می‌دهد؛ انتخاب درست، ترکیب متناسب با الزامات است، نه تک‌گزینی محبوب‌ترین گزینه بازار.</p><div class="tbl-wrap kb-table"><table><thead><tr><th>خانواده فناوری</th><th>نمونه‌های شناخته‌شده</th><th>کاربرد شاخص</th><th>هزینه نسبی</th></tr></thead><tbody><tr><td>دریافت و یکپارچه‌سازی</td><td>ابزارهای ETL و ELT، از جمله متن‌باز</td><td>تجمیع داده سامانه‌های عملیاتی</td><td>کم تا متوسط</td></tr><tr><td>دریاچه داده</td><td>Hadoop، Spark و خانواده متن‌باز مشابه</td><td>ذخیره داده خام تراکنشی</td><td>متوسط</td></tr><tr><td>انبار داده</td><td>پایگاه داده رابطه‌ای سازمانی</td><td>مدل داده یکپارچه و گزارشگری</td><td>بالا</td></tr><tr><td>تحلیل و هوش کسب‌وکار</td><td>پلتفرم‌های BI و داشبورد</td><td>داشبورد مدیریت و کشف الگو</td><td>متوسط تا بالا</td></tr></tbody></table></div><div class="kb-stat">📊 ۳ درس تکرارشونده شکست — کیفیت داده، مالکیت و سطح خدمات — سه ضلع مثلثی است که هر پروژه داده بانکی را در همان سال نخست می‌آزماید.</div><h2 id="s4"><span class="sn">۴</span> چالش‌های خاص ایران؛ تحریم، پراکندگی، حریم خصوصی</h2><p>چالش نخست، تحریم ابزار است: بانک ایرانی نمی‌تواند فهرست ابزارهای تجاری و ابری جهانی را به‌سادگی بخرد و به همین دلیل گزینه‌های متن‌باز — از پایگاه داده رابطه‌ای تا ابزارهای یکپارچه‌سازی و زمان‌بندی — نقش پررنگ‌تری دارند. چالش دوم، پراکندگی داده میان سامانه‌ها با قواعد دسترسی ناهمگون است؛ ادغام این سامانه‌ها بدون مالکیت روشن، هر بار از نو مذاکره می‌شود. چالش سوم، حریم خصوصی مشتری است: تجمیع داده برای اعتبارسنجی و کشف پول‌شویی باید با قواعد افشا و حداقل‌سازی داده متعادل شود.</p><p>پیامد مدیریتی این سه چالش روشن است: پروژه داده بانکی در ایران، بیش از آن‌که پروژه خرید ابزار باشد، پروژه حکمرانی و معماری است. سازمانی که این را دیر بفهمد، ابزار می‌خرد و مشکل را نگه می‌دارد.</p><h2 id="s5"><span class="sn">۵</span> نقش مشاور مستقل در برابر تعارض منافع</h2><p>در پروژه داده بانکی، فروشنده پلتفرم و ابزار معمولا سناریویی را پیشنهاد می‌کند که کاتالوگ خودش را کامل می‌کند، نه لزوما مسئله کارفرما را. این‌جا دقیقا جایی است که مشاور مستقل ارزش می‌آفریند: انتخاب سناریو معماری بر پایه الزامات کسب‌وکار، تعریف معیارهای پذیرش عددی و نظارت بر اجرا تا وقتی که داده یکدست و معتبر شود. تجربه بازار نشان می‌دهد مشاور مستقل به دلیل ساختار هزینه سبک‌تر، معمولا با هزینه کمتری از شرکت‌های بزرگ مشاوره همراهی می‌کند.</p><p>کارفرمای هوشمند پیش از هر قرارداد، سه سند از مشاور می‌خواهد: سناریو معماری بی‌طرف، فهرست معیارهای پذیرش و برنامه زمانی مرحله‌ای. همین سه سند، مرز میان مشاوره و فروش را روشن می‌کند و مبنای سنجش پیشرفت واقعی است.</p><p>چک‌لیست زیر حداقل‌های ارزیابی و آمادگی بانک پیش از هر سرمایه‌گذاری بزرگ داده است.</p><ul class="kb-list"><li><span>فهرست کامل سامانه‌های مبدأ و نقشه جریان داده</span></li><li><span>تعیین مالک برای هر مجموعه داده کلیدی</span></li><li><span>سنجش کیفیت و خط پایه داده پیش از هر مهاجرت</span></li><li><span>قرارداد سطح خدمات داده‌ای مکتوب میان واحدها</span></li><li><span>معماری چهارلایه با نقشه راه مهاجرت مرحله‌ای</span></li><li><span>انتخاب فناوری با فرض محدودیت تأمین و تحریم</span></li><li><span>طرح حریم خصوصی مشتری و حداقل‌سازی داده</span></li><li><span>برنامه آموزش و انتقال توان به تیم داخلی بانک</span></li></ul><h2><span class="sn">۶</span> <span data-i18n="kbConcT">جمع‌بندی</span></h2><p>داده‌کلان و انبار داده در بانکداری ایرانی، پروژه فناوری صرف نیست؛ پاسخ معماری به سه الزام بنیادی است: تک‌مشتری، کشف پول‌شویی و گزارشگری مقرراتی. معماری چهارلایه از دریافت تا مارت موضوعی، قاعده بازی را روشن می‌کند؛ درس‌های کیفیت، مالکیت و سطح خدمات، تله‌های مسیر را نشان می‌دهند؛ و در بازار پر از تعارض منافع، مشاور مستقل همان ضامن بی‌طرفی است که سناریو را بر پایه مسئله کارفرما انتخاب می‌کند. نقطه شروع هم مشخص است: نقشه سامانه‌های مبدأ و تعیین مالک داده.</p>
+        <div class="rate-box" id="rateBox" data-art="a33">
+  <div class="rate-head">
+    <div class="rate-stars" id="rateStars" title="به این مقاله امتیاز دهید">
+      <button class="rstar" data-v="1" onclick="KB_RATE.vote('a33', 1, this)" onmouseenter="KB_RATE.hover(1)" aria-label="1 ستاره">★</button><button class="rstar" data-v="2" onclick="KB_RATE.vote('a33', 2, this)" onmouseenter="KB_RATE.hover(2)" aria-label="2 ستاره">★</button><button class="rstar" data-v="3" onclick="KB_RATE.vote('a33', 3, this)" onmouseenter="KB_RATE.hover(3)" aria-label="3 ستاره">★</button><button class="rstar" data-v="4" onclick="KB_RATE.vote('a33', 4, this)" onmouseenter="KB_RATE.hover(4)" aria-label="4 ستاره">★</button><button class="rstar" data-v="5" onclick="KB_RATE.vote('a33', 5, this)" onmouseenter="KB_RATE.hover(5)" aria-label="5 ستاره">★</button>
+    </div>
+    <div class="rate-info"><b id="rateAvg">۴.۱</b><span> / ۵ — <span id="rateCount">۳۰</span> <span data-i18n="kbRateVotes">رأی</span></span></div>
+  </div>
+  <div class="rate-hint" id="rateHint" data-i18n="kbRateHint">امتیاز شما ثبت می‌شود و در انتخاب مقالات بعدی به ما کمک می‌کند.</div>
+</div>
+<script>
+window.KB_RATE = {
+  paint(art, v) {
+    document.querySelectorAll('#rateStars .rstar').forEach(s => s.classList.toggle('on', +s.dataset.v <= v));
+  },
+  hover(v) {
+    const box = document.getElementById('rateBox');
+    if (!box) return;
+    const saved = +(localStorage.getItem('nsr_rating_' + box.dataset.art) || 0);
+    if (!saved) this.paint(null, v);
+  },
+  vote(art, v, el) {
+    try { localStorage.setItem('nsr_rating_' + art, v); } catch (e) {}
+    this.paint(art, v);
+    const avg = document.getElementById('rateAvg'), cnt = document.getElementById('rateCount'), hint = document.getElementById('rateHint');
+    const fa = document.documentElement.getAttribute('lang') === 'fa';
+    const fd = t => String(t).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const parseFa = s => { const t = String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); return parseFloat(t) || 0; };
+    if (avg && cnt) {
+      const c = parseFa(cnt.textContent) || 20, a = parseFa(avg.textContent) || 4.5;
+      const nc = c + 1, na = (a * c + v) / nc;
+      avg.textContent = fd(Math.round(na * 10) / 10);
+      cnt.textContent = fd(nc);
+    }
+    if (hint) { hint.textContent = fa ? 'امتیاز شما ثبت شد؛ سپاس!' : 'Your rating was saved — thanks!'; }
+  }
+};
+(function(){ try { const b = document.getElementById('rateBox'); if (b) { const s = +(localStorage.getItem('nsr_rating_' + b.dataset.art) || 0); if (s) KB_RATE.paint(b.dataset.art, s); } } catch(e){} })();
+</script>
+        <section class="kb-faq">
+  <h2><span class="sn">۷</span> <span data-i18n="kbFaqT">پرسش‌های متداول</span></h2>
+  <details class="kb-faq-item" open><summary>از انبار داده کلاسیک شروع کنیم یا دریاچه داده؟</summary><p>پاسخ درست، معماری چهارلایه با هر دو است؛ اما اولویت به الزام فوری بستگی دارد. اگر فشار گزارشگری مقرراتی بالاست، از انبار داده موضوعی شروع کنید و دریاچه را در فاز بعد بنا کنید؛ شروع از لایه‌های پایین بدون خروجی کاربردی، بودجه را زود فرسوده می‌کند.</p></details><details class="kb-faq-item"><summary>کیفیت داده را از کجا شروع کنیم؟</summary><p>از همان مجموعه داده‌هایی که گزارشگری و اعتبارسنجی به آن‌ها وابسته است: شناسایی مالک، تعریف معیار و سنجش خط پایه. کیفیت، کاری هم‌زمان با کل مسیر است، نه فازی مقدماتی که یک‌بار تمام شود.</p></details><details class="kb-faq-item"><summary>ابزار ابری در دسترس نیست؛ جایگزین چیست؟</summary><p>خانواده متن‌باز برای همه چهار لایه گزینه دارد، از یکپارچه‌سازی تا انبار داده و تحلیل. شرط موفقیت، توان داخلی نگهداشت یا پشتیبانی محلی است؛ ابزار متن‌باز بدون تیم نگهدارنده، فقط هزینه را به ریسک تبدیل می‌کند.</p></details><details class="kb-faq-item"><summary>مدت استقرار چقدر است؟</summary><p>به دامنه سامانه‌ها بستگی دارد؛ الگوی سالم، فازبندی موضوعی است: نخستین مارت موضوعی در چند ماه و توسعه مرحله‌ای پس از آن. هر پیشنهاد تک‌مرحله‌ای با زمان کوتاه برای کل بانک، باید نقطه شروع مذاکره باشد، نه تصمیم نهایی.</p></details><details class="kb-faq-item"><summary>نقش مشاور مستقل چه چیزی را تضمین می‌کند؟</summary><p>بی‌طرفی در انتخاب سناریو، معیار پذیرش عددی و نظارت بر اجرا. فروشنده ابزار و مشاور مستقل دو نقش متفاوت‌اند؛ سازمانی که هر دو را در یک قرارداد می‌بیند، باید حداقل معیار پذیرش مکتوب و مستقل بخواهد.</p></details><details class="kb-faq-item"><summary>تک‌مشتری یعنی چه و چرا پایه است؟</summary><p>یعنی یک نمای واحد از هر مشتری در همه سامانه‌ها؛ بدون آن، اعتبارسنجی خطا می‌کند، کشف پول‌شویی الگوهای واقعی را نمی‌بیند و گزارشگری مقرراتی به اصلاح دستی می‌رسد. تک‌مشتری، پیش‌نیاز هر دو الزام دیگر است.</p></details>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"از انبار داده کلاسیک شروع کنیم یا دریاچه داده؟","acceptedAnswer":{"@type":"Answer","text":"پاسخ درست، معماری چهارلایه با هر دو است؛ اما اولویت به الزام فوری بستگی دارد. اگر فشار گزارشگری مقرراتی بالاست، از انبار داده موضوعی شروع کنید و دریاچه را در فاز بعد بنا کنید؛ شروع از لایه‌های پایین بدون خروجی کاربردی، بودجه را زود فرسوده می‌کند."}},{"@type":"Question","name":"کیفیت داده را از کجا شروع کنیم؟","acceptedAnswer":{"@type":"Answer","text":"از همان مجموعه داده‌هایی که گزارشگری و اعتبارسنجی به آن‌ها وابسته است: شناسایی مالک، تعریف معیار و سنجش خط پایه. کیفیت، کاری هم‌زمان با کل مسیر است، نه فازی مقدماتی که یک‌بار تمام شود."}},{"@type":"Question","name":"ابزار ابری در دسترس نیست؛ جایگزین چیست؟","acceptedAnswer":{"@type":"Answer","text":"خانواده متن‌باز برای همه چهار لایه گزینه دارد، از یکپارچه‌سازی تا انبار داده و تحلیل. شرط موفقیت، توان داخلی نگهداشت یا پشتیبانی محلی است؛ ابزار متن‌باز بدون تیم نگهدارنده، فقط هزینه را به ریسک تبدیل می‌کند."}},{"@type":"Question","name":"مدت استقرار چقدر است؟","acceptedAnswer":{"@type":"Answer","text":"به دامنه سامانه‌ها بستگی دارد؛ الگوی سالم، فازبندی موضوعی است: نخستین مارت موضوعی در چند ماه و توسعه مرحله‌ای پس از آن. هر پیشنهاد تک‌مرحله‌ای با زمان کوتاه برای کل بانک، باید نقطه شروع مذاکره باشد، نه تصمیم نهایی."}},{"@type":"Question","name":"نقش مشاور مستقل چه چیزی را تضمین می‌کند؟","acceptedAnswer":{"@type":"Answer","text":"بی‌طرفی در انتخاب سناریو، معیار پذیرش عددی و نظارت بر اجرا. فروشنده ابزار و مشاور مستقل دو نقش متفاوت‌اند؛ سازمانی که هر دو را در یک قرارداد می‌بیند، باید حداقل معیار پذیرش مکتوب و مستقل بخواهد."}},{"@type":"Question","name":"تک‌مشتری یعنی چه و چرا پایه است؟","acceptedAnswer":{"@type":"Answer","text":"یعنی یک نمای واحد از هر مشتری در همه سامانه‌ها؛ بدون آن، اعتبارسنجی خطا می‌کند، کشف پول‌شویی الگوهای واقعی را نمی‌بیند و گزارشگری مقرراتی به اصلاح دستی می‌رسد. تک‌مشتری، پیش‌نیاز هر دو الزام دیگر است."}}]}</script>
+</section>
+        <section class="kb-refs" id="refs">
+  <h2><span class="sn">۸</span> <span data-i18n="kbRefsT">منابع و پیوندها</span></h2>
+  <ol class="kb-ref-list">
+    <li><a href="https://www.bsa.org.il/English/News-and-Events" target="_blank" rel="nofollow noopener">BSA — Data governance in financial services</a><span class="kb-ref-url" dir="ltr">www.bsa.org.il/English/News-and-Events</span></li><li><a href="https://www.dama.org/cpages/body-of-knowledge" target="_blank" rel="nofollow noopener">DAMA International — DMBOK</a><span class="kb-ref-url" dir="ltr">www.dama.org/cpages/body-of-knowledge</span></li>
+  </ol>
+  <p class="pf-hint">مقالات پایگاه دانش بر پایه منابع رسمی و رویدادهای واقعی نوشته می‌شوند؛ تاریخ انتشار هر مطلب ساعت ۰۸:۰۰ (تهران) است.</p>
+</section>
+        <section class="kb-related">
+  <h2><span class="sn">۹</span> <span data-i18n="kbRelT2">مقالات و اخبار مرتبط</span></h2>
+  <div class="kb-related-grid">
+    <a class="kb-rel-card" href="../../kb/tesla-fsd-v15-grok-holiday/">
+      <span class="kb-cat-chip">📰 خبر</span>
+      <b>هوش مصنوعی روی چهار چرخ؛ آپدیت تعطیلات تسلا FSD v15 و گروک در خودروهای قدیمی</b>
+      <span class="kb-rel-meta">📅 ۳ دی ۱۴۰۵ · ۰۸:۰۰</span>
+    </a>
+  </div>
+</section>
+        <div class="kb-cta-band">
+          <h3 data-i18n="kbCtaT">دنبال مشاور متخصص هستید؟</h3>
+          <p data-i18n="kbCtaP">در دایرکتوری رسمی پلتفرم، مشاوران دارای پروانه نصر را بر پایه رشته، رتبه و استان جست‌وجو کنید.</p>
+          <div class="hero-cta"><a class="btn btn-gold" href="../../directory.html" data-i18n="kbCtaB">جست‌وجوی مشاوران</a></div>
+        </div>
+        <div class="kb-nav">
+          
+    <a class="knav-prev" href="../../kb/iran-cyber-products-accreditation-nasa/"><small data-i18n="kbPrev">مقاله قبلی</small><span>امنیت در صدر؛ نظام اعتباربخشی محصولات سایبری ایران…</span></a>
+    <a class="knav-next" href="../../kb/tesla-fsd-v15-grok-holiday/"><small data-i18n="kbNext">مقاله بعدی</small><span>هوش مصنوعی روی چهار چرخ؛ آپدیت تعطیلات تسلا FSD v1…</span></a>
+        </div>
+      </div>
+      <aside class="kb-side">
+        <div class="kb-toc"><h4 data-i18n="kbTocT">فهرست مطالب</h4><ul>
+          <li><a href="#s1"><b>۱.</b> سه الزام؛ تک‌مشتری، کشف پول‌شویی، گزارشگ</a></li><li><a href="#s2"><b>۲.</b> معماری چهارلایه؛ از دریافت داده تا مارت </a></li><li><a href="#s3"><b>۳.</b> درس‌های رایج شکست؛ کیفیت، مالکیت، سطح خد</a></li><li><a href="#s4"><b>۴.</b> چالش‌های خاص ایران؛ تحریم، پراکندگی، حری</a></li><li><a href="#s5"><b>۵.</b> نقش مشاور مستقل در برابر تعارض منافع</a></li>
+          <li><a href="#rate"><b>۶.</b> <span data-i18n="kbRateT">امتیازدهی</span></a></li>
+          <li><a href="#refs"><b>۸.</b> <span>منابع</span></a></li>
+        </ul></div>
+        <div class="kb-side-stats">
+          <div class="kss"><b>۵</b><span data-i18n="kbS1">سکشن</span></div>
+          <div class="kss"><b>۱</b><span data-i18n="kbS2">جدول</span></div>
+          <div class="kss"><b>۶</b><span data-i18n="kbS3">پرسش</span></div>
+        </div>
+        <div class="kb-tags"><h4 data-i18n="kbTagsT">برچسب‌ها</h4><span class="ptag">بانکداری</span><span class="ptag">داده‌کلان</span><span class="ptag">معماری داده</span></div>
+        <div class="kb-rel"><h4 data-i18n="kbRelT">مقالات مرتبط</h4><ul><li><a href="../../kb/tesla-fsd-v15-grok-holiday/">📰 هوش مصنوعی روی چهار چرخ؛ آپدیت تعطیلات تسلا …</a></li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<footer>
+  <div class="wrap cols">
+    <div class="f-brand">
+      <a class="brand" href="../../index.html" style="margin-bottom:10px">
+        <img src="../../assets/img/logo.png" alt="لوگو نصر">
+        <span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+      </a>
+      <p data-i18n="footDes">دایرکتوری رسمی مشاوران فاوا، پایگاه دانش تخصصی و خدمات ارجاع کار؛ بر پایه پژوهش راهبردی شاخه مشاوران.</p>
+    </div>
+    <div>
+      <h4 data-i18n="navCatExplore">کاوش</h4>
+      <ul>
+        <li><a href="../../branch-soft.html">شاخه‌های مشاوران</a></li>
+        <li><a href="../../directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a></li>
+        <li><a href="../../tariff.html" data-i18n="navTariff">تعرفه خدمات</a></li>
+        <li><a href="../../news.html" data-i18n="navNews">اخبار نصر</a></li>
+        <li><a href="../../signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="navCatAbout">درباره پلتفرم</h4>
+      <ul>
+        <li><a href="../../why.html" data-i18n="navWhy">چرا پلتفرم؟</a></li>
+        <li><a href="../../modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="../../roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="../../faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="../../contact.html" data-i18n="navContact">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
+      <ul>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر ↗</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران ↗</a></li>
+        <li><a href="../../tariff.html" data-i18n="resTar2">تعرفه خدمات فاوا (۵ سال اخیر)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">
+    <div class="credit">
+      <span data-i18n="creditMade">ساخته شده با</span> <span style="color:#e25555">❤️</span> <span data-i18n="creditFor">برای مشاوران نصر ایران توسط</span>
+      <a href="https://amirmotefaker.ir" target="_blank" rel="noopener" class="credit-name" style="color:#e25555;font-weight:800;text-decoration:none">امیر متفکر</a>
+    </div>
+    <div class="social-row">
+      <a href="tel:+989127893644" class="soc soc-brand" data-soc="phone" title="۰۹۱۲ ۷۸۹ ۳۶۴۴ — تماس تلفنی" aria-label="تماس تلفنی"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg></a>
+      <a href="https://api.whatsapp.com/send?phone=989127893644" target="_blank" rel="noopener" class="soc soc-brand" data-soc="wa" title="واتس‌اپ" aria-label="واتس‌اپ"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.6-1.5-.8-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.4z"/></svg></a>
+      <a href="https://t.me/amirmotefaker" target="_blank" rel="noopener" class="soc soc-brand" data-soc="tg" title="تلگرام" aria-label="تلگرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6l-3.1 14.6c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-.9.5l.3-4.7L18.2 6.8c.3-.3-.1-.5-.5-.2L6.7 13.4l-4.6-1.4c-1-.3-1-1 .2-1.5l18-7c.8-.3 1.6.2 1.6 1.1z"/></svg></a>
+      <a href="https://www.linkedin.com/in/amirmotefaker" target="_blank" rel="noopener" class="soc soc-brand" data-soc="li" title="لینکدین" aria-label="لینکدین"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6V24h-4v-8.5c0-2-.7-3.5-2.5-3.5-1.5 0-2.4 1-2.8 2-.1.4-.2.9-.2 1.4V24h-4V8z"/></svg></a>
+      <a href="https://github.com/amirmotefaker" target="_blank" rel="noopener" class="soc soc-brand" data-soc="gh" title="گیت‌هاب" aria-label="گیت‌هاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.05.78 2.12v3.15c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://amirmotefaker.ir" target="_blank" rel="noopener" class="soc soc-brand" data-soc="web" title="وب‌سایت شخصی" aria-label="وب‌سایت شخصی"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-13h2v2h-2V7zm0 4h2v6h-2v-6zm-6 1h2v2H5v-2zm12 0h2v2h-2v-2z" opacity="0"/><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-5 8c0-1.7.5-3.2 1.4-4.4l1.4 1.4A5.9 5.9 0 0 0 9 12H7zm2.8 4.9l-1.4 1.4A7.9 7.9 0 0 1 7 12h2c0 1.8.3 2.9.8 4.9zm9.2-4.9c0 1.7-.5 3.2-1.4 4.4l-1.4-1.4c.5-1.9.8-3 .8-4.9h2zm-1.4-4.4l-1.4 1.4c-.5-1.9-.8-3-.8-4.9h2c0 1.7-.5 3.2-1.4 4.4zM12 6a6 6 0 0 1 4.2 1.8l-1.4 1.4A4 4 0 0 0 12 8a4 4 0 0 0-2.8 1.2L7.8 7.8A6 6 0 0 1 12 6zm3 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/i18n.js"></script>
+<script src="../../assets/js/members-data.js"></script>
+  <script src="../../assets/js/qazvin-members.js"></script>
+<script src="../../assets/js/news-data.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

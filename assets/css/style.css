@@ -898,3 +898,22 @@ html[dir="rtl"] .phone-wrap input{border-radius:10px 0 0 10px}
 .pf-form input[readonly]{background:var(--soft);color:var(--muted)}
 .pf-form input:focus,.pf-form textarea:focus,.pf-form select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 @media (max-width:640px){.pf-form{grid-template-columns:1fr}}
+
+/* v10: پایگاه دانش روزانه — گروه روز، منابع، مرتبط‌ها */
+.kb-day{margin:26px 0 10px}
+.kb-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-inline-start:4px solid var(--gold);padding:6px 14px;background:linear-gradient(90deg,rgba(0,96,32,.07),transparent);border-radius:10px;margin-bottom:12px}
+.kb-day-head h2{font-size:1.05rem;font-weight:800;margin:0}
+.kb-day-head span{font-size:.75rem;color:var(--muted)}
+.kb-refs{margin-top:26px;background:var(--soft);border:1px dashed var(--line);border-radius:14px;padding:18px 20px}
+.kb-ref-list{margin:10px 0 0;padding-inline-start:18px;display:grid;gap:8px}
+.kb-ref-list li{font-size:.82rem;line-height:1.7}
+.kb-ref-list a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.kb-ref-list a:hover{opacity:.8}
+.kb-ref-url{display:block;direction:ltr;text-align:left;font-size:.68rem;color:var(--muted);font-family:monospace}
+.kb-related{margin-top:26px}
+.kb-related h2{font-size:1.1rem;font-weight:800;margin-bottom:12px}
+.kb-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kb-rel-card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;transition:.25s;box-shadow:var(--shadow)}
+.kb-rel-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.kb-rel-card b{font-size:.9rem;line-height:1.7;color:var(--text)}
+.kb-rel-meta{font-size:.72rem;color:var(--muted)}
