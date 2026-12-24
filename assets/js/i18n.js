@@ -256,7 +256,7 @@ const I18N = {
     tfT5: "تعرفه ۱۴۰۵ به‌تفکیک حوزه تخصصی",
     tfT5note: "هر حوزه، ضریب خود را دارد (نرم‌افزار ۱٫۲ / شبکه ۱٫۲۵ / امنیت ۱٫۳۵ / حکمرانی ۱٫۲)؛ نرخ نهایی = نرخ پایه × ضریب رده مشاور × ضریب مرتبه × ضریب رتبه شرکت × ضریب حوزه.",
     tfT6: "مقایسه ۵ ساله: نرخ پایه در برابر نرخ مشاور",
-    tfT6note: "خط سبز = نرخ پایه هر سال؛ خط طلایی = نرخ واقعی مشاور رتبه ۲ در شرکت رتبه ۱ (حوزه نرم‌افزار)؛ فاصله این دو، ارزش ضرایب تخصصی است.",
+    tfT6note: "ستون سبز = نرخ پایه هر سال؛ ستون طلایی = نرخ واقعی مشاور رتبه ۲ در شرکت رتبه ۱ (حوزه نرم‌افزار)؛ فاصله این دو، ارزش ضرایب تخصصی است.",
     tfSvc: "خدمت", tfU: "واحد", tfR1: "رتبه ۱ (ارشد)", tfR2: "رتبه ۲", tfR3: "رتبه ۳",
 
     navProfile: "پروفایل من",
@@ -636,7 +636,7 @@ const I18N = {
     tfT5: "1405 tariff by specialist field",
     tfT5note: "Each field has its own coefficient (software 1.2 / network 1.25 / security 1.35 / governance 1.2); final rate = base × consultant-role × grade × firm-rank × field coefficients.",
     tfT6: "5-year comparison: base rate vs consultant rate",
-    tfT6note: "Green line = annual base rate; gold dashed = actual rank-2 consultant rate in a rank-1 firm (software) — the gap is the value of specialist coefficients.",
+    tfT6note: "Green bar = annual base rate; gold bar = actual rank-2 consultant rate in a rank-1 firm (software) — the gap is the value of specialist coefficients.",
     tfSvc: "Service", tfU: "Unit", tfR1: "Rank 1 (senior)", tfR2: "Rank 2", tfR3: "Rank 3",
 
     navProfile: "My Profile",
