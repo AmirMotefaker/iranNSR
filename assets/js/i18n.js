@@ -280,7 +280,7 @@ const I18N = {
     kbPrev: "مقاله قبلی", kbNext: "مقاله بعدی", kbBy: "تحریریه مشاوران نصر",
     kbS1: "سکشن", kbS2: "جدول", kbS3: "پرسش",
 
-    navCatExplore: "کاوش", navCatAbout: "درباره پلتفرم", navCatMore: "دیگر", navTariff: "تعرفه خدمات",
+    navCatExplore: "کاوش", navCatAbout: "درباره پلتفرم", navCatMore: "دیگر", navTariff: "تعرفه خدمات", navTariffGuide: "تعرفه خدمت فاوا", footCalc: "ماشین‌حساب تعرفه مشاوره فاوا",
     resTar2: "تعرفه خدمات فاوا (۵ سال اخیر)",
 
     ctSubjectPh: "موضوع سوال", ctAuthorP: "بنیان‌گذار پلتفرم مشاوران نصر؛ طراح و توسعه‌دهنده مستقل فاوا.", ctAuthorSite: "amirmotefaker.ir",
@@ -660,7 +660,7 @@ const I18N = {
     kbPrev: "Previous article", kbNext: "Next article", kbBy: "NSR Editorial",
     kbS1: "sections", kbS2: "tables", kbS3: "questions",
 
-    navCatExplore: "Explore", navCatAbout: "About", navCatMore: "More", navTariff: "Service Tariffs",
+    navCatExplore: "Explore", navCatAbout: "About", navCatMore: "More", navTariff: "Service Tariffs", navTariffGuide: "ICT Service Tariff", footCalc: "ICT Consulting Tariff Calculator",
     resTar2: "IT service tariffs (last 5 years)",
 
     ctSubjectPh: "Question subject", ctAuthorP: "Platform founder; independent ICT designer and developer.", ctAuthorSite: "amirmotefaker.ir",

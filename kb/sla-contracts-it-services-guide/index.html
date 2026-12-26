@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توافق‌نامه سطح خدمات (SLA) در قراردادهای فاوا؛ طراحی سنجه‌ها، پایش و مسیر جریمه | پلتفرم جامع مشاوران نصر</title>
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="description" content="SLA جایی است که وعده فنی به تعهد حقوقی تبدیل می‌شود: درصد دسترس‌پذیری، زمان پاسخ و ترمیم، پوشش استثناها و راهکار جریمه. در این راهنما می‌بینید یک SLA قابل‌دفاع چگونه طراحی می‌شود — از انتخاب سنجه‌های قابل‌سنجش و تعریف زمان‌های قطعی برنامه‌ریزی‌شده تا فرمول اعتبار خدمات، دامنه استثناها و سازوکار گزارش ماهانه؛ همراه با الگوهای رایج سرویس‌های ابری و سه اشتباه مرگبار در تنظیم بند SLA.">
+<meta name="keywords" content="SLA، توافق‌نامه سطح خدمات، سطح خدمات، دسترس‌پذیری، زمان ترمیم، MTTR، قرارداد فاوا، پایش خدمات، جریمه قرارداد، اعتبار خدمات">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amirmotefaker.github.io/iranNSR/kb/sla-contracts-it-services-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="پلتفرم جامع مشاوران نصر">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="توافق‌نامه سطح خدمات (SLA) در قراردادهای فاوا؛ طراحی سنجه‌ها، پایش و مسیر جریمه">
+<meta property="og:description" content="SLA جایی است که وعده فنی به تعهد حقوقی تبدیل می‌شود: درصد دسترس‌پذیری، زمان پاسخ و ترمیم، پوشش استثناها و راهکار جریمه. در این راهنما می‌بینید یک SLA قابل‌دفاع چگونه طراحی می‌شود — از انتخاب سنجه‌های قابل‌سنجش و تعریف زمان‌های قطعی برنامه‌ریزی‌شده تا فرمول اعتبار خدمات، دامنه استثناها و سازوکار گزارش ماهانه؛ همراه با الگوهای رایج سرویس‌های ابری و سه اشتباه مرگبار در تنظیم بند SLA.">
+<meta property="og:url" content="https://amirmotefaker.github.io/iranNSR/kb/sla-contracts-it-services-guide/">
+<meta property="og:image" content="https://amirmotefaker.github.io/iranNSR/assets/img/og-banner.png">
+<meta property="article:published_time" content="2026-12-26T08:00:00+03:30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="توافق‌نامه سطح خدمات (SLA) در قراردادهای فاوا؛ طراحی سنجه‌ها، پایش و مسیر جریمه">
+<meta name="twitter:description" content="SLA جایی است که وعده فنی به تعهد حقوقی تبدیل می‌شود: درصد دسترس‌پذیری، زمان پاسخ و ترمیم، پوشش استثناها و راهکار جریمه. در این راهنما می‌بینید یک SLA قابل‌دفاع چگونه طراحی می‌شود — از انتخاب سنجه‌های قابل‌سنجش و تعریف زمان‌های قطعی برنامه‌ریزی‌شده تا فرمول اعتبار خدمات، دامنه استثناها و سازوکار گزارش ماهانه؛ همراه با الگوهای رایج سرویس‌های ابری و سه اشتباه مرگبار در تنظیم بند SLA.">
+<meta name="twitter:image" content="https://amirmotefaker.github.io/iranNSR/assets/img/og-banner.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"توافق‌نامه سطح خدمات (SLA) در قراردادهای فاوا؛ طراحی سنجه‌ها، پایش و مسیر جریمه","description":"SLA جایی است که وعده فنی به تعهد حقوقی تبدیل می‌شود: درصد دسترس‌پذیری، زمان پاسخ و ترمیم، پوشش استثناها و راهکار جریمه. در این راهنما می‌بینید یک SLA قابل‌دفاع چگونه طراحی می‌شود — از انتخاب سنجه‌های قابل‌سنجش و تعریف زمان‌های قطعی برنامه‌ریزی‌شده تا فرمول اعتبار خدمات، دامنه استثناها و سازوکار گزارش ماهانه؛ همراه با الگوهای رایج سرویس‌های ابری و سه اشتباه مرگبار در تنظیم بند SLA.","inLanguage":"fa","datePublished":"2026-12-26T08:00:00+03:30","dateModified":"2026-12-26T08:00:00+03:30","mainEntityOfPage":"https://amirmotefaker.github.io/iranNSR/kb/sla-contracts-it-services-guide/","author":{"@type":"Organization","name":"پلتفرم جامع مشاوران نصر","url":"https://amirmotefaker.github.io/iranNSR"},"publisher":{"@type":"Organization","name":"پلتفرم جامع مشاوران نصر","logo":{"@type":"ImageObject","url":"https://amirmotefaker.github.io/iranNSR/assets/img/logo.png"}},"keywords":"SLA، توافق‌نامه سطح خدمات، سطح خدمات، دسترس‌پذیری، زمان ترمیم، MTTR، قرارداد فاوا، پایش خدمات، جریمه قرارداد، اعتبار خدمات","isPartOf":{"@type":"CollectionPage","name":"پایگاه دانش مشاوران نصر","url":"https://amirmotefaker.github.io/iranNSR/knowledge.html"},"citation":[{"@type":"CreativeWork","name":"Microsoft Azure — Service Level Agreements (SLA) Summary","url":"https://azure.microsoft.com/en-us/support/legal/sla/summary/"},{"@type":"CreativeWork","name":"Google Cloud — Service Level Agreement Terms","url":"https://cloud.google.com/terms/sla"},{"@type":"CreativeWork","name":"AWS — Service Level Agreements","url":"https://aws.amazon.com/legal/service-level-agreements/"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":3.7,"bestRating":5,"worstRating":1,"ratingCount":25}}</script>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-page="kb">
+<script>(function(){try{var m=localStorage.getItem('nsr_mode')||'system';var th=m==='dark'||m==='light'?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',th);var l=localStorage.getItem('nsr_lang')||'fa';var L={fa:['fa','rtl'],en:['en','ltr']}[l];document.documentElement.setAttribute('lang',L[0]);document.documentElement.setAttribute('dir',L[1]);}catch(e){}})();</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html">
+      <img src="../../assets/img/logo.png" alt="لوگو نصر">
+      <span data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+    </a>
+    <button class="burger" id="burgerBtn" aria-label="منو" aria-expanded="false" aria-controls="mnav">
+      <span class="burger-box"><span class="b1"></span><span class="b2"></span><span class="b3"></span></span>
+    </button>
+    <nav class="links">
+      <div class="dd dd-branch" data-dd>
+        <button class="dd-btn" data-dd-btn><span data-i18n="navCatBranch">شاخه</span> <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu dd-menu-branch">
+          <a href="../../branch-soft.html" data-i18n="fSoft2">💻 نرم‌افزار</a>
+          <a href="../../branch-infra.html" data-i18n="fInfra2">🏗️ زیرساخت و شبکه</a>
+          <a href="../../branch-hard.html" data-i18n="fHard2">🖥️ سخت‌افزار و مشاوره زیرساخت</a>
+          <a href="../../branch-net.html" data-i18n="fNet">🌐 شبکه و اینترنت</a>
+          <a href="../../branch-mgmt.html" data-i18n="fMgmt2">📊 مشاوره مدیریت و تحول دیجیتال</a>
+          <a href="../../branch-ai.html" data-i18n="fAI">🤖 هوش مصنوعی و تحلیل داده</a>
+          <a href="../../branch-cctv.html" data-i18n="fCCTV">📹 پایش و نظارت تصویری</a>
+        </div>
+      </div>
+      <div class="dd" data-dd>
+        <button class="dd-btn" data-dd-btn><span data-i18n="navCatExplore">کاوش</span> <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="../../directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+          <a href="../../profile.html" data-i18n="navProfile">پروفایل حرفه‌ای</a>
+          <a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a>
+          <a href="../../tariff.html" data-i18n="navTariff">تعرفه خدمات</a>
+          <a href="../../tariff-guide.html" data-i18n="navTariffGuide">تعرفه خدمت فاوا</a>
+          <a href="../../news.html" data-i18n="navNews">اخبار نصر</a>
+        </div>
+      </div>
+      <div class="dd" data-dd>
+        <button class="dd-btn" data-dd-btn><span data-i18n="navCatAbout">درباره پلتفرم</span> <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="../../why.html" data-i18n="navWhy">چرا پلتفرم؟</a>
+          <a href="../../modules.html" data-i18n="navMods">ماژول‌ها</a>
+          <a href="../../research.html" data-i18n="navResearch">سند پژوهش</a>
+          <a href="../../roadmap.html" data-i18n="navRoad">نقشه راه</a>
+        </div>
+      </div>
+      <a href="../../faq.html" data-i18n="navFaq">پرسش‌ها</a>
+      <a href="../../contact.html" data-i18n="navContact">تماس با ما</a>
+    </nav>
+    <div class="ctrls">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="زبان / Language" title="English / فارسی"><span class="lbl-en">EN</span><span class="lbl-fa">فا</span></button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر تم" title="Theme: system / light / dark">
+        <svg class="ti ti-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ti ti-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span class="ti ti-auto">A</span>
+      </button>
+      <a class="btn btn-primary hide-sm" href="../../signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="منوی موبایل">
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatBranch">شاخه مشاوران</h5>
+      <a href="../../branch-soft.html" data-i18n="fSoft2">💻 نرم‌افزار</a>
+      <a href="../../branch-infra.html" data-i18n="fInfra2">🏗️ زیرساخت و شبکه</a>
+      <a href="../../branch-hard.html" data-i18n="fHard2">🖥️ سخت‌افزار و مشاوره زیرساخت</a>
+      <a href="../../branch-net.html" data-i18n="fNet">🌐 شبکه و اینترنت</a>
+      <a href="../../branch-mgmt.html" data-i18n="fMgmt2">📊 مشاوره مدیریت و تحول دیجیتال</a>
+      <a href="../../branch-ai.html" data-i18n="fAI">🤖 هوش مصنوعی و تحلیل داده</a>
+      <a href="../../branch-cctv.html" data-i18n="fCCTV">📹 پایش و نظارت تصویری</a>
+    </div>
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatExplore">کاوش</h5>
+      <a href="../../directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
+      <a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a>
+      <a href="../../tariff.html" data-i18n="navTariff">تعرفه خدمات</a>
+      <a href="../../tariff-guide.html" data-i18n="navTariffGuide">تعرفه خدمت فاوا</a>
+      <a href="../../news.html" data-i18n="navNews">اخبار نصر</a>
+    </div>
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatAbout">درباره پلتفرم</h5>
+      <a href="../../why.html" data-i18n="navWhy">چرا پلتفرم؟</a>
+      <a href="../../modules.html" data-i18n="navMods">ماژول‌ها</a>
+      <a href="../../research.html" data-i18n="navResearch">سند پژوهش</a>
+      <a href="../../roadmap.html" data-i18n="navRoad">نقشه راه</a>
+    </div>
+    <div class="mnav-sec">
+      <h5 data-i18n="navCatMore">دیگر</h5>
+      <a href="../../faq.html" data-i18n="navFaq">پرسش‌ها</a>
+      <a href="../../contact.html" data-i18n="navContact">تماس با ما</a>
+      <a class="btn btn-primary" href="../../signup.html" data-i18n="navCta5">ثبت‌نام</a>
+    </div>
+  </nav>
+</header><script>
+(function(){
+  var el = document.querySelector('.kh-date[data-date]');
+  if (!el) return;
+  var iso = el.dataset.date;
+  el.dataset.faHtml = el.innerHTML;
+  function render() {
+    var fa2 = document.documentElement.getAttribute('lang') === 'fa';
+    try {
+      var t = new Date(iso + 'T08:00:00+03:30');
+      if (fa2) { el.innerHTML = el.dataset.faHtml; }
+      else { el.innerHTML = t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' · <b>08:00</b>'; }
+    } catch (e) {}
+  }
+  render();
+  window.addEventListener('langchange', render);
+})();
+</script>
+<div class="rp-bar" id="rpBar"><div class="rp-fill" id="rpFill"></div></div>
+<article class="kb-article">
+  <div class="wrap">
+    <div class="crumbs art-crumbs"><a href="../../index.html" data-i18n="navHome">خانه</a> / <a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a> / <span>قیمت‌گذاری و قرارداد</span></div>
+    <div class="kb-hero">
+      <div class="kb-hero-main">
+        <span class="kh-cat">قیمت‌گذاری و قرارداد</span>
+        <h1>توافق‌نامه سطح خدمات (SLA) در قراردادهای فاوا؛ طراحی سنجه‌ها، پایش و مسیر جریمه</h1>
+        <p class="kh-desc">SLA جایی است که وعده فنی به تعهد حقوقی تبدیل می‌شود: درصد دسترس‌پذیری، زمان پاسخ و ترمیم، پوشش استثناها و راهکار جریمه. در این راهنما می‌بینید یک SLA قابل‌دفاع چگونه طراحی می‌شود — از انتخاب سنجه‌های قابل‌سنجش و تعریف زمان‌های قطعی برنامه‌ریزی‌شده تا فرمول اعتبار خدمات، دامنه استثناها و سازوکار گزارش ماهانه؛ همراه با الگوهای رایج سرویس‌های ابری و سه اشتباه مرگبار در تنظیم بند SLA.</p>
+        <div class="kh-meta">
+          <span class="kh-chip">📅 <span class="kh-date" data-date="2026-12-26">۵ دی ۱۴۰۵ · <b>۰۸:۰۰</b></span></span>
+          <span class="kh-chip">🕒 ۷ <span data-i18n="kbMin">دقیقه</span></span>
+          <span class="kh-chip">📚 <span>مقاله جامع</span></span>
+          <span class="kh-chip">✍️ <span data-i18n="kbBy">تحریریه مشاوران نصر</span></span>
+          <span class="kh-chip kh-rate">⭐ ۳.۷ / ۵</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kb-layout">
+      <div class="kb-main">
+        <div class="kb-lead">در هر قرارداد خدمات فاوا، یک بند هست که موقع اختلاف، همه چیز به آن برمی‌گردد: «سطح خدمات». مشتری انتظار دارد سرویس همیشه در دسترس باشد؛ پیمانکار می‌داند قطعی اجتناب‌ناپذیر است. توافق‌نامه سطح خدمات (SLA) همان جایی است که این دو انتظار به عدد و تعهد تبدیل می‌شود: چند درصد دسترس‌پذیری، چه مدت زمان پاسخ و ترمیم، چه استثناهایی، و اگر پای تعهد کوتاه شد چه می‌شود. این راهنما طراحی SLA را از سنجه تا جریمه، با نگاه مشاور فاوایی می‌بازکند که باید برای کارفرما بنویسد و برای پیمانکار قابل‌اجرا باشد.</div><h2 id="s1"><span class="sn">۱</span> سه ستون SLA: دسترس‌پذیری، پاسخ، ترمیم</h2><p>نخستین ستون، دسترس‌پذیری (Availability) است: درصد زمانی که سرویس در بازه اندازه‌گیری کار می‌کند. عبارت «دو نُه» (۹۹٪) یعنی حدود ۷ ساعت و ۱۲ دقیقه قطعی مجاز در ماه؛ «سه نُه» (۹۹٫۹٪) یعنی فقط ۴۳ دقیقه؛ و «چهار نُه» (۹۹٫۹۹٪) یعنی کمتر از پنج دقیقه. هر نُه اضافه، الزام معماری و هزینه‌ای سنگین‌تر دارد — از افزونگی سرور تا تکرار داده. رایج‌ترین اشتباه، کپی کردن درصد SLA سرویس‌های ابری بزرگ بدون در نظر گرفتن همین پله هزینه است.</p><p>ستون دوم، زمان پاسخ (Response Time) است: فاصله اعلام رخداد تا نخستین واکنش پیمانکار. ستون سوم، زمان ترمیم یا عودت به حالت عادی (MTTR): سنجه‌ای که کیفیت واقعی عملیات پشتیبانی را نشان می‌دهد. سرویس‌های ابری عمده جهان — از Azure و Google Cloud تا AWS — هر سه ستون را با تعاریف شفاف و فرمول اعتبار خدمات منتشر می‌کنند؛ الگوی خوبی برای ساختار بند SLA است.</p><div class="kb-stat">📊 ۴۳ دقیقه: حداکثر قطعی مجاز ماهانه یک سرویس ۹۹٫۹٪؛ هر «نُه» اضافه، الزام معماری و هزینه تازه‌ای می‌خواهد</div><h2 id="s2"><span class="sn">۲</span> چه چیزی را اندازه می‌گیریم؟ تعریف سنجش‌پذیر</h2><p>SLA فقط با تعریف دقیق قابل‌اجرا می‌شود: «قطعی» چه لحظه‌ای شروع می‌شود و چه لحظه‌ای پایان؟ آیا افت کیفیت (کندی) هم قطعی است یا فقط ازکارافتادگی کامل؟ ساعت کاری تعهد ۲۴/۷ است یا اداری؟ روش اندازه‌گیری چیست و چه کسی اعداد را نگه می‌دارد؟ هر SLA خوب، به این پرسش‌ها پاسخ عددی دارد و مرجع سنجش (داشبورد مشترک، گزارش سامانه پایش) را نام می‌برد.</p><p>استثناها (Exclusions) هم بخش صادقانه SLA‌اند: قطعی برنامه‌ریزی‌شده برای نگهداری، خرابی اینترنت و برق دفتر مشتری، حوادث قهری و تغییرات اعمالی مشتری خارج از پوشش است — به شرط آنکه نگهداری برنامه‌ریزی‌شده سقف زمانی (مثلاً چهار ساعت در ماه، اعلام‌شده ۴۸ ساعت قبل) داشته باشد. بدون این بند، هر طرف به نفع خود تفسیر می‌کند.</p><ul class="kb-list"><li><span>دسترس‌پذیری: درصد + پنجره اندازه‌گیری (ماهانه) + فرمول محاسبه؛</span></li><li><span>زمان پاسخ و ترمیم: به تفکیک شدت رخداد (بحرانی/مهم/عادی)؛</span></li><li><span>پوشش زمانی: ۲۴/۷ یا ساعات اداری + تعریف دقیق روز کاری؛</span></li><li><span>استثناها: نگهداری برنامه‌ریزی‌شده با سقف و اعلام قبلی، زیرساخت متعلق به مشتری، قهری؛</span></li><li><span>روش سنجش: مرجع داده، ابزار پایش و حق دسترسی مشتری به گزارش خام.</span></li></ul><figure class="infog" aria-label="اینفوگرافیک مقاله">
+  <figcaption class="ig-head"><b class="ig-title">توافق‌نامه سطح خدمات (SLA) در قراردادهای فاوا؛ طراحی سنجه‌ها، پایش و مسیر جریمه</b><span class="ig-sub">اینفوگرافیک پایگاه دانش مشاوران نصر</span></figcaption>
+  <div class="ig-mid">
+    
+    <div class="ig-stat ig-card">
+      <b class="ig-val md">۴۳ دقیقه</b>
+      <span class="ig-vl">حداکثر قطعی مجاز ماهانه یک سرویس ۹۹٫۹٪؛ هر «نُه» اضافه، الزام معماری و هزینه تازه‌ای می‌خواهد</span>
+    </div>
+    <ol class="ig-steps"><li><span class="ig-n">۱</span><span class="ig-t" title="سه ستون SLA: دسترس‌پذیری، پاسخ، ترمیم">سه ستون SLA: دسترس‌پذیری، پاسخ، ترمیم</span></li><li><span class="ig-n">۲</span><span class="ig-t" title="چه چیزی را اندازه می‌گیریم؟ تعریف سنجش‌پذیر">چه چیزی را اندازه می‌گیریم؟ تعریف سنجش‌پذیر</span></li><li><span class="ig-n">۳</span><span class="ig-t" title="جریمه و اعتبار خدمات؛ انگیزه بدون جنگ">جریمه و اعتبار خدمات؛ انگیزه بدون جنگ</span></li><li><span class="ig-n">۴</span><span class="ig-t" title="سه اشتباه مرگبار در تنظیم SLA">سه اشتباه مرگبار در تنظیم SLA</span></li></ol>
+  </div>
+  <div class="ig-foot">مشاوران نصر — پایگاه دانش | ۵ دی ۱۴۰۵</div>
+</figure><div class="stat-band">
+    <div class="stat-tile gold">
+      <span class="st-val">۴۳ دقیقه</span>
+      <span class="st-lbl">حداکثر قطعی مجاز ماهانه یک سرویس ۹۹٫۹٪؛ هر «نُه» اضافه، الزام معماری و هزینه تازه‌ای می‌خواهد</span>
+    </div>
+    <div class="stat-tile">
+      <span class="st-val">۴</span>
+      <span class="st-lbl">سکشن تخصصی در این مقاله</span>
+    </div>
+    <div class="stat-tile">
+      <span class="st-val">۷</span>
+      <span class="st-lbl">دقیقه مطالعه مفید</span>
+    </div>
+  </div><h2 id="s3"><span class="sn">۳</span> جریمه و اعتبار خدمات؛ انگیزه بدون جنگ</h2><p>جریمه SLA هدفش جبران کامل خسارت نیست — بیمه است — هدفش قابل‌پیش‌بینی کردن رفتار پیمانکار است. الگوی استاندارد «اعتبار خدمات» (Service Credit) است: اگر دسترس‌پذیری ماه از آستانه افتاد، درصدی از قبض ماهانه به‌صورت اعتبار برای دوره بعد برمی‌گردد؛ مثلاً زیر ۹۹٪ یعنی ۱۰ درصد، زیر ۹۵٪ یعنی ۳۰ درصد. این الگو در SLA همه سرویس‌های ابری بزرگ دیده می‌شود و مزیتش این است که مسیر حل اختلاف را از دادگاه به سازوکار اداری می‌برد.</p><p>برای قراردادهای داخلی، دو بند مکمل حیاتی است: نخست، حق «خروج از قرارداد» (Termination Right) برای تخلف مکرر — مثلاً سه ماه پیاپی زیر آستانه؛ بدون آن، اعتبار خدمات به «تخفیف دائمی» تبدیل می‌شود که پیمانکار را راضی نگه می‌دارد. دوم، گزارش عملکرد ماهانه با اعداد پایش؛ مشتری‌ای که عدد ندارد، موقع اختلاف فقط ادعا دارد.</p><h2 id="s4"><span class="sn">۴</span> سه اشتباه مرگبار در تنظیم SLA</h2><p>اشتباه اول، «SLA نمایشگاهی» است: عدد ۹۹٫۹۹٪ در قرارداد، بدون زیرساخت و بدون تعریف سنجش — وعده‌ای که اولین قطعی جدی آن را نقض می‌کند و اعتبار کل قرارداد را می‌گیرد. اشتباه دوم، نادیده گرفتن زنجیره وابستگی است: SLA شما به SLA تامین‌کنندگان پایین‌دستی (دیتاسنتر، اپراتور، سرویس ابری) گره خورده است؛ اگر تعهد شما از مجموع تعهدات تامین‌کننده‌ها بلندپروازانه‌تر باشد، ریسک همه بر گردن شماست. اشتباه سوم، سنجه‌های غیرقابل‌سنجش است: «پاسخ سریع» و «کیفیت مطلوب» بدون عدد، در داوری بی‌اعتبارند؛ هر سنجه باید از منبع داده‌ای مشخص قابل استخراج باشد.</p><p>خروجی این راهنما یک چک‌لیست ساده است: پیش از امضای هر قرارداد خدمات، وجود عدد برای دسترس‌پذیری، تفکیک زمان پاسخ و ترمیم به‌ازای شدت رخداد، سقف نگهداری برنامه‌ریزی‌شده، فرمول اعتبار خدمات، حق خروج برای تخلف مکرر و گزارش ماهانه با داده خام را بررسی کنید.</p><h2><span class="sn">۵</span> <span data-i18n="kbConcT">جمع‌بندی</span></h2><p>SLA خوب، نه سخت‌گیرانه‌ترین است و نه آسان‌ترین؛ دقیق‌ترین است. مشاوری که سنجه‌های قابل‌سنجش، استثناهای شفاف و جریمه متعادل را در یک بند منسجم بنویسد، هم کارفرما را از وعده‌های بلامرجع نجات می‌دهد و هم پیمانکار را از تعهداتی که معماری‌اش برنمی‌دارد. در بازاری که اعتبار در آن با نخستین قطعی بزرگ سنجیده می‌شود، SLA دقیق‌تر یعنی ریسک کمتر برای هر دو طرف.</p>
+        <div class="rate-box" id="rateBox" data-art="a35">
+  <div class="rate-head">
+    <div class="rate-stars" id="rateStars" title="به این مقاله امتیاز دهید">
+      <button class="rstar" data-v="1" onclick="KB_RATE.vote('a35', 1, this)" onmouseenter="KB_RATE.hover(1)" aria-label="1 ستاره">★</button><button class="rstar" data-v="2" onclick="KB_RATE.vote('a35', 2, this)" onmouseenter="KB_RATE.hover(2)" aria-label="2 ستاره">★</button><button class="rstar" data-v="3" onclick="KB_RATE.vote('a35', 3, this)" onmouseenter="KB_RATE.hover(3)" aria-label="3 ستاره">★</button><button class="rstar" data-v="4" onclick="KB_RATE.vote('a35', 4, this)" onmouseenter="KB_RATE.hover(4)" aria-label="4 ستاره">★</button><button class="rstar" data-v="5" onclick="KB_RATE.vote('a35', 5, this)" onmouseenter="KB_RATE.hover(5)" aria-label="5 ستاره">★</button>
+    </div>
+    <div class="rate-info"><b id="rateAvg">۳.۷</b><span> / ۵ — <span id="rateCount">۲۵</span> <span data-i18n="kbRateVotes">رأی</span></span></div>
+  </div>
+  <div class="rate-hint" id="rateHint" data-i18n="kbRateHint">امتیاز شما ثبت می‌شود و در انتخاب مقالات بعدی به ما کمک می‌کند.</div>
+</div>
+<script>
+window.KB_RATE = {
+  paint(art, v) {
+    document.querySelectorAll('#rateStars .rstar').forEach(s => s.classList.toggle('on', +s.dataset.v <= v));
+  },
+  hover(v) {
+    const box = document.getElementById('rateBox');
+    if (!box) return;
+    const saved = +(localStorage.getItem('nsr_rating_' + box.dataset.art) || 0);
+    if (!saved) this.paint(null, v);
+  },
+  vote(art, v, el) {
+    try { localStorage.setItem('nsr_rating_' + art, v); } catch (e) {}
+    this.paint(art, v);
+    const avg = document.getElementById('rateAvg'), cnt = document.getElementById('rateCount'), hint = document.getElementById('rateHint');
+    const fa = document.documentElement.getAttribute('lang') === 'fa';
+    const fd = t => String(t).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const parseFa = s => { const t = String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); return parseFloat(t) || 0; };
+    if (avg && cnt) {
+      const c = parseFa(cnt.textContent) || 20, a = parseFa(avg.textContent) || 4.5;
+      const nc = c + 1, na = (a * c + v) / nc;
+      avg.textContent = fd(Math.round(na * 10) / 10);
+      cnt.textContent = fd(nc);
+    }
+    if (hint) { hint.textContent = fa ? 'امتیاز شما ثبت شد؛ سپاس!' : 'Your rating was saved — thanks!'; }
+  }
+};
+(function(){ try { const b = document.getElementById('rateBox'); if (b) { const s = +(localStorage.getItem('nsr_rating_' + b.dataset.art) || 0); if (s) KB_RATE.paint(b.dataset.art, s); } } catch(e){} })();
+</script>
+        <section class="kb-faq">
+  <h2><span class="sn">۶</span> <span data-i18n="kbFaqT">پرسش‌های متداول</span></h2>
+  <details class="kb-faq-item" open><summary>SLA چیست و چه تفاوتی با قرارداد اصلی دارد؟</summary><p>توافق‌نامه سطح خدمات، پیوستی از قرارداد است که تعهدات عملیاتی — درصد دسترس‌پذیری، زمان پاسخ و ترمیم، استثناها و جریمه — را به عدد تبدیل می‌کند و مرجع سنجیدن عملکرد پیمانکار است.</p></details><details class="kb-faq-item"><summary>دسترس‌پذیری ۹۹٫۹٪ یعنی چه؟</summary><p>حداکثر حدود ۴۳ دقیقه قطعی در ماه. هر «نُه» اضافه، پنجره مجاز را تقسیم بر ده می‌کند و الزام معماری (افزونگی، تکرار داده) و هزینه را چند برابر می‌کند.</p></details><details class="kb-faq-item"><summary>«اعتبار خدمات» به چه معناست؟</summary><p>سازوکار رایج جریمه در SLA سرویس‌های ابری: اگر عملکرد ماه از آستانه پایین‌تر بیاید، درصدی از مبلغ آن دوره به‌صورت اعتبار به مشتری برمی‌گردد؛ الگویی که مسیر حل اختلاف را اداری و سریع نگه می‌دارد.</p></details><details class="kb-faq-item"><summary>کدام استثناها در SLA معمول‌اند؟</summary><p>نگهداری برنامه‌ریزی‌شده (با سقف زمانی و اعلام قبلی)، قطعی زیرساخت متعلق به مشتری مانند برق و اینترنت دفتر، حوادث قهری و تغییرات اعمالی مشتری خارج از پوشش‌اند.</p></details><details class="kb-faq-item"><summary>مهم‌ترین بند مکمل جریمه چیست؟</summary><p>حق خروج از قرارداد برای تخلف مکرر — مثلاً سه دوره پیاپی زیر آستانه. بدون آن، اعتبار خدمات به تخفیف دائمی تبدیل می‌شود و انگیزه اصلاح عملکرد از بین می‌رود.</p></details>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"SLA چیست و چه تفاوتی با قرارداد اصلی دارد؟","acceptedAnswer":{"@type":"Answer","text":"توافق‌نامه سطح خدمات، پیوستی از قرارداد است که تعهدات عملیاتی — درصد دسترس‌پذیری، زمان پاسخ و ترمیم، استثناها و جریمه — را به عدد تبدیل می‌کند و مرجع سنجیدن عملکرد پیمانکار است."}},{"@type":"Question","name":"دسترس‌پذیری ۹۹٫۹٪ یعنی چه؟","acceptedAnswer":{"@type":"Answer","text":"حداکثر حدود ۴۳ دقیقه قطعی در ماه. هر «نُه» اضافه، پنجره مجاز را تقسیم بر ده می‌کند و الزام معماری (افزونگی، تکرار داده) و هزینه را چند برابر می‌کند."}},{"@type":"Question","name":"«اعتبار خدمات» به چه معناست؟","acceptedAnswer":{"@type":"Answer","text":"سازوکار رایج جریمه در SLA سرویس‌های ابری: اگر عملکرد ماه از آستانه پایین‌تر بیاید، درصدی از مبلغ آن دوره به‌صورت اعتبار به مشتری برمی‌گردد؛ الگویی که مسیر حل اختلاف را اداری و سریع نگه می‌دارد."}},{"@type":"Question","name":"کدام استثناها در SLA معمول‌اند؟","acceptedAnswer":{"@type":"Answer","text":"نگهداری برنامه‌ریزی‌شده (با سقف زمانی و اعلام قبلی)، قطعی زیرساخت متعلق به مشتری مانند برق و اینترنت دفتر، حوادث قهری و تغییرات اعمالی مشتری خارج از پوشش‌اند."}},{"@type":"Question","name":"مهم‌ترین بند مکمل جریمه چیست؟","acceptedAnswer":{"@type":"Answer","text":"حق خروج از قرارداد برای تخلف مکرر — مثلاً سه دوره پیاپی زیر آستانه. بدون آن، اعتبار خدمات به تخفیف دائمی تبدیل می‌شود و انگیزه اصلاح عملکرد از بین می‌رود."}}]}</script>
+</section>
+        <section class="kb-refs" id="refs">
+  <h2><span class="sn">۷</span> <span data-i18n="kbRefsT">منابع و پیوندها</span></h2>
+  <ol class="kb-ref-list">
+    <li><a href="https://azure.microsoft.com/en-us/support/legal/sla/summary/" target="_blank" rel="nofollow noopener">Microsoft Azure — Service Level Agreements (SLA) Summary</a><span class="kb-ref-url" dir="ltr">azure.microsoft.com/en-us/support/legal/sla/summary/</span></li><li><a href="https://cloud.google.com/terms/sla" target="_blank" rel="nofollow noopener">Google Cloud — Service Level Agreement Terms</a><span class="kb-ref-url" dir="ltr">cloud.google.com/terms/sla</span></li><li><a href="https://aws.amazon.com/legal/service-level-agreements/" target="_blank" rel="nofollow noopener">AWS — Service Level Agreements</a><span class="kb-ref-url" dir="ltr">aws.amazon.com/legal/service-level-agreements/</span></li>
+  </ol>
+  <p class="pf-hint">مقالات پایگاه دانش بر پایه منابع رسمی و رویدادهای واقعی نوشته می‌شوند؛ تاریخ انتشار هر مطلب ساعت ۰۸:۰۰ (تهران) است.</p>
+</section>
+        <section class="kb-related">
+  <h2><span class="sn">۸</span> <span data-i18n="kbRelT2">مقالات و اخبار مرتبط</span></h2>
+  <div class="kb-related-grid">
+    <a class="kb-rel-card" href="../../kb/anthropic-43000-agents-employee-ratio/">
+      <span class="kb-cat-chip">📰 خبر</span>
+      <b>۴۳ هزار عامل هوش مصنوعی هم‌زمان در آنتروپیک؛ هشت عامل برای هر کارمند</b>
+      <span class="kb-rel-meta">📅 ۵ دی ۱۴۰۵ · ۰۸:۰۰</span>
+    </a>
+  </div>
+</section>
+        <div class="kb-cta-band">
+          <h3 data-i18n="kbCtaT">دنبال مشاور متخصص هستید؟</h3>
+          <p data-i18n="kbCtaP">در دایرکتوری رسمی پلتفرم، مشاوران دارای پروانه نصر را بر پایه رشته، رتبه و استان جست‌وجو کنید.</p>
+          <div class="hero-cta"><a class="btn btn-gold" href="../../directory.html" data-i18n="kbCtaB">جست‌وجوی مشاوران</a></div>
+        </div>
+        <div class="kb-nav">
+          
+    <a class="knav-prev" href="../../kb/altman-federal-ai-agency-frontier-limits/"><small data-i18n="kbPrev">مقاله قبلی</small><span>آلتمن در واشنگتن: آژانس فدرال برای مهار هوش مصنوعی…</span></a>
+    <a class="knav-next" href="../../kb/anthropic-43000-agents-employee-ratio/"><small data-i18n="kbNext">مقاله بعدی</small><span>۴۳ هزار عامل هوش مصنوعی هم‌زمان در آنتروپیک؛ هشت ع…</span></a>
+        </div>
+      </div>
+      <aside class="kb-side">
+        <div class="kb-toc"><h4 data-i18n="kbTocT">فهرست مطالب</h4><ul>
+          <li><a href="#s1"><b>۱.</b> سه ستون SLA: دسترس‌پذیری، پاسخ، ترمیم</a></li><li><a href="#s2"><b>۲.</b> چه چیزی را اندازه می‌گیریم؟ تعریف سنجش‌پ</a></li><li><a href="#s3"><b>۳.</b> جریمه و اعتبار خدمات؛ انگیزه بدون جنگ</a></li><li><a href="#s4"><b>۴.</b> سه اشتباه مرگبار در تنظیم SLA</a></li>
+          <li><a href="#rate"><b>۵.</b> <span data-i18n="kbRateT">امتیازدهی</span></a></li>
+          <li><a href="#refs"><b>۷.</b> <span>منابع</span></a></li>
+        </ul></div>
+        <div class="kb-side-stats">
+          <div class="kss"><b>۴</b><span data-i18n="kbS1">سکشن</span></div>
+          <div class="kss"><b>۰</b><span data-i18n="kbS2">جدول</span></div>
+          <div class="kss"><b>۵</b><span data-i18n="kbS3">پرسش</span></div>
+        </div>
+        <div class="kb-tags"><h4 data-i18n="kbTagsT">برچسب‌ها</h4><span class="ptag">SLA</span><span class="ptag">قرارداد</span><span class="ptag">مدیریت خدمات فاوا</span><span class="ptag">مشاوره فاوا</span></div>
+        <div class="kb-rel"><h4 data-i18n="kbRelT">مقالات مرتبط</h4><ul><li><a href="../../kb/anthropic-43000-agents-employee-ratio/">📰 ۴۳ هزار عامل هوش مصنوعی هم‌زمان در…</a></li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<footer>
+  <div class="wrap cols">
+    <div class="f-brand">
+      <a class="brand" href="../../index.html" style="margin-bottom:10px">
+        <img src="../../assets/img/logo.png" alt="لوگو نصر">
+        <span style="color:#fff" data-i18n="brand">پلتفرم جامع مشاوران نصر</span>
+      </a>
+      <p data-i18n="footDes">دایرکتوری رسمی مشاوران فاوا، پایگاه دانش تخصصی و خدمات ارجاع کار؛ بر پایه پژوهش راهبردی شاخه مشاوران.</p>
+    </div>
+    <div>
+      <h4 data-i18n="navCatExplore">کاوش</h4>
+      <ul>
+        <li><a href="../../branch-soft.html">شاخه‌های مشاوران</a></li>
+        <li><a href="../../directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
+        <li><a href="../../knowledge.html" data-i18n="navKB">پایگاه دانش</a></li>
+        <li><a href="../../tariff.html" data-i18n="navTariff">تعرفه خدمات</a></li>
+        <li><a href="../../tariff.html#calc" data-i18n="footCalc">ماشین‌حساب تعرفه مشاوره فاوا</a></li>
+        <li><a href="../../tariff-guide.html" data-i18n="navTariffGuide">تعرفه خدمت فاوا</a></li>
+        <li><a href="../../news.html" data-i18n="navNews">اخبار نصر</a></li>
+        <li><a href="../../signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="navCatAbout">درباره پلتفرم</h4>
+      <ul>
+        <li><a href="../../why.html" data-i18n="navWhy">چرا پلتفرم؟</a></li>
+        <li><a href="../../modules.html" data-i18n="navMods">ماژول‌ها</a></li>
+        <li><a href="../../roadmap.html" data-i18n="navRoad">نقشه راه</a></li>
+        <li><a href="../../faq.html" data-i18n="navFaq">پرسش‌ها</a></li>
+        <li><a href="../../contact.html" data-i18n="navContact">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRes">منابع صنفی</h4>
+      <ul>
+        <li><a href="https://www.irannsr.org" target="_blank" rel="noopener" data-i18n="resNsr">پرتال سازمان نصر ↗</a></li>
+        <li><a href="https://consultants.tehrannsr.org" target="_blank" rel="noopener" data-i18n="resTeh">پرتال مشاوران تهران ↗</a></li>
+        <li><a href="../../tariff.html" data-i18n="resTar2">تعرفه خدمات فاوا (۵ سال اخیر)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">
+    <div class="credit">
+      <span data-i18n="creditMade">ساخته شده با</span> <span style="color:#e25555">❤️</span> <span data-i18n="creditFor">برای مشاوران نصر ایران توسط</span>
+      <a href="https://amirmotefaker.ir" target="_blank" rel="noopener" class="credit-name" style="color:#e25555;font-weight:800;text-decoration:none">امیر متفکر</a>
+    </div>
+    <div class="social-row">
+      <a href="tel:+989127893644" class="soc soc-brand" data-soc="phone" title="۰۹۱۲ ۷۸۹ ۳۶۴۴ — تماس تلفنی" aria-label="تماس تلفنی"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg></a>
+      <a href="https://api.whatsapp.com/send?phone=989127893644" target="_blank" rel="noopener" class="soc soc-brand" data-soc="wa" title="واتس‌اپ" aria-label="واتس‌اپ"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.6-1.5-.8-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.4z"/></svg></a>
+      <a href="https://t.me/amirmotefaker" target="_blank" rel="noopener" class="soc soc-brand" data-soc="tg" title="تلگرام" aria-label="تلگرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6l-3.1 14.6c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-.9.5l.3-4.7L18.2 6.8c.3-.3-.1-.5-.5-.2L6.7 13.4l-4.6-1.4c-1-.3-1-1 .2-1.5l18-7c.8-.3 1.6.2 1.6 1.1z"/></svg></a>
+      <a href="https://www.linkedin.com/in/amirmotefaker" target="_blank" rel="noopener" class="soc soc-brand" data-soc="li" title="لینکدین" aria-label="لینکدین"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6V24h-4v-8.5c0-2-.7-3.5-2.5-3.5-1.5 0-2.4 1-2.8 2-.1.4-.2.9-.2 1.4V24h-4V8z"/></svg></a>
+      <a href="https://github.com/amirmotefaker" target="_blank" rel="noopener" class="soc soc-brand" data-soc="gh" title="گیت‌هاب" aria-label="گیت‌هاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.05.78 2.12v3.15c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://amirmotefaker.ir" target="_blank" rel="noopener" class="soc soc-brand" data-soc="web" title="وب‌سایت شخصی" aria-label="وب‌سایت شخصی"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-13h2v2h-2V7zm0 4h2v6h-2v-6zm-6 1h2v2H5v-2zm12 0h2v2h-2v-2z" opacity="0"/><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-5 8c0-1.7.5-3.2 1.4-4.4l1.4 1.4A5.9 5.9 0 0 0 9 12H7zm2.8 4.9l-1.4 1.4A7.9 7.9 0 0 1 7 12h2c0 1.8.3 2.9.8 4.9zm9.2-4.9c0 1.7-.5 3.2-1.4 4.4l-1.4-1.4c.5-1.9.8-3 .8-4.9h2zm-1.4-4.4l-1.4 1.4c-.5-1.9-.8-3-.8-4.9h2c0 1.7-.5 3.2-1.4 4.4zM12 6a6 6 0 0 1 4.2 1.8l-1.4 1.4A4 4 0 0 0 12 8a4 4 0 0 0-2.8 1.2L7.8 7.8A6 6 0 0 1 12 6zm3 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/i18n.js"></script>
+<script src="../../assets/js/members-data.js"></script>
+  <script src="../../assets/js/qazvin-members.js"></script>
+<script src="../../assets/js/news-data.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

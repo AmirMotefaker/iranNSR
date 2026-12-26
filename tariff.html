@@ -53,6 +53,7 @@
           <a href="profile.html" data-i18n="navProfile">پروفایل حرفه‌ای</a>
           <a href="knowledge.html" data-i18n="navKB">پایگاه دانش</a>
           <a href="tariff.html" data-i18n="navTariff">تعرفه خدمات</a>
+          <a href="tariff-guide.html" data-i18n="navTariffGuide">تعرفه خدمت فاوا</a>
           <a href="news.html" data-i18n="navNews">اخبار نصر</a>
         </div>
       </div>
@@ -94,6 +95,7 @@
       <a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a>
       <a href="knowledge.html" data-i18n="navKB">پایگاه دانش</a>
       <a href="tariff.html" data-i18n="navTariff">تعرفه خدمات</a>
+      <a href="tariff-guide.html" data-i18n="navTariffGuide">تعرفه خدمت فاوا</a>
       <a href="news.html" data-i18n="navNews">اخبار نصر</a>
     </div>
     <div class="mnav-sec">
@@ -249,7 +251,7 @@
       <div class="tf-coef"><h4 data-i18n="tfC1">مرتبه شغلی ↔ رتبه مشاور</h4><ul>
         <li>رتبه ۱ ← ارشد ×۱.۳۳</li><li>رتبه ۲ ← درجه ۱ ×۱.۲۱</li><li>رتبه ۳ ← درجه ۲ ×۱.۱۱</li><li>کارشناس ← درجه ۳ ×۱</li></ul></div>
       <div class="tf-coef"><h4 data-i18n="tfC2">ضریب رده «مشاور»</h4><ul>
-        <li>۱۴۰۵: ×۲.۵۲</li><li>۱۴۰۴: ×۲.۲۵</li></ul>
+        <li>۱۴۰۱ تا ۱۴۰۵: ×۲.۵۲</li><li>۱۴۰۰: ×۲.۲۵</li></ul>
         <h4 data-i18n="tfC3">نظارت پروژه</h4><ul><li>۱۵٪ تا ۲۰٪ مبلغ قرارداد اصلی</li></ul></div>
       <div class="tf-coef"><h4 data-i18n="tfC4">ضریب حوزه</h4><ul>
         <li>نرم‌افزار ×۱.۲ | شبکه ×۱.۲۵</li><li>امنیت ×۱.۳۵ | سخت‌افزار ×۱.۱</li></ul>
@@ -345,28 +347,28 @@
       
       <div class="vc-group">
         <div class="vc-bars">
-          <div class="vc-bar"><i style="height:3.3051702085792996%;background:#006020;"><b>۱۲</b></i></div><div class="vc-bar"><i style="height:16.196986607142858%;background:#E8A13C;"><b>۶۰</b></i></div>
+          <div class="vc-bar"><i style="height:3.3051702085792996%;background:#006020;"><b>۱۲</b></i></div><div class="vc-bar"><i style="height:18.140625%;background:#E8A13C;"><b>۶۷</b></i></div>
         </div>
         <span class="vc-lbl">۱۴۰۱</span>
         
       </div>
       <div class="vc-group">
         <div class="vc-bars">
-          <div class="vc-bar"><i style="height:4.208311368454466%;background:#006020;"><b>۱۵</b></i></div><div class="vc-bar"><i style="height:20.62282986111111%;background:#E8A13C;"><b>۷۶</b></i></div>
+          <div class="vc-bar"><i style="height:4.208311368454466%;background:#006020;"><b>۱۵</b></i></div><div class="vc-bar"><i style="height:23.097569444444442%;background:#E8A13C;"><b>۸۵</b></i></div>
         </div>
         <span class="vc-lbl">۱۴۰۲</span>
         
       </div>
       <div class="vc-group">
         <div class="vc-bars">
-          <div class="vc-bar"><i style="height:6.311106900332489%;background:#006020;"><b>۲۳</b></i></div><div class="vc-bar"><i style="height:30.927579365079364%;background:#E8A13C;"><b>۱۱۴</b></i></div>
+          <div class="vc-bar"><i style="height:6.311106900332489%;background:#006020;"><b>۲۳</b></i></div><div class="vc-bar"><i style="height:34.638888888888886%;background:#E8A13C;"><b>۱۲۷</b></i></div>
         </div>
         <span class="vc-lbl">۱۴۰۳</span>
         
       </div>
       <div class="vc-group">
         <div class="vc-bars">
-          <div class="vc-bar"><i style="height:9.521066444467118%;background:#006020;"><b>۳۵</b></i></div><div class="vc-bar"><i style="height:46.65798611111112%;background:#E8A13C;"><b>۱۷۲</b></i></div>
+          <div class="vc-bar"><i style="height:9.521066444467118%;background:#006020;"><b>۳۵</b></i></div><div class="vc-bar"><i style="height:52.25694444444445%;background:#E8A13C;"><b>۱۹۲</b></i></div>
         </div>
         <span class="vc-lbl">۱۴۰۴</span>
         
@@ -384,38 +386,57 @@
     <p class="tf-note" data-i18n="tfT6note">ستون سبز = نرخ پایه هر سال؛ ستون طلایی = نرخ واقعی مشاور رتبه ۲ در شرکت رتبه ۱ (حوزه نرم‌افزار)؛ فاصله این دو، ارزش ضرایب تخصصی است.</p>
 
     <h2 class="tf-h2" id="calc"><span data-i18n="tfCalcT">ماشین‌حساب تعرفه مشاوره فاوا</span></h2>
-    <p class="tf-note" data-i18n="tfCalcNote">بر پایه سند رسمی ۱۴۰۵؛ نرخ پایه ۵٬۷۶۰٬۰۰۰ ریال × ضرایب درجه تخصص، رتبه شرکت، حوزه و تعداد ساعت.</p>
+    <p class="tf-note" data-i18n="tfCalcNote">عین فرم رسمی فهرست بهای خدمات فاوا: انتخاب نسخه تعرفه + پارامترهای شخص (رده و مرتبه شغلی، حداقل مدرک تحصیلی، کمینه سابقه کاری، مدارک بین‌المللی و داخلی) + پارامترهای شرکت (رتبه، حوزه تخصصی فعالیت)؛ نرخ = نرخ پایه سال × ضرایب رسمی.</p>
     <div class="tf-calc" id="tfCalc">
-      <div class="tfc-grid">
-        <label><span>حوزه خدمات</span>
-          <select id="cField">
-            <option value="soft" data-c="1.2">نرم‌افزار و توسعه سیستم‌ها</option>
-            <option value="net" data-c="1.25">شبکه و زیرساخت</option>
-            <option value="sec" data-c="1.35">امنیت فاوا</option>
-            <option value="gov" data-c="1.2">حکمرانی و مدیریت فاوا</option>
+      <div class="tfc-year-row">
+        <label><span>انتخاب نسخه تعرفه</span>
+          <select id="cYear">
+            <option value="1405" selected>تعرفه ۱۴۰۵</option>
+            <option value="1404">تعرفه ۱۴۰۴ (نسخه ۱٫۱ اصلاحی)</option>
+            <option value="1403">تعرفه ۱۴۰۳</option>
           </select>
-        </label>
-        <label><span>درجه تخصص مشاور</span>
-          <select id="cGrade">
-            <option value="g1" data-c="1.33">رتبه ۱ (ارشد)</option>
-            <option value="g2" data-c="1.21">رتبه ۲ (درجه ۱)</option>
-            <option value="g3" data-c="1.11">رتبه ۳ (درجه ۲)</option>
-          </select>
-        </label>
-        <label><span>رتبه شرکت مشاور</span>
-          <select id="cFirm">
-            <option value="r1" data-c="1.5">رتبه ۱</option>
-            <option value="r2" data-c="1.33">رتبه ۲</option>
-            <option value="r3" data-c="1.25">رتبه ۳</option>
-            <option value="none" data-c="1">مستقل (بدون شرکت)</option>
-          </select>
-        </label>
-        <label><span>تعداد ساعت</span>
-          <input type="number" id="cHours" min="1" value="40" inputmode="numeric">
         </label>
       </div>
-      <button class="btn btn-gold" id="cBtn" onclick="TF_CALC.run()"><span data-i18n="tfCalcRun">محاسبه نرخ</span></button>
+      <div class="tfc-sec">
+        <h4>پارامتر شخص</h4>
+        <div class="tfc-grid">
+          <label><span>رده شغلی</span>
+            <select id="cRole"><option value="mos" data-c="2.52" selected>مشاور</option><option value="pm" data-c="2.16">مدیر پروژه</option><option value="tech" data-c="1.8">مدیر فنی</option><option value="sup" data-c="1.62">ناظر / ممیز</option></select>
+          </label>
+          <label><span>مرتبه شغلی</span>
+            <select id="cRank"><option value="senior" data-c="1.2">ارشد</option><option value="d1" data-c="1.1" selected>درجه ۱</option><option value="d2" data-c="1.05">درجه ۲</option><option value="d3" data-c="1">درجه ۳</option></select>
+          </label>
+          <label><span>حداقل مدرک تحصیلی</span>
+            <select id="cDegree"><option value="dip" data-c="1">دیپلم</option><option value="kar" data-c="1.05">کاردانی</option><option value="bah" data-c="1.1" selected>کارشناسی</option><option value="mas" data-c="1.15">کارشناسی ارشد</option><option value="phd" data-c="1.3">دکتری</option></select>
+          </label>
+          <label><span>کمینه سابقه کاری</span>
+            <select id="cExp"><option value="e0" data-c="1">کمتر از ۳ سال</option><option value="e1" data-c="1.2">۳ تا ۶ سال</option><option value="e2" data-c="1.4" selected>۶ تا ۱۰ سال</option><option value="e3" data-c="1.55">۱۰ تا ۱۵ سال</option><option value="e4" data-c="1.7">بیش از ۱۵ سال</option></select>
+          </label>
+          <label><span>تعداد مدارک بین‌المللی</span>
+            <select id="cCertI"><option value="0" selected>۰</option><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option><option value="4">۴</option><option value="5">۵</option><option value="6">۶</option><option value="7">۷</option></select>
+          </label>
+          <label><span>تعداد مدارک داخلی</span>
+            <select id="cCertD"><option value="0" selected>۰</option><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option><option value="4">۴</option><option value="5">۵</option><option value="6">۶</option><option value="7">۷</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="tfc-sec">
+        <h4>پارامتر شرکت</h4>
+        <div class="tfc-grid">
+          <label><span>رتبه شرکت</span>
+            <select id="cFirm"><option value="f1" data-c="1.5" selected>رتبه ۱</option><option value="f2" data-c="1.33">رتبه ۲</option><option value="f3" data-c="1.25">رتبه ۳</option><option value="f4" data-c="1.2">رتبه ۴</option><option value="f5" data-c="1.17">رتبه ۵</option><option value="f6" data-c="1.14">رتبه ۶</option><option value="f7" data-c="1.13">رتبه ۷</option><option value="fn" data-c="1">بدون رتبه (مستقل)</option></select>
+          </label>
+          <label><span>حوزه تخصصی فعالیت شرکت</span>
+            <select id="cField"><option value="sec" data-c="1.3">امنیت</option><option value="net" data-c="1.2">شبکه و ارتباطات</option><option value="soft" data-c="1.15" selected>نرم‌افزار</option><option value="srv" data-c="1.15">خدمات پشتیبانی</option><option value="hard" data-c="1.1">سخت‌افزار</option><option value="oth" data-c="1">سایر</option></select>
+          </label>
+          <label><span>تعداد ساعت</span>
+            <input type="number" id="cHours" min="1" value="40" inputmode="numeric">
+          </label>
+        </div>
+      </div>
+      <button class="btn btn-gold" id="cBtn" onclick="TF_CALC.run()"><span data-i18n="tfCalcRun">محاسبه تعرفه</span></button>
       <div class="tfc-out" id="cOut"></div>
+      <p class="tfc-src-note">ضرایب مطابق سند «نرخ پایه خدمات فنی-تخصصی انفورماتیک» سازمان نصر (جداول ۲-۳ تا ۲-۹)؛ شرح کامل هر پارامتر در <a href="tariff-guide.html">تعرفه خدمت فاوا — پارامترهای رسمی</a>.</p>
     </div>
 
     <h2 class="tf-h2"><span data-i18n="tfT4">منابع</span></h2>
@@ -427,31 +448,32 @@
 </section>
 <script>
 window.TF_CALC = {
+  /* نرخ پایه (S) هر نسخه تعرفه — ریال بر نفر-ساعت (اسناد رسمی؛ ۱۴۰۳ برآوردی) */
+  S: { 1405: 5760000, 1404: 3500000, 1403: 2320000 },
+  estYears: [1403],
   run() {
-    const BASE = 5760000;
-    const f = document.getElementById('cField');
-    const g = document.getElementById('cGrade');
-    const fm = document.getElementById('cFirm');
-    const h = +(document.getElementById('cHours').value || 0);
-    const fc = +f.options[f.selectedIndex].dataset.c;
-    const gc = +g.options[g.selectedIndex].dataset.c;
-    const fmc = +fm.options[fm.selectedIndex].dataset.c;
-    const fa = document.documentElement.getAttribute('lang') === 'fa';
+    const $ = id => document.getElementById(id);
+    const dc = sel => +sel.options[sel.selectedIndex].dataset.c;
     const fd = t => String(t).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-    const out = document.getElementById('cOut');
-    if (h < 1) { out.innerHTML = fa ? '<b>تعداد ساعت را وارد کنید</b>' : '<b>Enter hours</b>'; return; }
-    const rate = Math.round(BASE * fc * gc * fmc);
+    const fm = v => fd(Math.round(v).toLocaleString('en-US'));
+    const fs = v => fd((+v.toFixed(2)).toString()).replace(/\./g, '٫');
+    const year = +$('cYear').value;
+    const S = this.S[year];
+    const h = +$('cHours').value || 0;
+    const out = $('cOut');
+    if (h < 1) { out.innerHTML = '<b>تعداد ساعت را وارد کنید</b>'; return; }
+    const role = dc($('cRole')), rank = dc($('cRank')), deg = dc($('cDegree')), exp = dc($('cExp')),
+          firm = dc($('cFirm')), field = dc($('cField'));
+    const ci = Math.min(+$('cCertI').value || 0, 7), cd = Math.min(+$('cCertD').value || 0, 7);
+    const cert = 1 + ci * 0.05 + cd * 0.02;
+    const rate = Math.round(S * role * rank * deg * exp * cert * firm * field);
     const total = rate * h;
-    const role = Math.round(rate * 2.52 * h);
-    out.innerHTML = (fa ?
-      '<div class="tfc-row"><span>نرخ هر نفر-ساعت</span><b>' + fd(rate.toLocaleString('en-US')) + ' ریال</b></div>' +
-      '<div class="tfc-row"><span>مبلغ کل ' + fd(h) + ' ساعت</span><b>' + fd(total.toLocaleString('en-US')) + ' ریال</b></div>' +
-      '<div class="tfc-row gold"><span>سقف با ضریب نقش تخصصی (×۲٫۵۲)</span><b>' + fd(role.toLocaleString('en-US')) + ' ریال</b></div>' +
-      '<div class="tfc-hint">محاسبه بر پایه سند رسمی تعرفه ۱۴۰۵؛ نرخ پایه ۵٬۷۶۰٬۰۰۰ ریال × ضریب حوزه ' + fd(fc) + ' × درجه ' + fd(gc) + ' × رتبه شرکت ' + fd(fmc) + '.</div>' :
-      '<div class="tfc-row"><span>Hourly rate</span><b>' + rate.toLocaleString('en-US') + ' IRR</b></div>' +
-      '<div class="tfc-row"><span>Total for ' + h + 'h</span><b>' + total.toLocaleString('en-US') + ' IRR</b></div>' +
-      '<div class="tfc-row gold"><span>Specialist-role cap (×2.52)</span><b>' + role.toLocaleString('en-US') + ' IRR</b></div>' +
-      '<div class="tfc-hint">Based on official 1405 tariff; base 5,760,000 IRR × field ' + fc + ' × grade ' + gc + ' × firm ' + fmc + '.</div>');
+    out.innerHTML =
+      '<div class="tfc-row gold"><span>نرخ هر نفر-ساعت (تعرفه ' + fd(year) + ')</span><b>' + fm(rate) + ' ریال</b></div>' +
+      '<div class="tfc-row"><span>مبلغ کل ' + fd(h) + ' نفر-ساعت</span><b>' + fm(total) + ' ریال</b></div>' +
+      '<div class="tfc-row"><span>معادل تومان (هر نفر-ساعت)</span><b>' + fm(rate / 10) + ' تومان</b></div>' +
+      '<div class="tfc-hint">فرمول سند: ' + fm(S) + ' (نرخ پایه ' + fd(year) + ') × ' + fs(role) + ' (رده شغلی) × ' + fs(rank) + ' (مرتبه) × ' + fs(deg) + ' (مدرک) × ' + fs(exp) + ' (سابقه) × ' + fs(cert) + ' (مدارک: ' + fd(ci) + ' بین‌المللی + ' + fd(cd) + ' داخلی) × ' + fs(firm) + ' (رتبه شرکت) × ' + fs(field) + ' (حوزه)' +
+      (this.estYears.indexOf(year) > -1 ? '<br>⚠️ نرخ پایه ۱۴۰۳ برآوردی است (PDF رسمی ناخوانا).' : '') + '</div>';
   }
 };
 document.addEventListener('change', e => { if (e.target.closest('#tfCalc')) TF_CALC.run(); });
@@ -473,6 +495,8 @@ document.addEventListener('change', e => { if (e.target.closest('#tfCalc')) TF_C
         <li><a href="directory.html" data-i18n="navDir">دایرکتوری مشاوران</a></li>
         <li><a href="knowledge.html" data-i18n="navKB">پایگاه دانش</a></li>
         <li><a href="tariff.html" data-i18n="navTariff">تعرفه خدمات</a></li>
+        <li><a href="tariff.html#calc" data-i18n="footCalc">ماشین‌حساب تعرفه مشاوره فاوا</a></li>
+        <li><a href="tariff-guide.html" data-i18n="navTariffGuide">تعرفه خدمت فاوا</a></li>
         <li><a href="news.html" data-i18n="navNews">اخبار نصر</a></li>
         <li><a href="signup.html" data-i18n="navCta5">ثبت‌نام</a></li>
       </ul>
