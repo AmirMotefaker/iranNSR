@@ -46,16 +46,11 @@ nav.links>a:hover,nav.links>a.on,.dd-btn:hover{background:var(--soft);color:var(
 .ctrls .btn{padding:8px 16px;font-size:.9rem}
 .icon-btn{background:var(--card);border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:10px;cursor:pointer;display:grid;place-items:center;font-size:.9rem;font-weight:800;transition:.2s;overflow:hidden}
 .icon-btn:hover{border-color:var(--green);color:var(--green)}
-/* theme icon: خورشید=روشن، ماه=تاریک، A=خودکار */
+/* theme icon: خورشید=روشن، ماه=تاریک — کلید تغییر مستقیم */
 .theme-btn .ti{display:none}
 .theme-btn .ti-sun{display:block}
 [data-theme="dark"] .theme-btn .ti-sun{display:none}
 [data-theme="dark"] .theme-btn .ti-moon{display:block}
-/* حالت خودکار: فقط A */
-.theme-btn.auto .ti-auto{display:block;font-size:.8rem;font-weight:900;color:var(--green)}
-.theme-btn.auto .ti-sun{display:none}
-[data-theme="dark"] .theme-btn.auto .ti-moon{display:none}
-[data-theme="dark"] .theme-btn.auto .ti-sun{display:none}
 /* همبرگر — فقط موبایل */
 .burger{display:none;background:var(--card);border:1px solid var(--line);width:38px;height:38px;border-radius:10px;cursor:pointer;padding:0}
 .burger-box{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;height:100%}

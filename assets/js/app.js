@@ -112,14 +112,15 @@ function applyTheme() {
   const tb = document.getElementById("themeBtn");
   if (tb) {
     tb.classList.toggle("auto", mode === "system");
-    tb.title = mode === "system" ? "Theme: auto" : mode === "light" ? "Theme: light" : "Theme: dark";
+    tb.title = theme === "dark" ? "حالت تاریک — کلیک: حالت روشن" : "حالت روشن — کلیک: حالت تاریک";
+    tb.setAttribute("aria-label", theme === "dark" ? "تغییر به حالت روشن" : "تغییر به حالت تاریک");
   }
   return theme;
 }
 function cycleTheme() {
-  // order: system -> light -> dark -> back to system
-  const cur = store.get(MODE_KEY, "system");
-  const next = cur === "system" ? "light" : cur === "light" ? "dark" : "system";
+  // direct toggle: dark <-> light (no intermediate "auto" state)
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const next = cur === "dark" ? "light" : "dark";
   store.set(MODE_KEY, next);
   applyTheme();
   return next;
